@@ -64,9 +64,15 @@ Add your mobile number to get text messages.|Agregue su número de celular para 
 Privacy|Privacidad
 How this site handles the information you share with us.|Cómo este sitio maneja la información que usted nos comparte.
 What we collect|Qué información recopilamos
-When you sign up to stay informed, we collect your first and last name, your email address and, if you choose, your mobile number. We don’t collect anything else about you through this site, and we don’t use advertising or tracking cookies.|Cuando se suscribe para mantenerse informado, recopilamos su nombre y apellido, su correo electrónico y, si lo desea, su número de celular. No recopilamos nada más sobre usted a través de este sitio y no usamos cookies de publicidad ni de seguimiento.
-Visit counts|Conteo de visitas
-We use Cloudflare Web Analytics to count visits, such as which pages people read and which links brought them here. It uses no cookies, doesn’t follow you to other sites and doesn’t tell us who you are.|Usamos Cloudflare Web Analytics para contar las visitas, como qué páginas lee la gente y qué enlaces la trajeron aquí. No usa cookies, no lo sigue a otros sitios y no nos dice quién es usted.
+When you sign up to stay informed, we collect your first and last name, your email address and, if you choose, your mobile number.|Cuando se suscribe para mantenerse informado, recopilamos su nombre y apellido, su correo electrónico y, si lo desea, su número de celular.
+Visits and ads|Visitas y anuncios
+We use Cloudflare Web Analytics to count visits. It uses no cookies.|Usamos Cloudflare Web Analytics para contar las visitas. No usa cookies.
+We also use Google Ads and Google Analytics. They use cookies to show us which pages people read, how they found the site, which of our ads led to a sign-up, and general facts about visitors, such as their area, age range and interests. Google may use this to show you David’s ads on other sites.|También usamos Google Ads y Google Analytics. Usan cookies para mostrarnos qué páginas lee la gente, cómo encontró el sitio, cuál de nuestros anuncios llevó a una suscripción y datos generales sobre los visitantes, como su zona, rango de edad e intereses. Google puede usar esto para mostrarle anuncios de David en otros sitios.
+When you sign up, the site sends Google a scrambled copy of your email address and phone number, so Google can tell us which ad led to the sign-up. Google doesn’t tell us who you are.|Cuando se suscribe, el sitio envía a Google una copia cifrada de su correo electrónico y número de teléfono, para que Google nos diga qué anuncio llevó a la suscripción. Google no nos dice quién es usted.
+You can turn off personalized ads in|Puede desactivar los anuncios personalizados en
+Google’s ad settings|la configuración de anuncios de Google
+, and stop Google Analytics with|, y detener Google Analytics con
+Google’s opt-out add-on|el complemento de exclusión de Google
 How we use it|Cómo la usamos
 We use your email address to send updates from David about Miami Beach. We use your mobile number only if you check the box to get text messages, and only to send those updates.|Usamos su correo electrónico para enviarle actualizaciones de David sobre Miami Beach. Usamos su número de celular solo si marca la casilla para recibir mensajes de texto, y solo para enviar esas actualizaciones.
 Text messages|Mensajes de texto
@@ -79,7 +85,7 @@ Unsubscribing|Cancelar la suscripción
 Every email has an unsubscribe link. You can also email the office and ask us to remove your information.|Cada correo electrónico incluye un enlace para cancelar la suscripción. También puede escribir a la oficina y pedirnos que eliminemos su información.
 Florida public records|Registros públicos de Florida
 Under Florida law, email addresses are public records. If you don’t want your email address released in response to a public records request, don’t send electronic mail to this entity. Instead, contact the office by phone or in writing.|Según la ley de Florida, las direcciones de correo electrónico son registros públicos. Si no desea que su dirección de correo electrónico se divulgue en respuesta a una solicitud de registros públicos, no envíe correo electrónico a esta entidad. En su lugar, comuníquese con la oficina por teléfono o por escrito.
-Last updated November 25, 2026.|Última actualización: November 25, 2026.
+Last updated November 29, 2026.|Última actualización: 29 de noviembre de 2026.
 Please enter your first name.|Escriba su nombre.
 Please enter a valid email address.|Escriba un correo electrónico válido.
 Please enter a valid phone number, or leave it blank.|Escriba un número de teléfono válido o deje el campo vacío.
