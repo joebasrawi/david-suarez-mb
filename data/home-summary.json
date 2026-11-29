@@ -1,16 +1,24 @@
 {
-  "generatedAt": "2026-11-28T08:01:53.922Z",
+  "generatedAt": "2026-11-29T07:41:37.378Z",
   "youtube": {
     "items": [
       {
-        "id": "AoEWn5i4gWI",
+        "id": "cjI0Xm5IzCg",
+        "title": "North Beach: Infrastructure Before Another Luxury Hotel #shorts",
+        "series": "City Issues",
+        "publishedAt": "2026-11-28T21:29:08+00:00",
+        "updatedAt": "2026-11-29T00:25:59+00:00",
+        "url": "https://www.youtube.com/watch?v=cjI0Xm5IzCg",
+        "thumbnail": "https://i.ytimg.com/vi/cjI0Xm5IzCg/hqdefault.jpg"
+      },
+      {
+        "id": "pvFnC05yreU",
         "title": "Suarez Sound Off Ep. 009 — The Miami Beach Sit-Down You’ve Been Waiting For | Kristen Rosen Gonzalez",
         "series": "Suarez Sound Off",
-        "publishedAt": "2026-11-27T23:00:11+00:00",
-        "updatedAt": "2026-11-28T00:43:41+00:00",
-        "url": "https://www.youtube.com/watch?v=AoEWn5i4gWI",
-        "thumbnail": "https://i.ytimg.com/vi/AoEWn5i4gWI/hqdefault.jpg",
-        "duration": "1:41:35"
+        "publishedAt": "2026-11-28T15:14:03+00:00",
+        "updatedAt": "2026-11-28T15:14:04+00:00",
+        "url": "https://www.youtube.com/watch?v=pvFnC05yreU",
+        "thumbnail": "https://i.ytimg.com/vi/pvFnC05yreU/hqdefault.jpg"
       },
       {
         "id": "YSWMMF2ZPPI",
