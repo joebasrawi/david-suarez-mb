@@ -19,6 +19,20 @@ const es = () => locale() === 'es-US';
 const L = (en, sp) => (es() ? sp : en);
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 
+// The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
+const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
+const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
+  ? import('./engine-photo.js?v=10').then(m => { m.preload().catch(() => {}); return m; })
+  : null;
+photoModule?.catch(() => {});
+
+// MapLibre is only needed for the stylized fallback, so it is fetched only then.
+function loadMapLibre() {
+  if (window.maplibregl) return Promise.resolve();
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'; document.head.appendChild(css);
+  return new Promise((resolve, reject) => { const js = document.createElement('script'); js.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; js.onload = resolve; js.onerror = () => reject(new Error('Could not load MapLibre')); document.head.appendChild(js); });
+}
+
 function waitFor(test, ms = 15000) {
   return new Promise((resolve, reject) => {
     const start = performance.now();
@@ -275,7 +289,7 @@ function detailHtml(a) {
 
 // ---------- Flat engine (MapLibre): stylized 3D city from LiDAR footprints ----------
 async function flatEngine({ data, apps, byId, cb }) {
-  await waitFor(() => window.maplibregl);
+  await loadMapLibre();
   const map = new maplibregl.Map({
     container: 'map', style: await style(), center: [-80.1335, 25.808], zoom: 11.7, pitch: 0, bearing: 0,
     maxBounds: [[-80.7, 25.4], [-79.6, 26.25]], attributionControl: { compact: true }, fadeDuration: 300
@@ -412,8 +426,8 @@ async function flatEngine({ data, apps, byId, cb }) {
     // Keyboard flying: forward/right in screen pixels per second, turn in degrees per second.
     move({ forward, right, turn, up }, dt, fast) {
       map.stop();
-      const k = (fast ? 2.6 : 1) * dt;
-      if (forward || right) map.panBy([right * 520 * k, -forward * 520 * k], { duration: 0 });
+      const k = (fast ? 2.6 : 1) * dt, len = Math.hypot(forward, right), n = len > 1 ? 1 / len : 1;
+      if (forward || right) map.panBy([right * n * 520 * k, -forward * n * 520 * k], { duration: 0 });
       if (turn) map.setBearing(map.getBearing() + turn * 70 * k);
       if (up) map.setZoom(map.getZoom() - up * 1.1 * k);
     },
@@ -430,13 +444,14 @@ async function flatEngine({ data, apps, byId, cb }) {
 async function main() {
   const v = Date.now().toString().slice(0, -5);
   const get = (f, fallback) => fetch(`../data/${f}?v=${v}`).then(r => r.json()).catch(() => fallback);
-  const [data, dev, flood, cityRaw] = await Promise.all([
+  const [data, dev, flood, cityRaw, around, strData] = await Promise.all([
     get('live-local.json', { applications: [], parcels: { features: [] }, generatedAt: new Date().toISOString() }),
     get('development.json', { projects: [], parcels: { features: [] } }),
     get('flood.json', null),
-    get('city-projects.json', { items: [] })
+    get('city-projects.json', { items: [] }),
+    get('around.json', null),
+    get('str.json', null)
   ]);
-  const [around, strData] = await Promise.all([get('around.json', null), get('str.json', null)]);
   const ll = data.applications.map(a => ({ ...a, layer: 'll' }));
   const devApps = dev.projects.map(p => ({ ...p, layer: 'dev', number: p.id }));
   const seenCity = new Set();
@@ -648,10 +663,9 @@ async function main() {
   setSheet('peek');
 
   // Engine: Google photorealistic 3D (Cesium) when a key is set and it loads; otherwise the stylized map.
-  const key = document.querySelector('meta[name="google-maps-key"]')?.content;
   let engine = null;
-  if (key && params.get('engine') !== 'flat') {
-    try { engine = await (await import('./engine-photo.js?v=9')).create({ data, apps, byId, cb, key }); document.documentElement.dataset.engine = 'photo'; }
+  if (photoModule) {
+    try { engine = await (await photoModule).create({ data, apps, byId, cb, key: KEY }); document.documentElement.dataset.engine = 'photo'; }
     catch (error) { console.warn('Photorealistic 3D unavailable, using the stylized map.', error); document.getElementById('map').innerHTML = ''; }
   }
   if (!engine) { engine = await flatEngine({ data, apps, byId, cb }); document.documentElement.dataset.engine = 'flat'; }
@@ -742,35 +756,50 @@ async function main() {
   });
   document.querySelector('[data-flood]').addEventListener('click', () => setFlood(!state.flood));
 
-  // WASD move · Q/E turn · R/F up and down · Shift faster. Ignored while typing.
+  // WASD move · Q/E turn (left/right) · R/F up and down · Shift faster. Ignored while typing.
+  // Keys are read by physical position (e.code), so they work on any keyboard layout and with Shift held. Motion eases in
+  // and out over about a tenth of a second instead of jumping to full speed, and diagonals aren't faster than straight.
   const held = new Set();
-  const KEYS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
-  let last = 0, looping = false;
+  const CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+  const vel = { forward: 0, right: 0, turn: 0, up: 0 };
+  let last = 0, looping = false, fast = false;
   const typing = () => /input|textarea|select/i.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+  const release = () => { held.clear(); fast = false; };
   function loop(now) {
-    if (!held.size) { looping = false; return; }
-    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    if (typing()) release();
     const has = k => held.has(k);
-    const forward = (has('w') || has('arrowup') ? 1 : 0) - (has('s') || has('arrowdown') ? 1 : 0);
-    const right = (has('d') ? 1 : 0) - (has('a') ? 1 : 0);
-    const turn = (has('e') || has('arrowright') ? 1 : 0) - (has('q') || has('arrowleft') ? 1 : 0);
-    const up = (has('r') ? 1 : 0) - (has('f') ? 1 : 0);
-    if (dt > 0) engine.move?.({ forward, right, turn, up }, dt, has('shift'));
+    const want = {
+      forward: (has('KeyW') || has('ArrowUp') ? 1 : 0) - (has('KeyS') || has('ArrowDown') ? 1 : 0),
+      right: (has('KeyD') ? 1 : 0) - (has('KeyA') ? 1 : 0),
+      turn: (has('KeyE') || has('ArrowRight') ? 1 : 0) - (has('KeyQ') || has('ArrowLeft') ? 1 : 0),
+      up: (has('KeyR') ? 1 : 0) - (has('KeyF') ? 1 : 0)
+    };
+    const k = reduced ? 1 : 1 - Math.exp(-dt / 0.09);
+    let moving = false;
+    for (const axis in vel) {
+      vel[axis] += (want[axis] - vel[axis]) * k;
+      if (Math.abs(vel[axis]) < 0.01 && !want[axis]) vel[axis] = 0;
+      if (vel[axis]) moving = true;
+    }
+    if (!moving && !held.size) { looping = false; document.documentElement.classList.remove('is-flying'); return; }
+    if (dt > 0 && moving) engine.move?.(vel, dt, fast);
     requestAnimationFrame(loop);
   }
   addEventListener('keydown', e => {
-    const k = e.key.toLowerCase();
-    if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (k === 'shift') { held.add('shift'); return; }
-    if (!KEYS.has(k)) return;
-    if (k.startsWith('arrow') && document.activeElement?.closest?.('.panel')) return;
+    fast = e.shiftKey;
+    // macOS never sends keyup for keys let go while Cmd is down, so a shortcut drops every held key instead of leaving one stuck.
+    if (e.metaKey || e.ctrlKey || e.altKey) { release(); return; }
+    if (typing() || !CODES.has(e.code)) return;
+    if (e.code.startsWith('Arrow') && document.activeElement?.closest?.('.panel')) return;
     e.preventDefault();
-    held.add(k);
+    held.add(e.code);
     document.documentElement.classList.add('is-flying');
-    if (!looping) { looping = true; last = 0; requestAnimationFrame(loop); }
+    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(loop); }
   });
-  addEventListener('keyup', e => { held.delete(e.key.toLowerCase()); if (!held.size || (held.size === 1 && held.has('shift'))) { held.delete('shift'); } });
-  addEventListener('blur', () => held.clear());
+  addEventListener('keyup', e => { fast = e.shiftKey; held.delete(e.code); if (e.key === 'Meta') release(); });
+  addEventListener('blur', release);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 
   document.addEventListener('language:change', () => {
     renderHead(); renderList(); setSheet(sheet.snap); searchLabel();

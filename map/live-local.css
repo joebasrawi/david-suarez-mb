@@ -204,7 +204,7 @@ h1 .accent { color: var(--coral) }
 }
 .map.is-photo .cesium-credit-textContainer, .map.is-photo .cesium-credit-textContainer a { color: #a9bec3 !important; font: 500 10px var(--sans) }
 .pin-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden }
-.pin-abs { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity .25s }
+.pin-abs { position: absolute; left: 0; top: 0 }
 .pin-abs .pin { pointer-events: auto }
 .tip-float { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none }
 html[data-engine="photo"] .detail { max-height: calc(100% - 9.6rem) }
