@@ -6,7 +6,7 @@ import {homeLayout} from './home-layout.mjs';
 import {aboutLayout, commissionLayout, directoryLayout, projectsLayout} from './editorial-layouts.mjs';
 import {CHURCH, SUBJECT, LETTER} from '../worker/src/letter.js';
 // The letter route of the signup Worker. Empty until the Worker with POST /letter is deployed:
-// the old Worker would treat a letter as a Stay informed signup. /save-the-church/?letter=preview shows the form anyway.
+// the old Worker would treat a letter as a Stay informed signup. Until then the form says letters aren’t connected yet.
 export const LETTER_ENDPOINT = '';
 const root = new URL('../',import.meta.url);
 const SITE = 'https://davidsuarezmb.com/';
