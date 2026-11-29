@@ -722,13 +722,11 @@ Police|Policía
 Fire|Bomberos
 Parks and Recreation|Parques y Recreación
 Citywide|Toda la ciudad
-Ask the elders not to demolish the building. Add your name and the website sends your letter to them.|Pida a los ancianos que no demuelan el edificio. Agregue su nombre y el sitio les enviará su carta.
 Your letter|Su carta
 Subject|Asunto
 Your name|Su nombre
 Add a personal note (optional)|Agregue una nota personal (opcional)
 Send my letter|Enviar mi carta
-Your letter goes to the elders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a copy of each letter to count them.|Su carta llega a los ancianos como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos una copia de cada carta para contarlas.
 Please enter your last name.|Escriba su apellido.
 A letter from this email address has already been sent. Thank you!|Ya se envió una carta desde este correo electrónico. ¡Gracias!
 Please wait a minute and try again.|Espere un minuto y vuelva a intentarlo.
@@ -736,7 +734,10 @@ We’ve reached today’s limit. Please try again tomorrow.|Llegamos al límite 
 Letters aren’t connected yet.|Las cartas aún no están conectadas.
 Sending your letter…|Enviando su carta…
 Please complete the check above, then try again.|Complete la verificación de arriba y vuelva a intentarlo.
-Thank you! Your letter is on its way to the elders.|¡Gracias! Su carta va en camino a los ancianos.
-Letters to the church|Cartas a la iglesia
-When you send a letter from the Save the church page, we send your name, email address and note to the church elders, through Resend, our email service. Their replies go to you. We keep a copy of each letter so we can count them, and we only use your email address to stop the same person sending twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. Sending a letter doesn’t sign you up for updates.|Cuando envía una carta desde la página Salvemos la iglesia, enviamos su nombre, correo electrónico y nota a los ancianos de la iglesia a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos una copia de cada carta para contarlas y solo usamos su correo para evitar que la misma persona envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Enviar una carta no lo inscribe para recibir novedades.
+Ask Church leaders to preserve the chapel instead of demolishing it. Add your name and the website sends your letter to them.|Pida a los líderes de la Iglesia que conserven la capilla en lugar de demolerla. Agregue su nombre y el sitio les enviará su carta.
+Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a copy of each letter to count them.|Su carta llega a los líderes de la Iglesia como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos una copia de cada carta para contarlas.
+Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
+Letters about the chapel|Cartas sobre la capilla
+Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
+When you send a letter from the Save the Miami Beach chapel page, we send your name, email address and note to the Church leaders it’s addressed to, through Resend, our email service. Their replies go to you. We keep a copy of each letter so we can count them, and we only use your email address to stop the same person sending twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. Sending a letter doesn’t sign you up for updates.|Cuando envía una carta desde la página Salvemos la capilla de Miami Beach, enviamos su nombre, correo electrónico y nota a los líderes de la Iglesia a quienes va dirigida, a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos una copia de cada carta para contarlas y solo usamos su correo para evitar que la misma persona envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Enviar una carta no lo inscribe para recibir novedades.
 `.trim().split('\n').map(line => line.split('|'))));

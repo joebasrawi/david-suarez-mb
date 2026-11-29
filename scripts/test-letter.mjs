@@ -14,7 +14,7 @@ for (const name of ['firstName', 'lastName', 'email', 'note', 'website']) assert
 assert.ok(html.includes('data-letter-endpoint="'), 'form carries the Worker endpoint');
 assert.ok(html.includes('<a href="../privacy/">Privacy</a>'), 'form links the privacy page');
 assert.ok((await read('sitemap.xml')).includes('https://davidsuarezmb.com/save-the-church/'));
-assert.ok((await read('privacy/index.html')).includes('<h2>Letters to the church</h2>'), 'privacy page covers letters');
+assert.ok((await read('privacy/index.html')).includes('<h2>Letters about the chapel</h2>'), 'privacy page covers letters');
 const pages = await read('pages.js');
 const copy = [...html.slice(html.indexOf('<form class="letter-form"'), html.indexOf('</form>')).matchAll(/>([^<>]+)</g), ...pages.slice(pages.indexOf('function letterPage')).matchAll(/'([A-Z][^']+[.…!])'/g)]
   .map(m => m[1].trim()).filter(text => text && text !== 'Website');
@@ -92,7 +92,7 @@ assert.equal(res.status, 400);
 assert.equal((await res.json()).error, 'first_name');
 
 res = await handle(post(ana), {...baseEnv, LETTER_TO: '', LETTERS: fakeKV()}, fakeResend().impl);
-assert.equal(res.status, 503, 'no elders configured: refuse rather than send nowhere');
+assert.equal(res.status, 503, 'no recipients configured: refuse rather than send nowhere');
 res = await handle(post(ana), baseEnv, fakeResend().impl);
 assert.equal(res.status, 503, 'no KV: no limits, so refuse');
 

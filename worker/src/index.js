@@ -1,6 +1,6 @@
 // Stay informed signups: takes the homepage form post and adds the person to an
 // iContact list (API v2.2). Credentials live in Worker secrets, never in the site.
-// POST /letter sends a "Save the church" letter to the elders through Resend (see letter.js).
+// POST /letter sends a "Save the chapel" letter to Church leaders through Resend (see letter.js).
 import {validateLetter, buildEmail, sameAddress} from './letter.js';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -79,7 +79,7 @@ async function human(token, ip, env, fetchImpl) {
   }
 }
 
-// One letter per email address, ever, and a daily cap, so the form can't be used to flood the elders.
+// One letter per email address, ever, and a daily cap, so the form can't be used to flood their inboxes.
 // KV stores only a hash of each address and a count per day.
 async function sendLetter(request, body, env, fetchImpl, origin) {
   const {letter, error} = validateLetter(body);

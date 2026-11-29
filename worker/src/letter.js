@@ -1,14 +1,18 @@
-// "Save the church" letters: the page shows this letter, and the Worker sends it to the elders
-// in the writer's name. The elders' addresses and the BCC address are Worker secrets, because
+// "Save the chapel" letters: the page shows this letter, and the Worker sends it to the two Church
+// leaders who decide (Elder Massimo De Feo, over the Southeast; Bishop W. Christopher Waddell, over
+// buildings) in the writer's name. Their addresses and the BCC address are Worker secrets, because
 // this repo is public. Edit the wording here; the page and the emails both read from it.
-export const CHURCH = '[Church name]';
-export const SUBJECT = `Please don’t demolish ${CHURCH}`;
+// Wording follows Tim and Nicole's advice: peace and refuge for everyone, not the condos. Use the
+// Church's full name, not "LDS". The Oaks quote is from his Christmas post on X, as its preview shows it.
+export const CHAPEL = 'the Miami Beach chapel';
+export const SUBJECT = 'Please preserve the Miami Beach chapel';
 export const LETTER = [
-  'Dear Elders,',
-  `I’m writing to ask you not to demolish the ${CHURCH} building.`,
-  'It has been part of our neighborhood for generations. People were married, baptized and remembered there, and it’s one of the places that makes Miami Beach feel like home. Once it’s gone, it can’t be brought back.',
-  'Please give us the chance to find a way to keep it standing, whether that’s restoration, a shared use or a partner who can help. Many of us want to help.',
-  'Thank you for reading this and for caring for this community.',
+  'Dear Elder De Feo and Bishop Waddell,',
+  'I’m writing to ask you to preserve the Miami Beach chapel of The Church of Jesus Christ of Latter-day Saints and restore it to full use, rather than demolish it.',
+  'In a time of so much division and uncertainty, this chapel is more than a building. It is a place of peace where people can feel God’s love, and a refuge from the noise of the world. For more than 25 years it has brought light and unity to our community, welcoming members, neighbors and visitors from around the world, of every background and belief.',
+  'This Christmas season, President Oaks wrote that he and Sister Oaks are “deeply aware of the serious trials and uncertainties that concern many of you.” Here in Miami Beach, this chapel is one of the places people go to find the peace that helps them through those trials. South Florida has few places like it, and once it is gone, it cannot be replaced.',
+  'People across Miami Beach and the surrounding area are asking that it be kept for the use of all, residents and visitors alike. Please preserve it.',
+  'Thank you for your service and for considering this request.',
 ];
 
 // Plain addresses only: no quotes, commas, angle brackets or other characters that mean something in a header or link.
