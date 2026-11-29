@@ -3,14 +3,15 @@
 // buildings) in the writer's name. Their addresses and the BCC address are Worker secrets, because
 // this repo is public. Edit the wording here; the page and the emails both read from it.
 // Wording follows Tim and Nicole's advice: peace and refuge for everyone, not the condos. Use the
-// Church's full name, not "LDS". The Oaks quote is from his Christmas post on X, as its preview shows it.
+// Church's full name, not "LDS". The Oaks quotes are word for word from his Christmas 2026 post on X
+// (x.com/OaksDallinH/status/2127054994339975488).
 export const CHAPEL = 'the Miami Beach chapel';
 export const SUBJECT = 'Please preserve the Miami Beach chapel';
 export const LETTER = [
   'Dear Elder De Feo and Bishop Waddell,',
   'I’m writing to ask you to preserve the Miami Beach chapel of The Church of Jesus Christ of Latter-day Saints and restore it to full use, rather than demolish it.',
   'In a time of so much division and uncertainty, this chapel is more than a building. It is a place of peace where people can feel God’s love, and a refuge from the noise of the world. For more than 25 years it has brought light and unity to our community, welcoming members, neighbors and visitors from around the world, of every background and belief.',
-  'This Christmas season, President Oaks wrote that he and Sister Oaks are “deeply aware of the serious trials and uncertainties that concern many of you.” Here in Miami Beach, this chapel is one of the places people go to find the peace that helps them through those trials. South Florida has few places like it, and once it is gone, it cannot be replaced.',
+  'This Christmas season, President Oaks wrote that he and Sister Oaks are “deeply aware of the serious trials and uncertainties that concern many of you,” and invited us to “seek the peace that comes from the Lord.” Here in Miami Beach, this chapel is where so many of us go to find that peace. South Florida has few places like it, and once it is gone, it cannot be replaced.',
   'People across Miami Beach and the surrounding area are asking that it be kept for the use of all, residents and visitors alike. Please preserve it.',
   'Thank you for your service and for considering this request.',
 ];
