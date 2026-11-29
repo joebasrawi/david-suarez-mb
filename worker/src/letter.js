@@ -11,8 +11,21 @@ export const LETTER = [
   'Thank you for reading this and for caring for this community.',
 ];
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+// Plain addresses only: no quotes, commas, angle brackets or other characters that mean something in a header or link.
+const EMAIL = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
+const clean = (value, max) => String(value ?? '').replace(CONTROL, '').replace(/\s+/g, ' ').trim().slice(0, max);
+// A name needs at least one letter once the characters a From header can't carry are removed.
+const realName = value => /[\p{L}\p{N}]/u.test(displayName(value));
+
+// The address with Gmail's dots and everyone's +tags removed, so one person can't write twice
+// as ana+1@ and a.na@. Only used to spot repeats; the letter shows what they typed.
+export function sameAddress(email) {
+  let [user, domain] = email.toLowerCase().split('@');
+  user = user.split('+')[0];
+  if (domain === 'gmail.com' || domain === 'googlemail.com') { user = user.replace(/\./g, ''); domain = 'gmail.com'; }
+  return `${user}@${domain}`;
+}
 
 export function validateLetter(body) {
   const letter = {
@@ -20,10 +33,10 @@ export function validateLetter(body) {
     lastName: clean(body?.lastName, 60),
     email: clean(body?.email, 254).toLowerCase(),
     // Keep the writer's own line breaks, but nothing else unusual.
-    note: String(body?.note ?? '').replace(/\r\n?/g, '\n').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500),
+    note: String(body?.note ?? '').replace(/\r\n?/g, '\n').replace(CONTROL, '').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500),
   };
-  if (!letter.firstName) return {error: 'first_name'};
-  if (!letter.lastName) return {error: 'last_name'};
+  if (!realName(letter.firstName)) return {error: 'first_name'};
+  if (!realName(letter.lastName)) return {error: 'last_name'};
   if (!EMAIL.test(letter.email)) return {error: 'email'};
   return {letter};
 }

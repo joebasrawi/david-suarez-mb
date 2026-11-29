@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {handle} from '../worker/src/index.js';
-import {validateLetter, buildEmail, LETTER, SUBJECT} from '../worker/src/letter.js';
+import {validateLetter, buildEmail, sameAddress, LETTER, SUBJECT} from '../worker/src/letter.js';
 import {spanish} from '../locales/es.js';
 const root = new URL('../', import.meta.url);
 const read = file => readFile(new URL(file, root), 'utf8');
@@ -25,6 +25,11 @@ assert.deepEqual(validateLetter({firstName: ' Ana ', lastName: 'Diaz', email: 'A
 assert.equal(validateLetter({firstName: '', lastName: 'D', email: 'a@b.co'}).error, 'first_name');
 assert.equal(validateLetter({firstName: 'A', lastName: '', email: 'a@b.co'}).error, 'last_name');
 assert.equal(validateLetter({firstName: 'A', lastName: 'B', email: 'nope'}).error, 'email');
+assert.equal(validateLetter({firstName: '<>', lastName: 'B', email: 'a@b.co'}).error, 'first_name', 'a name with nothing left for the From header');
+for (const bad of ['a,b@c.co', 'a@b.co?cc=x@y.co', '"a"@b.co', 'a<b>@c.co']) assert.equal(validateLetter({firstName: 'A', lastName: 'B', email: bad}).error, 'email', bad);
+assert.equal(validateLetter({firstName: 'A\u0000na', lastName: 'B', email: 'a@b.co', note: 'x\u0007y'}).letter.firstName, 'Ana', 'control characters removed');
+assert.equal(sameAddress('A.N.A+x@Gmail.com'), 'ana@gmail.com');
+assert.equal(sameAddress('a.n+1@example.com'), 'a.n@example.com');
 assert.equal(validateLetter({firstName: 'A', lastName: 'B', email: 'a@b.co', note: 'x'.repeat(5000)}).letter.note.length, 1500);
 
 // The email: their name on our address, replies to them, the note and their signature in the body, nothing injected.
@@ -67,23 +72,27 @@ assert.equal(res.status, 409, 'one letter per address');
 assert.equal((await res.json()).error, 'already_sent');
 assert.equal(api.calls.length, 1);
 
+res = await handle(post({...ana, email: 'ana+again@example.com'}), env, api.impl);
+assert.equal(res.status, 409, 'a +tag is the same person');
 await handle(post({...ana, email: 'b@example.com'}), env, api.impl);
 res = await handle(post({...ana, email: 'c@example.com'}), env, api.impl);
 assert.equal(res.status, 429, 'daily cap');
 assert.equal((await res.json()).error, 'daily_cap');
 
-res = await handle(post({...ana, firstName: ''}), {...baseEnv}, fakeResend().impl);
+res = await handle(post({...ana, firstName: ''}), {...baseEnv, LETTERS: fakeKV()}, fakeResend().impl);
 assert.equal(res.status, 400);
 assert.equal((await res.json()).error, 'first_name');
 
-res = await handle(post(ana), {...baseEnv, LETTER_TO: ''}, fakeResend().impl);
+res = await handle(post(ana), {...baseEnv, LETTER_TO: '', LETTERS: fakeKV()}, fakeResend().impl);
 assert.equal(res.status, 503, 'no elders configured: refuse rather than send nowhere');
+res = await handle(post(ana), baseEnv, fakeResend().impl);
+assert.equal(res.status, 503, 'no KV: no limits, so refuse');
 
-res = await handle(post(ana, {origin: 'https://evil.test'}), baseEnv, fakeResend().impl);
+res = await handle(post(ana, {origin: 'https://evil.test'}), {...baseEnv, LETTERS: fakeKV()}, fakeResend().impl);
 assert.equal(res.status, 403);
 
 api = fakeResend();
-res = await handle(post({...ana, website: 'bot'}), baseEnv, api.impl);
+res = await handle(post({...ana, website: 'bot'}), {...baseEnv, LETTERS: fakeKV()}, api.impl);
 assert.equal(res.status, 200);
 assert.equal(api.calls.length, 0, 'the hidden field drops bots silently');
 
@@ -92,8 +101,26 @@ res = await handle(post(ana), env, fakeResend(500).impl);
 assert.equal(res.status, 502);
 assert.equal(env.LETTERS.map.size, 0, 'a failed send can be retried');
 
-res = await handle(post(ana), {...baseEnv, LETTER_LIMIT: {limit: async () => ({success: false})}}, fakeResend().impl);
+res = await handle(post(ana), {...baseEnv, LETTERS: fakeKV(), LETTER_LIMIT: {limit: async () => ({success: false})}}, fakeResend().impl);
 assert.equal(res.status, 429, 'per-IP rate limit');
 assert.equal((await res.json()).error, 'slow_down');
+
+res = await handle(post(ana), {...baseEnv, LETTERS: fakeKV()}, fakeResend(409).impl);
+assert.equal(res.status, 409, 'Resend idempotency conflict reads as already sent');
+assert.equal((await res.json()).error, 'already_sent');
+
+env = {...baseEnv, LETTERS: {...fakeKV(), put: async () => { throw new Error('kv down'); }}};
+res = await handle(post(ana), env, fakeResend().impl);
+assert.equal(res.status, 200, 'a KV write failure after sending still reports success');
+
+// Routing: a trailing slash still sends a letter; any other path never becomes a signup.
+api = fakeResend();
+res = await handle(new Request('https://worker.test/letter/', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: 'https://davidsuarezmb.com'}, body: JSON.stringify(ana)}), {...baseEnv, LETTERS: fakeKV()}, api.impl);
+assert.equal(res.status, 200);
+assert.equal(api.calls[0]?.url, 'https://api.resend.com/emails');
+api = fakeResend();
+res = await handle(new Request('https://worker.test/leter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: 'https://davidsuarezmb.com'}, body: JSON.stringify(ana)}), {...baseEnv, LETTERS: fakeKV()}, api.impl);
+assert.equal(res.status, 404);
+assert.equal(api.calls.length, 0);
 
 console.log('Save the church: page, letter, email and Worker /letter route all check out.');

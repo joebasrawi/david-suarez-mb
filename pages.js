@@ -47,9 +47,10 @@ function letterPage(){
  const messages={first_name:'Please enter your first name.',last_name:'Please enter your last name.',email:'Please enter a valid email address.',already_sent:'A letter from this email address has already been sent. Thank you!',slow_down:'Please wait a minute and try again.',daily_cap:'We’ve reached today’s limit. Please try again tomorrow.',not_ready:'Letters aren’t connected yet.'};
  const say=(text,state)=>{status.textContent=text;status.dataset.state=state||'';};
  const field={first_name:'firstName',last_name:'lastName',email:'email'};
+ const emptyName=nameOut.textContent;
  form.addEventListener('input',()=>{
   const d=Object.fromEntries(new FormData(form)),name=`${d.firstName.trim()} ${d.lastName.trim()}`.trim();
-  nameOut.textContent=name||nameOut.dataset.empty||(nameOut.dataset.empty=nameOut.textContent);
+  nameOut.textContent=name||emptyName;
   noteOut.textContent=d.note.trim();noteOut.hidden=!d.note.trim();
  });
  form.addEventListener('submit',async event=>{
