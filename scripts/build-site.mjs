@@ -7,7 +7,7 @@ import {aboutLayout, commissionLayout, directoryLayout, projectsLayout} from './
 import {SUBJECT, LETTER} from '../worker/src/letter.js';
 // The letter route of the signup Worker. Empty until the Worker with POST /letter is deployed:
 // the old Worker would treat a letter as a Stay informed signup. Until then the form says letters aren’t connected yet.
-export const LETTER_ENDPOINT = '';
+export const LETTER_ENDPOINT = 'https://davidsuarezmb-signup.davidsuarezmb.workers.dev/letter';
 // Cloudflare Turnstile "are you human" check (widget "davidsuarezmb.com letters" on Joe's account; the secret is on the Worker).
 export const TURNSTILE_SITEKEY = '0x4AAAAAAGYkj--5WT0bfr2A';
 const root = new URL('../',import.meta.url);
