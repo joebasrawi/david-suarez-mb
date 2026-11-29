@@ -5,13 +5,18 @@ const CORAL = '#ff6a45', MINT = '#78d6c8', AMBER = '#edbd79', TALLER = '#bfefff'
 
 const loadScript = src => new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Could not load ' + src)); document.head.appendChild(s); });
 const loadCss = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); };
+// Start downloading Cesium as soon as the page knows it will use it, while the map data is still on its way.
+let cesium = null;
+export function preload() {
+  window.CESIUM_BASE_URL = BASE;
+  cesium ||= (loadCss(BASE + 'Widgets/widgets.css'), loadScript(BASE + 'Cesium.js'));
+  return cesium;
+}
 const ring = g => (g.type === 'Polygon' ? g.coordinates[0] : g.coordinates[0][0]);
 const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export async function create({ data, apps, byId, cb, key }) {
-  window.CESIUM_BASE_URL = BASE;
-  loadCss(BASE + 'Widgets/widgets.css');
-  await loadScript(BASE + 'Cesium.js');
+  await preload();
   const C = window.Cesium;
   C.GoogleMaps.defaultApiKey = key;
 
@@ -20,9 +25,17 @@ export async function create({ data, apps, byId, cb, key }) {
   const viewer = new C.Viewer(container, {
     globe: false, baseLayer: false, baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
     navigationHelpButton: false, animation: false, timeline: false, fullscreenButton: false, infoBox: false,
-    selectionIndicator: false
+    selectionIndicator: false,
+    // Draw only when something changes (camera, tiles, overlays), not 60 times a second while the map sits still.
+    requestRenderMode: true, maximumRenderTimeChange: Infinity
   });
   const scene = viewer.scene;
+  // Keep drawing for a moment after a change, so geometry that Cesium builds in the background shows up when it's ready.
+  let kickUntil = 0;
+  const kick = (ms = 1200) => {
+    const was = kickUntil > performance.now(); kickUntil = Math.max(kickUntil, performance.now() + ms); scene.requestRender();
+    if (!was) (function tick() { if (performance.now() < kickUntil) { scene.requestRender(); requestAnimationFrame(tick); } })();
+  };
   scene.screenSpaceCameraController.minimumZoomDistance = 60;
   scene.screenSpaceCameraController.maximumZoomDistance = 40000;
 
@@ -30,48 +43,50 @@ export async function create({ data, apps, byId, cb, key }) {
   scene.primitives.add(tileset);
   container.classList.add('is-photo');
 
-  // Ground level: sample the sea surface just off the beach (ellipsoid height) and add ~1.5 m for street level.
-  let ground = -24.5;
-  try {
-    const [sea] = await Promise.race([
-      scene.sampleHeightMostDetailed([C.Cartographic.fromDegrees(-80.1165, 25.8005)], [tileset]),
-      new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 6000))
-    ]);
-    if (Number.isFinite(sea?.height) && sea.height < 0 && sea.height > -40) ground = sea.height + 1.5;
-  } catch { /* keep the estimate */ }
+  // Street level in ellipsoid height (Miami Beach sits about 25 m below the WGS84 ellipsoid). A fixed value: sampling the
+  // tiles for it never resolved over open water and held the whole map back for its 6-second timeout.
+  const ground = -24.5;
 
   const feet = ft => ft * 0.3048;
   const projM = a => (a.heightFt ? feet(a.heightFt) : 0);
   const fromRing = r => C.Cartesian3.fromDegreesArray(r.flat());
   let grow = cb.reduced ? 1 : 0;
 
-  // Parcels: approved = translucent coral volume (grows to height) + draped coral; review = pulsing mint drape on the real ground.
-  const entities = [];
+  // Parcels: approved = translucent coral volume (grows to height) + draped coral; review = mint drape on the real ground.
+  // Colors and heights are constant so Cesium can batch them; a CallbackProperty would rebuild every polygon on every frame.
+  // Only the volumes' height is animated, during the opening grow, and it is frozen to a number when the grow ends.
+  const color = (css, alpha) => C.Color.fromCssColorString(css).withAlpha(alpha);
+  const drapeColor = (a, on) => a.layer === 'dev' ? color(AMBER, on ? .7 : a.stage === 'approved' ? .38 : .26)
+    : a.stage === 'approved' ? color(CORAL, on ? .6 : .35) : color(MINT, on ? .7 : .45);
+  const volColor = (a, on) => color(a.layer === 'dev' ? AMBER : CORAL, on ? .72 : a.layer === 'dev' ? .42 : .5);
+  const entities = [], volumes = [], byApp = new Map();
   const seen = new Set();
+  viewer.entities.suspendEvents();
   for (const f of data.parcels.features) {
     const a = byId.get(f.properties.id); if (!a) continue;
     const k = JSON.stringify(ring(f.geometry)[0]); if (seen.has(k)) continue; seen.add(k);
-    const dev = a.layer === 'dev', main = dev ? AMBER : CORAL;
+    const dev = a.layer === 'dev';
     const hierarchy = new C.PolygonHierarchy(fromRing(ring(f.geometry)));
+    const mine = byApp.get(a.id) || []; byApp.set(a.id, mine);
     if (a.stage === 'approved' && projM(a) > 0) {
-      entities.push(viewer.entities.add({ id: `ll:${a.id}:vol:${entities.length}`, polygon: {
-        hierarchy, height: ground, extrudedHeight: new C.CallbackProperty(() => ground + Math.max(0.5, projM(a) * grow), false),
-        material: new C.ColorMaterialProperty(new C.CallbackProperty(() => C.Color.fromCssColorString(main).withAlpha(state.active === a.id ? .72 : dev ? .42 : .5), false)),
-        outline: true, outlineColor: C.Color.fromCssColorString(dev ? '#f8e4bd' : '#ffd2c4'), outlineWidth: 1 }, properties: { app: a.id, stage: a.stage, layer: a.layer } }));
+      const top = ground + Math.max(0.5, projM(a));
+      const e = viewer.entities.add({ id: `ll:${a.id}:vol:${entities.length}`, polygon: {
+        hierarchy, height: ground, extrudedHeight: grow >= 1 ? top : new C.CallbackProperty(() => ground + Math.max(0.5, projM(a) * grow), false),
+        material: volColor(a, false),
+        outline: true, outlineColor: C.Color.fromCssColorString(dev ? '#f8e4bd' : '#ffd2c4'), outlineWidth: 1 }, properties: { app: a.id, stage: a.stage, layer: a.layer } });
+      entities.push(e); volumes.push({ e, top }); mine.push({ e, a, vol: true });
     }
-    entities.push(viewer.entities.add({ id: `ll:${a.id}:drape:${entities.length}`, polygon: {
-      hierarchy, classificationType: C.ClassificationType.CESIUM_3D_TILE,
-      material: new C.ColorMaterialProperty(new C.CallbackProperty(t => {
-        if (dev) return C.Color.fromCssColorString(AMBER).withAlpha(state.active === a.id ? .7 : a.stage === 'approved' ? .38 : .26);
-        if (a.stage === 'approved') return C.Color.fromCssColorString(CORAL).withAlpha(.35);
-        const p = cb.reduced ? .5 : (Math.sin(performance.now() / 520) + 1) / 2;
-        return C.Color.fromCssColorString(MINT).withAlpha(state.active === a.id ? .7 : .28 + p * .3);
-      }, false)) }, properties: { app: a.id, stage: a.stage, layer: a.layer } }));
+    const e = viewer.entities.add({ id: `ll:${a.id}:drape:${entities.length}`, polygon: {
+      hierarchy, classificationType: C.ClassificationType.CESIUM_3D_TILE, material: drapeColor(a, false) }, properties: { app: a.id, stage: a.stage, layer: a.layer } });
+    entities.push(e); mine.push({ e, a, vol: false });
   }
+  viewer.entities.resumeEvents();
+  const highlight = (id, on) => { for (const { e, a, vol } of byApp.get(id) || []) e.polygon.material = vol ? volColor(a, on) : drapeColor(a, on); };
 
   // HTML pins that ride on top of each site.
   const layer = document.createElement('div'); layer.className = 'pin-layer'; container.appendChild(layer);
   const pins = new Map();
+  const pinTop = a => C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + (a.stage === 'approved' ? projM(a) : 0) * grow + 12);
   for (const a of apps) {
     if (!a.center) continue;
     const el = document.createElement('button');
@@ -82,21 +97,26 @@ export async function create({ data, apps, byId, cb, key }) {
     el.addEventListener('click', ev => { ev.stopPropagation(); cb.pick(a.id); });
     el.addEventListener('mouseenter', () => cb.hover(a.id, true));
     el.addEventListener('mouseleave', () => cb.hover(a.id, false));
-    pins.set(a.id, { el, wrap, a });
+    pins.set(a.id, { el, wrap, a, top: pinTop(a), shown: null, x: NaN, y: NaN });
   }
+  // Pins follow the camera after each draw (which, in request-render mode, only happens when something moved).
+  // Hidden pins are skipped, the anchor points are computed once (again only while the towers grow), and the DOM is
+  // written only when a pin actually moves or appears.
   const toWindow = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates;
-  const scratch = new C.Cartesian2();
+  const scratch = new C.Cartesian2(), toPin = new C.Cartesian3();
+  let pinGrow = grow;
   scene.postRender.addEventListener(() => {
-    const camPos = scene.camera.positionWC;
-    for (const { wrap, a, el } of pins.values()) {
-      if (el.classList.contains('is-dim')) { wrap.style.opacity = '0'; wrap.style.pointerEvents = 'none'; continue; }
-      wrap.style.pointerEvents = '';
-      const top = C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + (a.stage === 'approved' ? projM(a) : 0) * grow + 12);
-      const p = toWindow(scene, top, scratch);
-      const behind = C.Cartesian3.dot(C.Cartesian3.subtract(top, camPos, new C.Cartesian3()), scene.camera.directionWC) < 0;
-      if (!p || behind) { wrap.style.opacity = '0'; continue; }
-      wrap.style.opacity = '';
-      wrap.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
+    const cam = scene.camera, camPos = cam.positionWC, w = scene.canvas.clientWidth, h = scene.canvas.clientHeight;
+    const regrow = pinGrow !== grow; pinGrow = grow;
+    for (const pin of pins.values()) {
+      if (pin.hidden) continue;
+      if (regrow && pin.a.stage === 'approved') pin.top = pinTop(pin.a);
+      const p = C.Cartesian3.dot(C.Cartesian3.subtract(pin.top, camPos, toPin), cam.directionWC) > 0 ? toWindow(scene, pin.top, scratch) : null;
+      const show = !!p && p.x > -60 && p.y > -20 && p.x < w + 60 && p.y < h + 80;
+      if (show !== pin.shown) { pin.shown = show; pin.wrap.style.visibility = show ? '' : 'hidden'; }
+      if (!show) continue;
+      const x = Math.round(p.x), y = Math.round(p.y);
+      if (x !== pin.x || y !== pin.y) { pin.x = x; pin.y = y; pin.wrap.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; }
     }
   });
 
@@ -105,6 +125,7 @@ export async function create({ data, apps, byId, cb, key }) {
   function buildFlood() {
     floodEntities = [];
     if (!cb.flood) return;
+    viewer.entities.suspendEvents();
     const colors = { VE: ['#3d7bff', .4], AE: ['#43a6e8', .28], X: ['#8fd0ef', .12] };
     const polys = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
     const hier = rings => new C.PolygonHierarchy(fromRing(rings[0]), rings.slice(1).map(h => new C.PolygonHierarchy(fromRing(h))));
@@ -115,6 +136,7 @@ export async function create({ data, apps, byId, cb, key }) {
     const fa = { Frequently: .75, Occasionally: .5, Rarely: .3 };
     for (const f of cb.flood.tidal.features) for (const rings of polys(f.geometry))
       floodEntities.push(viewer.entities.add({ show: false, polygon: { hierarchy: hier(rings), classificationType: C.ClassificationType.CESIUM_3D_TILE, material: C.Color.fromCssColorString('#6fe3ff').withAlpha(fa[f.properties.freq] || .4) } }));
+    viewer.entities.resumeEvents();
   }
 
   // Overlays for the extra views, built on first use and draped on the tiles.
@@ -125,12 +147,14 @@ export async function create({ data, apps, byId, cb, key }) {
     const lines = g => (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []);
     const area = (fc, col, alpha) => { for (const f of fc?.features || []) for (const rings of polys(f.geometry)) list.push(viewer.entities.add({ polygon: { hierarchy: new C.PolygonHierarchy(fromRing(rings[0])), classificationType: C.ClassificationType.CESIUM_3D_TILE, material: C.Color.fromCssColorString(col).withAlpha(typeof alpha === 'function' ? alpha(f) : alpha) } })); };
     const line = (fc, col, width, alpha = .95) => { for (const f of fc?.features || []) for (const c of lines(f.geometry)) list.push(viewer.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArray(c.flat()), width: typeof width === 'function' ? width(f) : width, clampToGround: true, classificationType: C.ClassificationType.CESIUM_3D_TILE, material: C.Color.fromCssColorString(typeof col === 'function' ? col(f) : col).withAlpha(alpha) } })); };
+    viewer.entities.suspendEvents();
     if (name === 'parks') area(OV.parks, '#5fd38a', .4);
     if (name === 'beaches') area(OV.beaches, '#f4dca0', .3);
     if (name === 'str') area(OV.str, '#c18cff', f => Math.min(.75, .3 + f.properties.licensed / 60));
     if (name === 'bikeways') line(OV.bikeways, '#9be564', f => (f.properties.protected ? 5 : 3.5));
     if (name === 'trolley') line(OV.trolleyRoutes, '#ffd166', 5);
     if (name === 'closures') line(OV.closures, f => ((f.properties.expires || '') >= new Date().toISOString().slice(0, 10) ? '#ff8a3d' : '#a3654a'), 6);
+    viewer.entities.resumeEvents();
   }
 
   // Rings (¼ mile, 1 mile) draped on the real ground, and tinted "taller than this project" buildings.
@@ -162,11 +186,14 @@ export async function create({ data, apps, byId, cb, key }) {
       return 2 * R * Math.asin(Math.sqrt(Math.sin(dLat / 2) ** 2 + Math.cos(a.center[1] * k) * Math.cos(c[1] * k) * Math.sin(dLng / 2) ** 2)) <= 1609;
     }).slice(0, 400);
     if (state.active !== a.id) return;
+    viewer.entities.suspendEvents();
     for (const f of near) {
       tallerEntities.push(viewer.entities.add({ polygon: {
         hierarchy: new C.PolygonHierarchy(fromRing(ring(f.geometry))), height: ground - 3, extrudedHeight: ground + feet(f.properties.h) + 4,
         classificationType: C.ClassificationType.CESIUM_3D_TILE, material: C.Color.fromCssColorString(TALLER).withAlpha(.42) } }));
     }
+    viewer.entities.resumeEvents();
+    kick(2500);
   }
 
   // Camera
@@ -181,8 +208,13 @@ export async function create({ data, apps, byId, cb, key }) {
   const handler = new C.ScreenSpaceEventHandler(scene.canvas);
   const appAt = pos => { const picked = scene.pick(pos); const id = picked?.id?.id; return typeof id === 'string' && id.startsWith('ll:') ? byId.get(id.split(':')[1]) : null; };
   handler.setInputAction(e => { const a = appAt(e.position); if (a) cb.pick(a.id); }, C.ScreenSpaceEventType.LEFT_CLICK);
-  let lastHover = null;
+  // Hover picking costs a render pass, so it runs at most every 80 ms and not while a mouse button is down (dragging).
+  let lastHover = null, lastPick = 0, buttons = 0;
+  scene.canvas.addEventListener('pointerdown', e => { buttons = e.buttons; });
+  addEventListener('pointerup', () => { buttons = 0; });
   handler.setInputAction(e => {
+    const now = performance.now();
+    if (buttons || now - lastPick < 80) return; lastPick = now;
     const a = appAt(e.endPosition);
     scene.canvas.style.cursor = a ? 'pointer' : '';
     if (a) { tip.innerHTML = cb.tip(a); tip.hidden = false; tip.style.transform = `translate(${e.endPosition.x + 14}px, ${e.endPosition.y + 14}px)`; }
@@ -190,21 +222,27 @@ export async function create({ data, apps, byId, cb, key }) {
     if ((a?.id || null) !== lastHover) { lastHover = a?.id || null; cb.hover(lastHover, !!lastHover); }
   }, C.ScreenSpaceEventType.MOUSE_MOVE);
 
+  const freeze = () => { for (const { e, top } of volumes) e.polygon.extrudedHeight = top; kick(); };
   const animateGrow = (ms = 2200) => {
-    if (cb.reduced) { grow = 1; return; }
+    if (cb.reduced || grow >= 1) { grow = 1; freeze(); return; }
     const t0 = performance.now();
-    (function step(now) { grow = ease(Math.min(1, (now - t0) / ms)); if (grow < 1) requestAnimationFrame(step); })(t0);
+    (function step(now) {
+      grow = ease(Math.min(1, (now - t0) / ms)); scene.requestRender();
+      if (grow < 1) requestAnimationFrame(step); else freeze();
+    })(t0);
   };
 
   return {
     intro() {
-      scene.camera.setView({ destination: C.Cartesian3.fromDegrees(-80.135, 25.80, 30000), orientation: { heading: 0, pitch: H(-89), roll: 0 } });
-      fly(home(), 4.2);
-      setTimeout(animateGrow, cb.reduced ? 0 : 3000);
+      // Start lower than before (30 km) so the first tiles that load are closer to the ones the home view needs.
+      scene.camera.setView({ destination: C.Cartesian3.fromDegrees(-80.135, 25.80, 18000), orientation: { heading: 0, pitch: H(-89), roll: 0 } });
+      fly(home(), 3.4);
+      setTimeout(animateGrow, cb.reduced ? 0 : 2400);
     },
     hover(id) { pins.forEach(({ el }, k) => el.classList.toggle('is-hover', k === id)); },
     select(a, { fly: go = true } = {}) {
-      state.active = a.id;
+      if (state.active && state.active !== a.id) highlight(state.active, false);
+      state.active = a.id; highlight(a.id, true); kick();
       pins.forEach(({ el }, k) => el.classList.toggle('is-active', k === a.id));
       if (a.center) { showRings(a); showTaller(a); }
       if (go && a.center) {
@@ -221,29 +259,49 @@ export async function create({ data, apps, byId, cb, key }) {
       }
     },
     clear() {
-      state.active = null;
+      if (state.active) highlight(state.active, false);
+      state.active = null; kick();
       pins.forEach(({ el }) => el.classList.remove('is-active'));
       clearRings(); clearTaller();
       fly(home(), 2.4);
     },
     filter(f) {
       for (const e of entities) e.show = cb.matches({ id: e.properties.app.getValue(), layer: e.properties.layer.getValue(), stage: e.properties.stage.getValue() }, f);
-      pins.forEach(({ el, a }) => el.classList.toggle('is-dim', !cb.matches(a, f)));
+      pins.forEach(pin => {
+        const hide = !cb.matches(pin.a, f);
+        pin.el.classList.toggle('is-dim', hide);
+        if (hide !== pin.hidden) { pin.hidden = hide; pin.wrap.style.display = hide ? 'none' : ''; pin.shown = null; pin.x = NaN; }
+      });
+      kick();
     },
-    // Keyboard flying: move along the ground relative to where the camera faces; speed scales with altitude.
+    // Keyboard flying. forward/right/turn/up are -1..1 (already eased by the caller). Moves follow the compass heading,
+    // so W goes where the view faces even when looking straight down, and the camera holds its height while it moves.
+    // Speed scales with height above the street. Q turns left, E turns right, both in place.
     move({ forward, right, turn, up }, dt, fast) {
       const cam = scene.camera; cam.cancelFlight();
-      const pos = cam.positionWC, normal = C.Ellipsoid.WGS84.geodeticSurfaceNormal(pos, new C.Cartesian3());
-      const height = Math.max(40, cam.positionCartographic.height - ground);
-      const speed = Math.min(2500, Math.max(35, height * 0.32)) * (fast ? 3 : 1) * dt;
-      const flat = v => { const d = C.Cartesian3.subtract(v, C.Cartesian3.multiplyByScalar(normal, C.Cartesian3.dot(v, normal), new C.Cartesian3()), new C.Cartesian3()); return C.Cartesian3.magnitude(d) < 1e-6 ? d : C.Cartesian3.normalize(d, d); };
-      if (forward) cam.move(flat(cam.directionWC), forward * speed);
-      if (right) cam.move(flat(cam.rightWC), right * speed);
-      if (up) { const h = cam.positionCartographic.height; if (!(up < 0 && h - ground < 45)) cam.move(normal, up * speed); }
-      if (turn) cam.look(normal, -turn * C.Math.toRadians(48) * (fast ? 2 : 1) * dt);
+      const carto = cam.positionCartographic, height = carto.height;
+      const speed = Math.min(2500, Math.max(35, Math.max(40, height - ground) * 0.32)) * (fast ? 3 : 1) * dt;
+      if (forward || right) {
+        const len = Math.hypot(forward, right), k = len > 1 ? 1 / len : 1;
+        const enu = C.Transforms.eastNorthUpToFixedFrame(cam.positionWC);
+        const east = C.Cartesian3.fromCartesian4(C.Matrix4.getColumn(enu, 0, new C.Cartesian4())), north = C.Cartesian3.fromCartesian4(C.Matrix4.getColumn(enu, 1, new C.Cartesian4()));
+        const h = cam.heading, f = forward * k, r = right * k;
+        // forward = north·cos h + east·sin h; right = east·cos h − north·sin h
+        const dx = f * Math.sin(h) + r * Math.cos(h), dy = f * Math.cos(h) - r * Math.sin(h);
+        const step = C.Cartesian3.add(C.Cartesian3.multiplyByScalar(east, dx, east), C.Cartesian3.multiplyByScalar(north, dy, north), new C.Cartesian3());
+        const target = C.Cartographic.fromCartesian(C.Cartesian3.add(cam.positionWC, C.Cartesian3.multiplyByScalar(step, speed, step), step));
+        cam.setView({ destination: C.Cartesian3.fromRadians(target.longitude, target.latitude, height), orientation: { heading: cam.heading, pitch: cam.pitch, roll: cam.roll } });
+      }
+      if (up) {
+        const floor = ground + 45, next = Math.max(floor, cam.positionCartographic.height + up * speed * 0.8);
+        const c = cam.positionCartographic;
+        cam.setView({ destination: C.Cartesian3.fromRadians(c.longitude, c.latitude, next), orientation: { heading: cam.heading, pitch: cam.pitch, roll: cam.roll } });
+      }
+      if (turn) cam.setView({ orientation: { heading: cam.heading + turn * C.Math.toRadians(60) * (fast ? 2 : 1) * dt, pitch: cam.pitch, roll: cam.roll } });
+      scene.requestRender();
     },
-    overlays(on) { for (const name of ['parks', 'beaches', 'str', 'bikeways', 'trolley', 'closures']) { if (on.includes(name) && !ovEntities[name]) buildOverlay(name); for (const e of ovEntities[name] || []) e.show = on.includes(name); } },
-    flood(on) { if (!floodEntities) buildFlood(); for (const e of floodEntities) e.show = on; },
-    relabel() { for (const e of ringEntities) if (e.label) e.label.text = ringLabel(e.properties.ring.getValue()); }
+    overlays(on) { for (const name of ['parks', 'beaches', 'str', 'bikeways', 'trolley', 'closures']) { if (on.includes(name) && !ovEntities[name]) buildOverlay(name); for (const e of ovEntities[name] || []) e.show = on.includes(name); } kick(2500); },
+    flood(on) { if (!floodEntities) buildFlood(); for (const e of floodEntities) e.show = on; kick(2500); },
+    relabel() { for (const e of ringEntities) if (e.label) e.label.text = ringLabel(e.properties.ring.getValue()); kick(); }
   };
 }

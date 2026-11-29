@@ -152,7 +152,7 @@ function bindSignup(form,endpoint,onSuccess){
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    const result=await response.json().catch(()=>({}));
-   if(response.ok&&result.ok){form.reset();say('Thanks! You’re signed up.','success');remember({signedUp:true});onSuccess?.();}
+   if(response.ok&&result.ok){window.suarezTrack?.('sign_up',{email:data.email,phone:data.phone,sms:!!data.smsConsent});form.reset();say('Thanks! You’re signed up.','success');remember({signedUp:true});onSuccess?.();}
    else say(messages[result.error]||'Something went wrong. Please try again.','error');
   }catch{say('Something went wrong. Please try again.','error');}
   finally{button.disabled=false;}
