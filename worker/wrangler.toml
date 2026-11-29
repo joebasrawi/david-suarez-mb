@@ -12,3 +12,23 @@ ALLOWED_ORIGINS = "https://davidsuarezmb.com,https://www.davidsuarezmb.com"
 ICONTACT_ACCOUNT_ID = "1783545"
 ICONTACT_FOLDER_ID = "17163"
 ICONTACT_LIST_ID = "212967"
+LETTER_FROM = "letters@davidsuarezmb.com"
+LETTER_DAILY_CAP = "300"
+
+# "Save the church" letters (POST /letter). Secrets, because this repo is public:
+#   npx wrangler secret put RESEND_API_KEY   (send-only key; davidsuarezmb.com is verified in Resend)
+#   npx wrangler secret put LETTER_TO        (the elders, comma-separated)
+#   npx wrangler secret put LETTER_BCC       (who gets a copy of every letter, comma-separated)
+#   TURNSTILE_SECRET                         (set Nov 29 from the Turnstile widget "davidsuarezmb.com letters" on Joe's account)
+#   npx wrangler secret put LETTERS_EXPORT_PASSWORD  (password for GET /letters.csv, the download of every letter)
+# Optional var ICONTACT_CHAPEL_LIST_ID: the iContact list (folder 17163) for people who tick "Keep me updated about the chapel".
+# LETTERS remembers which addresses already wrote (hashed), counts letters per day, and keeps each letter (letter:<time>).
+[[kv_namespaces]]
+binding = "LETTERS"
+id = "21e5bb1528254e8cb2cdc589d2a793c5"
+
+# At most 3 letters a minute from one IP address.
+[[ratelimits]]
+name = "LETTER_LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

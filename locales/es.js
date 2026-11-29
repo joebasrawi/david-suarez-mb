@@ -728,4 +728,23 @@ Police|Policía
 Fire|Bomberos
 Parks and Recreation|Parques y Recreación
 Citywide|Toda la ciudad
+Your letter|Su carta
+Subject|Asunto
+Your name|Su nombre
+Add a personal note (optional)|Agregue una nota personal (opcional)
+Send my letter|Enviar mi carta
+Please enter your last name.|Escriba su apellido.
+A letter from this email address has already been sent. Thank you!|Ya se envió una carta desde este correo electrónico. ¡Gracias!
+Please wait a minute and try again.|Espere un minuto y vuelva a intentarlo.
+We’ve reached today’s limit. Please try again tomorrow.|Llegamos al límite de hoy. Vuelva a intentarlo mañana.
+Letters aren’t connected yet.|Las cartas aún no están conectadas.
+Sending your letter…|Enviando su carta…
+Please complete the check above, then try again.|Complete la verificación de arriba y vuelva a intentarlo.
+Ask Church leaders to preserve the chapel instead of demolishing it. Add your name and the website sends your letter to them.|Pida a los líderes de la Iglesia que conserven la capilla en lugar de demolerla. Agregue su nombre y el sitio les enviará su carta.
+Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a record of each letter.|Su carta llega a los líderes de la Iglesia como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos un registro de cada carta.
+Keep me updated about the chapel.|Manténganme al tanto sobre la capilla.
+Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
+Letters about the chapel|Cartas sobre la capilla
+Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
+When you send a letter from the Save the Miami Beach chapel page, we send your name, email address and note to the Church leaders it’s addressed to, through Resend, our email service. Their replies go to you. We keep a record of each letter (your name, email address, note and the date) so we can count them, and so the same person can’t send twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. We only email you about the chapel if you check “Keep me updated about the chapel”, and every email has an unsubscribe link.|Cuando envía una carta desde la página Salvemos la capilla de Miami Beach, enviamos su nombre, correo electrónico y nota a los líderes de la Iglesia a quienes va dirigida, a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos un registro de cada carta (su nombre, correo electrónico, nota y la fecha) para contarlas y para que la misma persona no envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Solo le escribimos sobre la capilla si marca “Manténganme al tanto sobre la capilla”, y cada correo tiene un enlace para darse de baja.
 `.trim().split('\n').map(line => line.split('|'))));
