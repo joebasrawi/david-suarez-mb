@@ -14,6 +14,8 @@ ICONTACT_FOLDER_ID = "17163"
 ICONTACT_LIST_ID = "212967"
 LETTER_FROM = "letters@davidsuarezmb.com"
 LETTER_DAILY_CAP = "300"
+# "Keep me updated about the chapel" box: iContact list "Save the Miami Beach chapel" (folder 17163), created Nov 29.
+ICONTACT_CHAPEL_LIST_ID = "213165"
 
 # "Save the church" letters (POST /letter). Secrets, because this repo is public:
 #   npx wrangler secret put RESEND_API_KEY   (send-only key; davidsuarezmb.com is verified in Resend)
@@ -21,7 +23,6 @@ LETTER_DAILY_CAP = "300"
 #   npx wrangler secret put LETTER_BCC       (who gets a copy of every letter, comma-separated)
 #   TURNSTILE_SECRET                         (set Nov 29 from the Turnstile widget "davidsuarezmb.com letters" on Joe's account)
 #   npx wrangler secret put LETTERS_EXPORT_PASSWORD  (password for GET /letters.csv, the download of every letter)
-# Optional var ICONTACT_CHAPEL_LIST_ID: the iContact list (folder 17163) for people who tick "Keep me updated about the chapel".
 # LETTERS remembers which addresses already wrote (hashed), counts letters per day, and keeps each letter (letter:<time>).
 [[kv_namespaces]]
 binding = "LETTERS"
