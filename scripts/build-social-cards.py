@@ -39,6 +39,8 @@ PAGES = {
     'privacy': dict(kicker='davidsuarezmb.com', headline='Your *privacy*'),
     'resident-guide': dict(kicker='Residents', headline='Your Miami Beach *resident guide*'),
     'ride': dict(kicker='Proposed at City Hall', headline='No e-bikes or e-scooters *under 15*'),
+    'save-the-church': dict(kicker='Write to the elders', headline='Save *the church*',
+                            sub='Ask them not to demolish the building. It takes a minute.'),
     'search': dict(kicker='Search', headline='Explore *Miami Beach*'),
     'g20': dict(kicker='December 10–16, 2026', headline='G20 *traffic* guide',
                 sub='Collins Avenue · 44th to 47th streets. Lane closures, parking and transit.'),

@@ -39,6 +39,36 @@ async function lawPage(){
  ['#law-search','#law-stage','#law-type'].forEach(id=>$(id).addEventListener(id==='#law-search'?'input':'change',()=>{limit=12;run();}));$('#law-more').addEventListener('click',()=>{limit+=12;run();});
  $('#law-registries').innerHTML=registries.items.map(r=>`<article class="help-box"><h2>${r.type==='ordinances'?'Ordinance':'Resolution'} registry</h2><p>Published index through ${date(r.currentThrough)}. This coverage date may lag the latest approved minutes.</p><div class="button-row"><a class="hub-button secondary" href="${e(r.registryPdf)}" target="_blank" rel="noreferrer">Open official index PDF ↗</a><a href="${e(r.recordsDirectory)}" target="_blank" rel="noreferrer">Document archive ↗</a></div></article>`).join('');run();
 }
+// Save the church: send a letter to the elders through the signup Worker's /letter route.
+function letterPage(){
+ const form=$('.letter-form');if(!form)return;
+ const endpoint=form.dataset.letterEndpoint,status=form.querySelector('.letter-status'),button=form.querySelector('button[type="submit"]');
+ const nameOut=$('[data-letter-name]'),noteOut=$('.letter-note-preview');
+ const messages={first_name:'Please enter your first name.',last_name:'Please enter your last name.',email:'Please enter a valid email address.',already_sent:'A letter from this email address has already been sent. Thank you!',slow_down:'Please wait a minute and try again.',daily_cap:'We’ve reached today’s limit. Please try again tomorrow.',not_ready:'Letters aren’t connected yet.'};
+ const say=(text,state)=>{status.textContent=text;status.dataset.state=state||'';};
+ const field={first_name:'firstName',last_name:'lastName',email:'email'};
+ form.addEventListener('input',()=>{
+  const d=Object.fromEntries(new FormData(form)),name=`${d.firstName.trim()} ${d.lastName.trim()}`.trim();
+  nameOut.textContent=name||nameOut.dataset.empty||(nameOut.dataset.empty=nameOut.textContent);
+  noteOut.textContent=d.note.trim();noteOut.hidden=!d.note.trim();
+ });
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const data=Object.fromEntries(new FormData(form));
+  const problem=!data.firstName.trim()?'first_name':!data.lastName.trim()?'last_name':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())?'email':'';
+  if(problem){say(messages[problem],'error');form.elements[field[problem]].focus();return;}
+  if(!endpoint){say(messages.not_ready,'error');return;}
+  button.disabled=true;say('Sending your letter…');
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const result=await response.json().catch(()=>({}));
+   if(response.ok&&result.ok){form.reset();form.dispatchEvent(new Event('input'));say('Thank you! Your letter is on its way to the elders.','success');}
+   else say(messages[result.error]||'Something went wrong. Please try again.',result.error==='already_sent'?'success':'error');
+  }catch{say('Something went wrong. Please try again.','error');}
+  finally{button.disabled=false;}
+ });
+}
+if(page==='save-the-church')letterPage();
 const handlers={'resident-guide':[guidePage,'#guide-list'],'meetings':[meetingsPage,'#upcoming-meetings'],'news':[newsPage,'#news-list'],'commission':[commissionPage,'#official-people'],'legislation':[lawPage,'#law-list']};
 if(handlers[page]){const [run,target]=handlers[page];Promise.resolve().then(run).catch(error=>{console.error(error);unavailable(target);}).finally(()=>document.dispatchEvent(new Event('page:ready')));}
 else document.dispatchEvent(new Event('page:ready'));

@@ -79,7 +79,7 @@ Unsubscribing|Cancelar la suscripción
 Every email has an unsubscribe link. You can also email the office and ask us to remove your information.|Cada correo electrónico incluye un enlace para cancelar la suscripción. También puede escribir a la oficina y pedirnos que eliminemos su información.
 Florida public records|Registros públicos de Florida
 Under Florida law, email addresses are public records. If you don’t want your email address released in response to a public records request, don’t send electronic mail to this entity. Instead, contact the office by phone or in writing.|Según la ley de Florida, las direcciones de correo electrónico son registros públicos. Si no desea que su dirección de correo electrónico se divulgue en respuesta a una solicitud de registros públicos, no envíe correo electrónico a esta entidad. En su lugar, comuníquese con la oficina por teléfono o por escrito.
-Last updated November 25, 2026.|Última actualización: November 25, 2026.
+Last updated November 29, 2026.|Última actualización: 29 de noviembre de 2026.
 Please enter your first name.|Escriba su nombre.
 Please enter a valid email address.|Escriba un correo electrónico válido.
 Please enter a valid phone number, or leave it blank.|Escriba un número de teléfono válido o deje el campo vacío.
@@ -722,4 +722,20 @@ Police|Policía
 Fire|Bomberos
 Parks and Recreation|Parques y Recreación
 Citywide|Toda la ciudad
+Ask the elders not to demolish the building. Add your name and the website sends your letter to them.|Pida a los ancianos que no demuelan el edificio. Agregue su nombre y el sitio les enviará su carta.
+Your letter|Su carta
+Subject|Asunto
+Your name|Su nombre
+Add a personal note (optional)|Agregue una nota personal (opcional)
+Send my letter|Enviar mi carta
+Your letter goes to the elders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a copy of each letter to count them.|Su carta llega a los ancianos como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos una copia de cada carta para contarlas.
+Please enter your last name.|Escriba su apellido.
+A letter from this email address has already been sent. Thank you!|Ya se envió una carta desde este correo electrónico. ¡Gracias!
+Please wait a minute and try again.|Espere un minuto y vuelva a intentarlo.
+We’ve reached today’s limit. Please try again tomorrow.|Llegamos al límite de hoy. Vuelva a intentarlo mañana.
+Letters aren’t connected yet.|Las cartas aún no están conectadas.
+Sending your letter…|Enviando su carta…
+Thank you! Your letter is on its way to the elders.|¡Gracias! Su carta va en camino a los ancianos.
+Letters to the church|Cartas a la iglesia
+When you send a letter from the Save the church page, we send your name, email address and note to the church elders, through Resend, our email service. Their replies go to you. We keep a copy of each letter so we can count them, and we only use your email address to stop the same person sending twice. Sending a letter doesn’t sign you up for updates.|Cuando envía una carta desde la página Salvemos la iglesia, enviamos su nombre, correo electrónico y nota a los ancianos de la iglesia a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos una copia de cada carta para contarlas y solo usamos su correo para evitar que la misma persona envíe dos veces. Enviar una carta no lo inscribe para recibir novedades.
 `.trim().split('\n').map(line => line.split('|'))));
