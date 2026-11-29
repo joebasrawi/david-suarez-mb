@@ -38,6 +38,7 @@ export function validateLetter(body) {
     lastName: clean(body?.lastName, 60),
     email: clean(body?.email, 254).toLowerCase(),
     // Keep the writer's own line breaks, but nothing else unusual.
+    updates: body?.updates === 'yes' || body?.updates === true,
     note: String(body?.note ?? '').replace(/\r\n?/g, '\n').replace(CONTROL, '').replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500),
   };
   if (!realName(letter.firstName)) return {error: 'first_name'};

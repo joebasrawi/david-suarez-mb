@@ -114,13 +114,67 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
   // The letter is out; a bookkeeping failure mustn't make the writer think it wasn't.
   try {
     const today = Number(await env.LETTERS.get(dayKey)) || 0;
-    await Promise.all([env.LETTERS.put(sentKey, '1'), env.LETTERS.put(dayKey, String(today + 1), {expirationTtl: 3 * 86400})]);
+    const sentAt = new Date().toISOString();
+    const record = {sentAt, firstName: letter.firstName, lastName: letter.lastName, email: letter.email, note: letter.note, updates: letter.updates};
+    await Promise.all([
+      env.LETTERS.put(sentKey, '1'),
+      env.LETTERS.put(dayKey, String(today + 1), {expirationTtl: 3 * 86400}),
+      // The record of every letter, downloadable at /letters.csv.
+      env.LETTERS.put(`letter:${sentAt}:${sentKey.slice(5, 13)}`, JSON.stringify(record)),
+    ]);
   } catch (failure) { console.error(failure); }
+  // Only people who ticked "Keep me updated about the chapel" go on the chapel list in iContact.
+  if (letter.updates && env.ICONTACT_CHAPEL_LIST_ID) {
+    try {
+      const added = await icontact(env, 'contacts', [{email: letter.email, firstName: letter.firstName, lastName: letter.lastName}], fetchImpl);
+      const contactId = added.contacts?.[0]?.contactId;
+      if (!contactId) throw new Error('iContact returned no contactId: ' + JSON.stringify(added).slice(0, 300));
+      await icontact(env, 'subscriptions', [{contactId, listId: env.ICONTACT_CHAPEL_LIST_ID, status: 'normal'}], fetchImpl);
+    } catch (failure) { console.error(failure); }
+  }
   return reply(200, {ok: true}, origin);
+}
+
+// GET /letters.csv: every letter sent, for Joe and David. The browser asks for a password
+// (any username; the password is the LETTERS_EXPORT_PASSWORD secret).
+const csvCell = value => {
+  let text = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; // stop spreadsheets running it as a formula
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+async function exportLetters(request, env) {
+  const [scheme, encoded] = (request.headers.get('Authorization') || '').split(' ');
+  let password = '';
+  try { password = scheme === 'Basic' ? atob(encoded || '').split(':').slice(1).join(':') : ''; } catch {}
+  const expected = env.LETTERS_EXPORT_PASSWORD || '';
+  const [a, b] = await Promise.all([sha256('x' + password), sha256('x' + expected)]);
+  if (!expected || !env.LETTERS || a !== b) {
+    return new Response('Password required', {status: 401, headers: {'WWW-Authenticate': 'Basic realm="Chapel letters", charset="UTF-8"', 'Cache-Control': 'no-store'}});
+  }
+  const rows = [['Sent (UTC)', 'First name', 'Last name', 'Email', 'Keep me updated', 'Note']];
+  let cursor;
+  do {
+    const page = await env.LETTERS.list({prefix: 'letter:', cursor});
+    const values = await Promise.all(page.keys.map(key => env.LETTERS.get(key.name)));
+    for (const value of values) {
+      if (!value) continue;
+      const r = JSON.parse(value);
+      rows.push([r.sentAt, r.firstName, r.lastName, r.email, r.updates ? 'yes' : 'no', r.note]);
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  const csv = '\ufeff' + rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  return new Response(csv, {headers: {
+    'Content-Type': 'text/csv; charset=utf-8',
+    'Content-Disposition': `attachment; filename="chapel-letters-${new Date().toISOString().slice(0, 10)}.csv"`,
+    'Cache-Control': 'no-store',
+  }});
 }
 
 export async function handle(request, env, fetchImpl = fetch) {
   const origin = allowedOrigin(request, env);
+  const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+  if (path === '/letters.csv' && request.method === 'GET') return exportLetters(request, env);
   if (request.method === 'OPTIONS') return reply(origin ? 204 : 403, {}, origin);
   if (request.method !== 'POST') return reply(405, {ok: false, error: 'method'}, origin);
   if (!origin) return reply(403, {ok: false, error: 'origin'}, '');
@@ -130,7 +184,6 @@ export async function handle(request, env, fetchImpl = fetch) {
   // Bots fill every field, including the one people can't see. Pretend it worked.
   if (clean(body?.website, 200)) return reply(200, {ok: true}, origin);
   // Exact routes, so a mistyped letter URL can never fall through to a Stay informed signup.
-  const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
   if (path === '/letter') return sendLetter(request, body, env, fetchImpl, origin);
   if (path !== '/') return reply(404, {ok: false, error: 'not_found'}, origin);
 

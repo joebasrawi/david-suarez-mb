@@ -10,7 +10,8 @@ const read = file => readFile(new URL(file, root), 'utf8');
 // Page: every line of the letter is shown, the form has its fields, and the endpoint is wired.
 const html = await read('save-the-church/index.html');
 for (const line of LETTER) assert.ok(html.includes(line.replace(/&/g, '&amp;').replace(/'/g, '&#039;')), `page shows "${line.slice(0, 30)}"`);
-for (const name of ['firstName', 'lastName', 'email', 'note', 'website']) assert.ok(html.includes(`name="${name}"`), `field ${name}`);
+assert.ok(/<input name="updates" type="checkbox" value="yes">/.test(html), 'updates is an unchecked box');
+for (const name of ['firstName', 'lastName', 'email', 'note', 'updates', 'website']) assert.ok(html.includes(`name="${name}"`), `field ${name}`);
 assert.ok(html.includes('data-letter-endpoint="'), 'form carries the Worker endpoint');
 assert.ok(html.includes('<a href="../privacy/">Privacy</a>'), 'form links the privacy page');
 assert.ok((await read('sitemap.xml')).includes('https://davidsuarezmb.com/save-the-church/'));
@@ -21,7 +22,7 @@ const copy = [...html.slice(html.indexOf('<form class="letter-form"'), html.inde
 for (const text of copy) assert.ok(spanish[text], `Spanish for "${text}"`);
 
 // Validation.
-assert.deepEqual(validateLetter({firstName: ' Ana ', lastName: 'Diaz', email: 'ANA@Example.com', note: '  Hi\r\n\r\n\r\n\r\nthere  '}).letter, {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', note: 'Hi\n\nthere'});
+assert.deepEqual(validateLetter({firstName: ' Ana ', lastName: 'Diaz', email: 'ANA@Example.com', note: '  Hi\r\n\r\n\r\n\r\nthere  '}).letter, {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', updates: false, note: 'Hi\n\nthere'});
 assert.equal(validateLetter({firstName: '', lastName: 'D', email: 'a@b.co'}).error, 'first_name');
 assert.equal(validateLetter({firstName: 'A', lastName: '', email: 'a@b.co'}).error, 'last_name');
 assert.equal(validateLetter({firstName: 'A', lastName: 'B', email: 'nope'}).error, 'email');
@@ -45,15 +46,20 @@ assert.ok(email.text.indexOf('Married here') < email.text.indexOf(LETTER.at(-1))
 assert.equal(buildEmail({firstName: 'A', lastName: 'B', email: 'a@b.co', note: ''}, {from: 'f@x', to: ['t@x'], bcc: []}).bcc, undefined, 'no empty bcc');
 
 // Worker /letter against a fake Resend and an in-memory KV.
-function fakeKV() { const map = new Map(); return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); }}; }
+function fakeKV() {
+  const map = new Map();
+  return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); },
+    list: async ({prefix}) => ({keys: [...map.keys()].filter(k => k.startsWith(prefix)).sort().map(name => ({name})), list_complete: true})};
+}
 const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '2', TURNSTILE_SECRET: 'ts_secret'};
 const post = (body, {origin = 'https://davidsuarezmb.com', ip = '1.1.1.1'} = {}) => new Request('https://worker.test/letter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip}, body: JSON.stringify(body)});
 // Resend plus Turnstile's siteverify. `calls` holds only the Resend calls; `checks` the human checks.
 function fakeResend(status = 200, human = {success: true, action: 'letter'}) {
-  const calls = [], checks = [];
-  return {calls, checks, impl: async (url, init) => {
+  const calls = [], checks = [], icontact = [];
+  return {calls, checks, icontact, impl: async (url, init) => {
     const body = JSON.parse(init.body);
     if (url.includes('turnstile')) { checks.push(body); return Response.json(human); }
+    if (url.includes('icontact')) { icontact.push({url, body}); return Response.json(url.endsWith('/contacts') ? {contacts: [{contactId: '777'}]} : {subscriptions: [{}]}); }
     calls.push({url, init, body});
     return Response.json(status === 200 ? {id: 'x'} : {message: 'nope'}, {status});
   }};
@@ -145,5 +151,29 @@ api = fakeResend();
 res = await handle(new Request('https://worker.test/leter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: 'https://davidsuarezmb.com'}, body: JSON.stringify(ana)}), {...baseEnv, LETTERS: fakeKV()}, api.impl);
 assert.equal(res.status, 404);
 assert.equal(api.calls.length, 0);
+
+// The record of every letter, the CSV download, and the opt-in chapel list.
+const csvEnv = {...baseEnv, LETTERS: fakeKV(), LETTERS_EXPORT_PASSWORD: 'pw', ICONTACT_CHAPEL_LIST_ID: '99', ICONTACT_ACCOUNT_ID: '11', ICONTACT_FOLDER_ID: '22'};
+api = fakeResend();
+await handle(post({...ana, email: 'quiet@example.com', note: '=HYPERLINK("x")'}), csvEnv, api.impl);
+assert.equal(api.icontact.length, 0, 'no box ticked: not added to any list');
+await handle(post({...ana, email: 'keen@example.com', updates: 'yes', note: 'Line one,\n"two"'}), csvEnv, api.impl);
+assert.equal(api.icontact.length, 2, 'ticked: added to iContact');
+assert.deepEqual(api.icontact[0].body, [{email: 'keen@example.com', firstName: 'Ana', lastName: 'Diaz'}]);
+assert.deepEqual(api.icontact[1].body, [{contactId: '777', listId: '99', status: 'normal'}], 'on the chapel list only');
+assert.equal([...csvEnv.LETTERS.map.keys()].filter(k => k.startsWith('letter:')).length, 2, 'both letters recorded');
+const get = auth => new Request('https://worker.test/letters.csv', {headers: auth ? {Authorization: 'Basic ' + btoa(auth)} : {}});
+res = await handle(get(), csvEnv);
+assert.equal(res.status, 401);
+assert.ok(res.headers.get('WWW-Authenticate').startsWith('Basic'), 'the browser asks for the password');
+assert.equal((await handle(get('joe:wrong'), csvEnv)).status, 401);
+assert.equal((await handle(get('joe:pw'), {...csvEnv, LETTERS_EXPORT_PASSWORD: ''})).status, 401, 'no password set: locked');
+res = await handle(get('joe:pw'), csvEnv);
+assert.equal(res.status, 200);
+assert.match(res.headers.get('Content-Disposition'), /chapel-letters-\d{4}-\d{2}-\d{2}\.csv/);
+const csv = await res.text();
+assert.equal(csv.replace(/^﻿/, '').split('\r\n')[0], 'Sent (UTC),First name,Last name,Email,Keep me updated,Note');
+assert.ok(csv.includes(',quiet@example.com,no,"\'=HYPERLINK(""x"")"'), 'formulas are defused and quotes escaped');
+assert.ok(csv.includes(',keen@example.com,yes,"Line one,\n""two"""'), 'commas, quotes and line breaks stay inside one cell');
 
 console.log('Save the church: page, letter, email and Worker /letter route all check out.');
