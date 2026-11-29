@@ -162,7 +162,7 @@ async function htmlFiles(dir){
 // Loaded directly with gtag.js, not the Tag Manager container, so only code in this repo runs on the site.
 const GOOGLE={
  ads:'AW-17658496373',
- signupConversion:'', // label after the slash in the "Stay informed sign-up" event snippet: send_to 'AW-17658496373/<label>'
+ signupConversion:'dYybCNmF8MEdEPWKneRB', // label after the slash in the "Stay informed sign-up" event snippet: send_to 'AW-17658496373/<label>'
  analytics:'' // GA4 measurement ID, G-XXXXXXXXXX
 };
 const googleTagJs=`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}

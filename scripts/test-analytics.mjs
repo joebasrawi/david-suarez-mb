@@ -27,6 +27,7 @@ window.suarezTrack('sign_up', {email: ' Ana@Example.com ', phone: '(305) 555-010
 const pushed = window.dataLayer.map(args => [...args]);
 assert.deepEqual(pushed.find(a => a[0] === 'set'), ['set', 'user_data', {email: 'ana@example.com', phone_number: '+13055550100'}]);
 assert.ok(pushed.some(a => a[0] === 'event' && a[1] === 'sign_up'), 'sign_up event sent');
+assert.ok(pushed.some(a => a[0] === 'event' && a[1] === 'conversion' && a[2].send_to === 'AW-17658496373/dYybCNmF8MEdEPWKneRB'), 'sign-up conversion sent');
 const click = href => listeners[0]({target: {closest: () => ({href})}});
 click('https://apps.apple.com/us/app/miami-beach-gov/id883739690');
 click('mailto:david@miamibeachfl.gov?subject=Hi');
