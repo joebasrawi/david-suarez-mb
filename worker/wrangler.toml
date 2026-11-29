@@ -12,3 +12,20 @@ ALLOWED_ORIGINS = "https://davidsuarezmb.com,https://www.davidsuarezmb.com"
 ICONTACT_ACCOUNT_ID = "1783545"
 ICONTACT_FOLDER_ID = "17163"
 ICONTACT_LIST_ID = "212967"
+LETTER_FROM = "letters@davidsuarezmb.com"
+LETTER_DAILY_CAP = "300"
+
+# "Save the church" letters (POST /letter). Secrets, because this repo is public:
+#   npx wrangler secret put RESEND_API_KEY   (send-only key; davidsuarezmb.com is verified in Resend)
+#   npx wrangler secret put LETTER_TO        (the elders, comma-separated)
+#   npx wrangler secret put LETTER_BCC       (who gets a copy of every letter, comma-separated)
+# LETTERS remembers which addresses already wrote (hashed) and counts letters per day.
+[[kv_namespaces]]
+binding = "LETTERS"
+id = "REPLACE_WITH_KV_ID"
+
+# At most 3 letters a minute from one IP address.
+[[ratelimits]]
+name = "LETTER_LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

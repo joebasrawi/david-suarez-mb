@@ -1,5 +1,7 @@
 // Stay informed signups: takes the homepage form post and adds the person to an
 // iContact list (API v2.2). Credentials live in Worker secrets, never in the site.
+// POST /letter sends a "Save the church" letter to the elders through Resend (see letter.js).
+import {validateLetter, buildEmail} from './letter.js';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -52,6 +54,49 @@ async function icontact(env, path, payload, fetchImpl) {
   return data;
 }
 
+const list = value => String(value || '').split(',').map(item => item.trim()).filter(Boolean);
+async function sha256(text) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// One letter per email address, ever, and a daily cap, so the form can't be used to flood the elders.
+// KV stores only a hash of each address and a count per day.
+async function sendLetter(request, body, env, fetchImpl, origin) {
+  const {letter, error} = validateLetter(body);
+  if (error) return reply(400, {ok: false, error}, origin);
+  const to = list(env.LETTER_TO);
+  if (!to.length || !env.RESEND_API_KEY || !env.LETTER_FROM) return reply(503, {ok: false, error: 'not_ready'}, origin);
+
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (env.LETTER_LIMIT && !(await env.LETTER_LIMIT.limit({key: ip})).success) return reply(429, {ok: false, error: 'slow_down'}, origin);
+  const sentKey = 'sent:' + await sha256(letter.email);
+  const dayKey = 'day:' + new Date().toISOString().slice(0, 10);
+  if (env.LETTERS) {
+    if (await env.LETTERS.get(sentKey)) return reply(409, {ok: false, error: 'already_sent'}, origin);
+    const today = Number(await env.LETTERS.get(dayKey)) || 0;
+    if (today >= (Number(env.LETTER_DAILY_CAP) || 300)) return reply(429, {ok: false, error: 'daily_cap'}, origin);
+  }
+
+  try {
+    const response = await fetchImpl('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': sentKey},
+      body: JSON.stringify(buildEmail(letter, {from: env.LETTER_FROM, to, bcc: list(env.LETTER_BCC)})),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(`Resend ${response.status}: ${JSON.stringify(data).slice(0, 300)}`);
+  } catch (failure) {
+    console.error(failure);
+    return reply(502, {ok: false, error: 'upstream'}, origin);
+  }
+  if (env.LETTERS) {
+    const today = Number(await env.LETTERS.get(dayKey)) || 0;
+    await Promise.all([env.LETTERS.put(sentKey, '1'), env.LETTERS.put(dayKey, String(today + 1), {expirationTtl: 3 * 86400})]);
+  }
+  return reply(200, {ok: true}, origin);
+}
+
 export async function handle(request, env, fetchImpl = fetch) {
   const origin = allowedOrigin(request, env);
   if (request.method === 'OPTIONS') return reply(origin ? 204 : 403, {}, origin);
@@ -62,6 +107,7 @@ export async function handle(request, env, fetchImpl = fetch) {
   try { body = await request.json(); } catch { return reply(400, {ok: false, error: 'json'}, origin); }
   // Bots fill every field, including the one people can't see. Pretend it worked.
   if (clean(body?.website, 200)) return reply(200, {ok: true}, origin);
+  if (new URL(request.url).pathname === '/letter') return sendLetter(request, body, env, fetchImpl, origin);
 
   const {signup, error} = validate(body);
   if (error) return reply(400, {ok: false, error}, origin);
