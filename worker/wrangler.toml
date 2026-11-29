@@ -19,6 +19,7 @@ LETTER_DAILY_CAP = "300"
 #   npx wrangler secret put RESEND_API_KEY   (send-only key; davidsuarezmb.com is verified in Resend)
 #   npx wrangler secret put LETTER_TO        (the elders, comma-separated)
 #   npx wrangler secret put LETTER_BCC       (who gets a copy of every letter, comma-separated)
+#   TURNSTILE_SECRET                         (already set Nov 29: Turnstile widget "davidsuarezmb.com letters" on Joe's account)
 # LETTERS remembers which addresses already wrote (hashed) and counts letters per day.
 [[kv_namespaces]]
 binding = "LETTERS"

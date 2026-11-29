@@ -60,6 +60,25 @@ async function sha256(text) {
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Cloudflare Turnstile: the page gets a one-time token for a real browser; we check it here, so a script
+// that posts straight to the Worker (with a forged Origin) can't send letters.
+async function human(token, ip, env, fetchImpl) {
+  token = String(token || '');
+  if (!token || token.length > 2048) return false;
+  try {
+    const response = await fetchImpl('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({secret: env.TURNSTILE_SECRET, response: token, remoteip: ip || undefined}),
+    });
+    const data = await response.json();
+    return data.success === true && (!data.action || data.action === 'letter');
+  } catch (failure) {
+    console.error(failure);
+    return false;
+  }
+}
+
 // One letter per email address, ever, and a daily cap, so the form can't be used to flood the elders.
 // KV stores only a hash of each address and a count per day.
 async function sendLetter(request, body, env, fetchImpl, origin) {
@@ -67,10 +86,11 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
   if (error) return reply(400, {ok: false, error}, origin);
   const to = list(env.LETTER_TO);
   // Without KV there'd be no one-per-address rule or daily cap, so don't send at all.
-  if (!to.length || !env.RESEND_API_KEY || !env.LETTER_FROM || !env.LETTERS) return reply(503, {ok: false, error: 'not_ready'}, origin);
+  if (!to.length || !env.RESEND_API_KEY || !env.LETTER_FROM || !env.LETTERS || !env.TURNSTILE_SECRET) return reply(503, {ok: false, error: 'not_ready'}, origin);
 
   const ip = request.headers.get('CF-Connecting-IP') || '';
   if (env.LETTER_LIMIT && !(await env.LETTER_LIMIT.limit({key: ip})).success) return reply(429, {ok: false, error: 'slow_down'}, origin);
+  if (!(await human(body?.['cf-turnstile-response'], ip, env, fetchImpl))) return reply(403, {ok: false, error: 'human_check'}, origin);
   const sentKey = 'sent:' + await sha256(sameAddress(letter.email));
   const dayKey = 'day:' + new Date().toISOString().slice(0, 10);
   if (await env.LETTERS.get(sentKey)) return reply(409, {ok: false, error: 'already_sent'}, origin);

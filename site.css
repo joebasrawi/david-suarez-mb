@@ -194,6 +194,7 @@
 .letter-wide { grid-column:1/-1; }
 .letter-fields textarea { width:100%; box-sizing:border-box; border:1px solid var(--control-border,var(--rule)); border-radius:5px; background:var(--panel); color:var(--text); padding:10px 12px; font:inherit; font-size:16px; font-weight:400; resize:vertical; }
 .letter-form .signup-trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.letter-human { margin-top:16px; min-height:65px; }
 .letter-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; }
 .letter-actions .hub-button { cursor:pointer; border-radius:999px; }
 .letter-actions .hub-button:disabled { opacity:.6; cursor:progress; }

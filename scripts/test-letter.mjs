@@ -46,13 +46,19 @@ assert.equal(buildEmail({firstName: 'A', lastName: 'B', email: 'a@b.co', note: '
 
 // Worker /letter against a fake Resend and an in-memory KV.
 function fakeKV() { const map = new Map(); return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); }}; }
-const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '2'};
+const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '2', TURNSTILE_SECRET: 'ts_secret'};
 const post = (body, {origin = 'https://davidsuarezmb.com', ip = '1.1.1.1'} = {}) => new Request('https://worker.test/letter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip}, body: JSON.stringify(body)});
-function fakeResend(status = 200) {
-  const calls = [];
-  return {calls, impl: async (url, init) => { calls.push({url, init, body: JSON.parse(init.body)}); return Response.json(status === 200 ? {id: 'x'} : {message: 'nope'}, {status}); }};
+// Resend plus Turnstile's siteverify. `calls` holds only the Resend calls; `checks` the human checks.
+function fakeResend(status = 200, human = {success: true, action: 'letter'}) {
+  const calls = [], checks = [];
+  return {calls, checks, impl: async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (url.includes('turnstile')) { checks.push(body); return Response.json(human); }
+    calls.push({url, init, body});
+    return Response.json(status === 200 ? {id: 'x'} : {message: 'nope'}, {status});
+  }};
 }
-const ana = {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', note: 'Please.'};
+const ana = {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', note: 'Please.', 'cf-turnstile-response': 'token-ok'};
 
 let env = {...baseEnv, LETTERS: fakeKV()}, api = fakeResend();
 let res = await handle(post(ana), env, api.impl);
@@ -65,6 +71,8 @@ assert.ok(api.calls[0].init.headers['Idempotency-Key'].startsWith('sent:'));
 assert.deepEqual(api.calls[0].body.to, ['e1@church.test', 'e2@church.test']);
 assert.deepEqual(api.calls[0].body.bcc, ['copy@test']);
 assert.equal(api.calls[0].body.reply_to, 'ana@example.com');
+assert.deepEqual(api.checks[0], {secret: 'ts_secret', response: 'token-ok', remoteip: '1.1.1.1'}, 'the Turnstile token is checked with our secret');
+assert.ok(!JSON.stringify(api.calls[0].body).includes('token-ok'), 'the token is not in the email');
 assert.ok(![...env.LETTERS.map.keys()].some(k => k.includes('ana@')), 'KV keeps only a hash of the address');
 
 res = await handle(post({...ana, email: 'ANA@example.com'}), env, api.impl);
@@ -104,6 +112,21 @@ assert.equal(env.LETTERS.map.size, 0, 'a failed send can be retried');
 res = await handle(post(ana), {...baseEnv, LETTERS: fakeKV(), LETTER_LIMIT: {limit: async () => ({success: false})}}, fakeResend().impl);
 assert.equal(res.status, 429, 'per-IP rate limit');
 assert.equal((await res.json()).error, 'slow_down');
+
+// Human check: no token, a failed check, the wrong action, or no secret configured all refuse to send.
+for (const [label, body, human, envExtra, status] of [
+  ['no token', {...ana, 'cf-turnstile-response': ''}, undefined, {}, 403],
+  ['failed check', ana, {success: false}, {}, 403],
+  ['token from another form', ana, {success: true, action: 'other'}, {}, 403],
+  ['no secret configured', ana, undefined, {TURNSTILE_SECRET: ''}, 503],
+]) {
+  api = fakeResend(200, human);
+  res = await handle(post(body), {...baseEnv, ...envExtra, LETTERS: fakeKV()}, api.impl);
+  assert.equal(res.status, status, label);
+  assert.equal(api.calls.length, 0, `${label}: nothing sent`);
+}
+assert.ok(html.includes('class="cf-turnstile') && html.includes('data-action="letter"') && html.includes('challenges.cloudflare.com/turnstile/v0/api.js'), 'page has the Turnstile widget');
+assert.ok(pages.includes('turnstile?.reset('), 'a used token is replaced before the next try');
 
 res = await handle(post(ana), {...baseEnv, LETTERS: fakeKV()}, fakeResend(409).impl);
 assert.equal(res.status, 409, 'Resend idempotency conflict reads as already sent');

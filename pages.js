@@ -44,7 +44,7 @@ function letterPage(){
  const form=$('.letter-form');if(!form)return;
  const endpoint=form.dataset.letterEndpoint,status=form.querySelector('.letter-status'),button=form.querySelector('button[type="submit"]');
  const nameOut=$('[data-letter-name]'),noteOut=$('.letter-note-preview');
- const messages={first_name:'Please enter your first name.',last_name:'Please enter your last name.',email:'Please enter a valid email address.',already_sent:'A letter from this email address has already been sent. Thank you!',slow_down:'Please wait a minute and try again.',daily_cap:'We’ve reached today’s limit. Please try again tomorrow.',not_ready:'Letters aren’t connected yet.'};
+ const messages={first_name:'Please enter your first name.',last_name:'Please enter your last name.',email:'Please enter a valid email address.',already_sent:'A letter from this email address has already been sent. Thank you!',slow_down:'Please wait a minute and try again.',daily_cap:'We’ve reached today’s limit. Please try again tomorrow.',human_check:'Please complete the check above, then try again.',not_ready:'Letters aren’t connected yet.'};
  const say=(text,state)=>{status.textContent=text;status.dataset.state=state||'';};
  const field={first_name:'firstName',last_name:'lastName',email:'email'};
  const emptyName=nameOut.textContent;
@@ -59,6 +59,7 @@ function letterPage(){
   const problem=!data.firstName.trim()?'first_name':!data.lastName.trim()?'last_name':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())?'email':'';
   if(problem){say(messages[problem],'error');form.elements[field[problem]].focus();return;}
   if(!endpoint){say(messages.not_ready,'error');return;}
+  if(!data['cf-turnstile-response']){say(messages.human_check,'error');return;}
   button.disabled=true;say('Sending your letter…');
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -66,7 +67,8 @@ function letterPage(){
    if(response.ok&&result.ok){form.reset();form.dispatchEvent(new Event('input'));say('Thank you! Your letter is on its way to the elders.','success');}
    else say(messages[result.error]||'Something went wrong. Please try again.',result.error==='already_sent'?'success':'error');
   }catch{say('Something went wrong. Please try again.','error');}
-  finally{button.disabled=false;}
+  // Each Turnstile token works once, so get a fresh one for the next try.
+  finally{button.disabled=false;window.turnstile?.reset(form.querySelector('.cf-turnstile'));}
  });
 }
 if(page==='save-the-church')letterPage();
