@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:39:21.820Z",
+  "generatedAt": "2026-11-29T20:39:57.774Z",
   "source": {
     "label": "Commissioner David Suarez on YouTube",
     "url": "https://www.youtube.com/@CommissionerDavidSuarez",
@@ -7,6 +7,24 @@
   },
   "channelId": "UCFSRLFAu-wZdguhiP021UUA",
   "items": [
+    {
+      "id": "6TwsmzTqapo",
+      "title": "Money in Politics: Why Courageous Votes Come at a Cost #shorts",
+      "series": "City Issues",
+      "publishedAt": "2026-11-29T19:56:40+00:00",
+      "updatedAt": "2026-11-29T20:23:48+00:00",
+      "url": "https://www.youtube.com/watch?v=6TwsmzTqapo",
+      "thumbnail": "https://i.ytimg.com/vi/6TwsmzTqapo/hqdefault.jpg"
+    },
+    {
+      "id": "8a8rdz6BCrw",
+      "title": "Art Basel Miami Beach: Why Should Taxpayers Cover Its Losses? #shorts",
+      "series": "City Issues",
+      "publishedAt": "2026-11-29T12:54:23+00:00",
+      "updatedAt": "2026-11-29T13:20:58+00:00",
+      "url": "https://www.youtube.com/watch?v=8a8rdz6BCrw",
+      "thumbnail": "https://i.ytimg.com/vi/8a8rdz6BCrw/hqdefault.jpg"
+    },
     {
       "id": "cjI0Xm5IzCg",
       "title": "North Beach: Infrastructure Before Another Luxury Hotel #shorts",
@@ -21,7 +39,7 @@
       "title": "Miami Beach Isn’t Brickell: Keep Its Low-Rise Coastal Charm #shorts",
       "series": "City Issues",
       "publishedAt": "2026-11-28T15:28:03+00:00",
-      "updatedAt": "2026-11-29T04:15:53+00:00",
+      "updatedAt": "2026-11-29T17:19:40+00:00",
       "url": "https://www.youtube.com/watch?v=_0DXr2ld6-U",
       "thumbnail": "https://i.ytimg.com/vi/_0DXr2ld6-U/hqdefault.jpg"
     },
