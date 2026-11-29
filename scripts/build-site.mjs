@@ -163,7 +163,7 @@ async function htmlFiles(dir){
 const GOOGLE={
  ads:'AW-17658496373',
  signupConversion:'dYybCNmF8MEdEPWKneRB', // label after the slash in the "Stay informed sign-up" event snippet: send_to 'AW-17658496373/<label>'
- analytics:'' // GA4 measurement ID, G-XXXXXXXXXX
+ analytics:'G-9BK0VX8MFR' // GA4 measurement ID, G-XXXXXXXXXX
 };
 const googleTagJs=`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
