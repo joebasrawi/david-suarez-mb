@@ -421,3 +421,14 @@ html[lang="es"] .hub-top { gap:14px; }
 /* "Stay informed" signup link in the main menu */
 body .hub-nav a.nav-signup,body.home-cinematic .hub-nav a.nav-signup { align-self:center; min-height:0; padding:8px 14px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:600; text-decoration:none; }
 body .hub-nav a.nav-signup:hover { color:var(--accent-ink); filter:brightness(1.08); }
+
+/* Save the chapel: feature card under the homepage hero. */
+.home-chapel { padding-top:64px; }
+.home-chapel-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); background:var(--panel); border:1px solid var(--rule); border-radius:8px; overflow:hidden; }
+.home-chapel-card img { width:100%; height:100%; min-height:280px; object-fit:cover; display:block; }
+.home-chapel-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:16px; padding:clamp(28px,4vw,56px); }
+.home-chapel .hub-button { gap:8px; }
+.home-chapel-kicker { margin:0; color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.home-chapel h2 { margin:0; color:var(--text); font-size:clamp(30px,3.4vw,44px); line-height:1.06; font-weight:500; letter-spacing:-.04em; }
+.home-chapel-copy p:not(.home-chapel-kicker) { margin:0; color:var(--subtle); font-size:17px; line-height:1.55; max-width:46ch; }
+@media (max-width:760px) { .home-chapel { padding-top:40px; } .home-chapel-card { grid-template-columns:1fr; } .home-chapel-card img { min-height:0; aspect-ratio:4/3; height:auto; } }
