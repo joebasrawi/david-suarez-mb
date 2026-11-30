@@ -382,6 +382,10 @@ Read the proposed ordinance|Leer la ordenanza propuesta
 Read the City Attorney's memo|Leer el memorando del Abogado de la Ciudad
 November 18 agenda|Agenda del 18 de noviembre
 Not the official City website. Official City records remain authoritative.|Este no es el sitio web oficial de la Ciudad. Los documentos oficiales de la Ciudad son la fuente autorizada.
+Take action|Actúa
+Save the Miami Beach chapel from demolition|Salvemos la capilla de Miami Beach de la demolición
+For more than 25 years, the chapel on Indian Creek has been a place of peace for everyone. Ask Church leaders to keep it. It takes a minute.|Por más de 25 años, la capilla de Indian Creek ha sido un lugar de paz para todos. Pida a los líderes de la Iglesia que la conserven. Toma un minuto.
+Write your letter|Escriba su carta
 Under 15? Speak up on e-bike rules|¿Menor de 15? Opina sobre las reglas de bicicletas eléctricas
 See it.|Míralo.
 Snap it.|Tómale foto.
