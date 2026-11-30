@@ -206,6 +206,11 @@
 .letter-status[data-state="error"] { color:#ffb4a8; }
 :root[data-theme="light"] .letter-status[data-state="error"] { color:#b3261e; }
 .letter-status[data-state="success"] { color:var(--accent); }
+.letter-share { margin-top:22px; padding:18px 20px; border:1px solid var(--rule); border-radius:8px; background:var(--panel); }
+.letter-share-ask { margin:0 0 14px; font-weight:600; }
+.letter-share-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0; }
+.letter-share-actions .hub-button { cursor:pointer; border-radius:999px; }
+.letter-share-status { font-size:14px; color:var(--accent); overflow-wrap:anywhere; }
 .letter-how { color:var(--subtle); font-size:13px; line-height:1.55; margin:16px 0 0; }
 .letter-how a { color:inherit; }
 @media (max-width:820px) { .letter-layout { grid-template-columns:1fr; gap:28px; } .letter-preview { padding:22px 20px; font-size:16px; } .letter-fields { grid-template-columns:1fr; } }

@@ -323,6 +323,23 @@ Get alerts|Reciba alertas
 Text MBAlert to 888777|Envíe MBAlert al 888777
 for traffic and emergency alerts. Restrictions can change on short notice. Non-City construction that closes roads, sidewalks or lanes is paused citywide December 10–20.|para recibir alertas de tráfico y emergencias. Las restricciones pueden cambiar con poco aviso. Del 10 al 20 de diciembre se suspenden en toda la ciudad las obras no municipales que cierren calles, aceras o carriles.
 Open full-size street map|Abrir el mapa completo
+Miami Beach G20 traffic guide · Dec 10–16 | Commissioner David Suarez|Guía de tráfico del G20 en Miami Beach · 10–16 de dic. | Comisionado David Suarez
+Miami Beach G20 traffic guide|Guía de tráfico del G20 en Miami Beach
+Last updated|Última actualización
+November 30, 2026|30 de noviembre de 2026
+G20 questions|Preguntas sobre el G20
+When are the G20 road closures in Miami Beach?|¿Cuándo son los cierres de calles del G20 en Miami Beach?
+From Thursday, December 10 through Wednesday, December 16, 2026. The summit itself is at Trump National Doral on December 14–15.|Desde el jueves 10 hasta el miércoles 16 de diciembre de 2026. La cumbre se celebra en Trump National Doral el 14 y 15 de diciembre.
+Which part of Collins Avenue closes?|¿Qué parte de la avenida Collins se cierra?
+The northbound lanes between 44th and 47th streets. Both directions share the southbound lanes, so you can still drive north and south.|Los carriles hacia el norte entre las calles 44 y 47. Ambos sentidos comparten los carriles hacia el sur, así que podrá seguir manejando hacia el norte y hacia el sur.
+Can I park on Collins Avenue during the G20?|¿Puedo estacionar en la avenida Collins durante el G20?
+No. Curbside parking on Collins between 44th and 47th streets and the 46th Street municipal lot (P71) are closed December 10–16.|No. El estacionamiento en la calle en Collins entre las calles 44 y 47 y el estacionamiento municipal de la calle 46 (P71) están cerrados del 10 al 16 de diciembre.
+Is the Beachwalk open during the G20?|¿Está abierto el Beachwalk durante el G20?
+The Beachwalk between 44th and 47th streets is closed December 10–16. Follow signs for the alternate pedestrian path.|El Beachwalk entre las calles 44 y 47 está cerrado del 10 al 16 de diciembre. Siga las señales hacia el camino peatonal alternativo.
+Will trolleys and buses run?|¿Funcionarán los trolleys y autobuses?
+Yes. The free city trolley keeps running, but routes on Collins Avenue, 41st Street and Alton Road may detour.|Sí. El trolley gratuito de la ciudad sigue funcionando, pero las rutas de la avenida Collins, la calle 41 y Alton Road podrían desviarse.
+How do I get G20 traffic alerts?|¿Cómo recibo alertas de tráfico del G20?
+Text MBAlert to 888777 for City traffic and emergency alerts.|Envíe MBAlert al 888777 para recibir alertas de tráfico y emergencias de la Ciudad.
 David Suarez Resident Hub|Portal para residentes de David Suarez
 Collins Avenue from 44th to 47th Street. Red Xs mark the closed northbound lanes. Both arrows are on the southbound side. The P71 parking lot and Beachwalk segment are also closed.|Avenida Collins de la calle 44 a la 47. Las X rojas marcan los carriles cerrados hacia el norte. Ambas flechas están del lado de los carriles hacia el sur. El estacionamiento P71 y el tramo del Beachwalk también están cerrados.
 Your Miami Beach resident guide|Su guía para residentes de Miami Beach
@@ -749,6 +766,9 @@ Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. I
 Keep me updated about the chapel.|Manténganme al tanto sobre la capilla.
 Thank you! Your letter is saved and will be sent to Church leaders within a day.|¡Gracias! Su carta está guardada y se enviará a los líderes de la Iglesia en el transcurso de un día.
 Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
+One more thing: send this page to friends and family so they can write too.|Una cosa más: envíe esta página a sus amigos y familiares para que ellos también puedan escribir.
+Share this page|Compartir esta página
+I just wrote to Church leaders to save the Miami Beach chapel. It takes a minute.|Acabo de escribir a los líderes de la Iglesia para salvar la capilla de Miami Beach. Toma un minuto.
 Letters about the chapel|Cartas sobre la capilla
 Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
 When you send a letter from the Save the Miami Beach chapel page, we send your name, email address and note to the Church leaders it’s addressed to, through Resend, our email service. Their replies go to you. We keep a record of each letter (your name, email address, note and the date) so we can count them, and so the same person can’t send twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. We only email you about the chapel if you check “Keep me updated about the chapel”, and every email has an unsubscribe link.|Cuando envía una carta desde la página Salvemos la capilla de Miami Beach, enviamos su nombre, correo electrónico y nota a los líderes de la Iglesia a quienes va dirigida, a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos un registro de cada carta (su nombre, correo electrónico, nota y la fecha) para contarlas y para que la misma persona no envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Solo le escribimos sobre la capilla si marca “Manténganme al tanto sobre la capilla”, y cada correo tiene un enlace para darse de baja.
