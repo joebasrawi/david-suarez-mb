@@ -79,11 +79,14 @@ async function human(token, ip, env, fetchImpl) {
   }
 }
 
-// Resend's free plan sends 100 emails a day, so we send up to LETTER_DAILY_CAP a day (UTC) and save the
+// Resend's free plan allows 100 emails a day (UTC), and every To and BCC address counts as one: a letter
+// to two leaders plus the BCC uses 3. LETTER_DAILY_CAP is that budget; we spend it and save the
 // rest in a queue (queue:<time>:<hash>). The cron trigger (drainQueue) sends saved letters, oldest
 // first, once there's room again. LETTER_QUEUE_CAP limits how many letters one day can add to the queue.
 const setting = (value, fallback) => (value === undefined || value === '' || Number.isNaN(Number(value)) ? fallback : Number(value));
-const sendCap = env => setting(env.LETTER_DAILY_CAP, 95);
+const sendCap = env => setting(env.LETTER_DAILY_CAP, 99);
+// What one email costs against Resend's quota.
+const cost = email => email.to.length + (email.bcc?.length || 0);
 const today = (now = new Date()) => 'day:' + now.toISOString().slice(0, 10);
 
 async function resend(env, email, key, fetchImpl) {
@@ -98,8 +101,8 @@ async function resend(env, email, key, fetchImpl) {
   return response.ok ? 'sent' : response.status === 409 ? 'duplicate' : response.status === 429 ? 'limit' : 'failed';
 }
 
-async function countSent(env, dayKey) {
-  const count = (Number(await env.LETTERS.get(dayKey)) || 0) + 1;
+async function countSent(env, dayKey, used) {
+  const count = (Number(await env.LETTERS.get(dayKey)) || 0) + used;
   await env.LETTERS.put(dayKey, String(count), {expirationTtl: 3 * 86400});
 }
 
@@ -122,7 +125,7 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
   const email = buildEmail(letter, {from: env.LETTER_FROM, to, bcc: list(env.LETTER_BCC)});
   // KV isn't atomic, so the count is approximate under bursts; a Resend 429 also sends the letter to the queue.
   let result = 'limit';
-  if ((Number(await env.LETTERS.get(dayKey)) || 0) < sendCap(env)) {
+  if ((Number(await env.LETTERS.get(dayKey)) || 0) + cost(email) <= sendCap(env)) {
     try { result = await resend(env, email, sentKey, fetchImpl); } catch (failure) { console.error(failure); result = 'failed'; }
   }
   if (result === 'duplicate') return reply(409, {ok: false, error: 'already_sent'}, origin);
@@ -147,7 +150,7 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
   } else {
     // The letter is out; a bookkeeping failure mustn't make the writer think it wasn't.
     try {
-      await Promise.all([env.LETTERS.put(sentKey, '1'), countSent(env, dayKey), env.LETTERS.put(recordKey, JSON.stringify(record))]);
+      await Promise.all([env.LETTERS.put(sentKey, '1'), countSent(env, dayKey, cost(email)), env.LETTERS.put(recordKey, JSON.stringify(record))]);
     } catch (failure) { console.error(failure); }
   }
   // Only people who ticked "Keep me updated about the chapel" go on the chapel list in iContact.
@@ -167,21 +170,22 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
 export async function drainQueue(env, fetchImpl = fetch, {now = new Date(), pause = 600} = {}) {
   if (!env.LETTERS || !env.RESEND_API_KEY) return {sent: 0};
   const dayKey = today(now);
-  const room = sendCap(env) - (Number(await env.LETTERS.get(dayKey)) || 0);
+  let room = sendCap(env) - (Number(await env.LETTERS.get(dayKey)) || 0);
   if (room <= 0) return {sent: 0};
-  const page = await env.LETTERS.list({prefix: 'queue:', limit: Math.min(room, 40)});
+  const page = await env.LETTERS.list({prefix: 'queue:', limit: 40});
   let sent = 0;
   for (const {name} of page.keys) {
     const raw = await env.LETTERS.get(name);
     if (!raw) continue;
     const item = JSON.parse(raw);
     if (item.attempts >= 10) continue; // left in the queue for a person to look at
+    if (cost(item.email) > room) break;
     let result;
     try { result = await resend(env, item.email, item.sentKey, fetchImpl); } catch (failure) { console.error(failure); result = 'failed'; }
     if (result === 'limit') break;
     if (result === 'failed') { await env.LETTERS.put(name, JSON.stringify({...item, attempts: (item.attempts || 0) + 1})); continue; }
     await env.LETTERS.delete(name);
-    if (result === 'sent') { await countSent(env, dayKey); sent++; }
+    if (result === 'sent') { await countSent(env, dayKey, cost(item.email)); room -= cost(item.email); sent++; }
     const record = JSON.parse((await env.LETTERS.get(item.recordKey)) || 'null');
     if (record) await env.LETTERS.put(item.recordKey, JSON.stringify({...record, status: 'sent', sentAt: now.toISOString()}));
     if (pause) await new Promise(done => setTimeout(done, pause));
