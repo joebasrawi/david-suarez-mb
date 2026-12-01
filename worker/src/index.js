@@ -117,7 +117,7 @@ async function sendLetter(request, body, env, fetchImpl, origin) {
 
   const ip = request.headers.get('CF-Connecting-IP') || '';
   if (env.LETTER_LIMIT && !(await env.LETTER_LIMIT.limit({key: ip})).success) return reply(429, {ok: false, error: 'slow_down'}, origin);
-  if (!(await human(body?.['cf-turnstile-response'], ip, env, fetchImpl))) return reply(403, {ok: false, error: 'human_check'}, origin);
+  if (!(await human(body?.['cf-turnstile-response'], ip, env, fetchImpl))) { console.warn('human check failed'); return reply(403, {ok: false, error: 'human_check'}, origin); }
   const sentKey = 'sent:' + await sha256(sameAddress(letter.email));
   const dayKey = today();
   if (await env.LETTERS.get(sentKey)) return reply(409, {ok: false, error: 'already_sent'}, origin);
@@ -233,9 +233,12 @@ export async function handle(request, env, fetchImpl = fetch) {
   const origin = allowedOrigin(request, env);
   const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
   if (path === '/letters.csv' && request.method === 'GET') return exportLetters(request, env);
-  if (request.method === 'OPTIONS') return reply(origin ? 204 : 403, {}, origin);
+  if (request.method === 'OPTIONS') {
+    if (!origin) console.warn('refused preflight origin', JSON.stringify(request.headers.get('Origin')), path);
+    return reply(origin ? 204 : 403, {}, origin);
+  }
   if (request.method !== 'POST') return reply(405, {ok: false, error: 'method'}, origin);
-  if (!origin) return reply(403, {ok: false, error: 'origin'}, '');
+  if (!origin) { console.warn('refused origin', JSON.stringify(request.headers.get('Origin')), path, request.headers.get('User-Agent')?.slice(0, 120)); return reply(403, {ok: false, error: 'origin'}, ''); }
 
   let body;
   try { body = await request.json(); } catch { return reply(400, {ok: false, error: 'json'}, origin); }
