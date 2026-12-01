@@ -51,7 +51,7 @@ function fakeKV() {
   return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); }, delete: async k => { map.delete(k); },
     list: async ({prefix, limit = 1000}) => ({keys: [...map.keys()].filter(k => k.startsWith(prefix)).sort().slice(0, limit).map(name => ({name})), list_complete: true})};
 }
-const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '2', TURNSTILE_SECRET: 'ts_secret'};
+const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '6', TURNSTILE_SECRET: 'ts_secret'};
 const post = (body, {origin = 'https://davidsuarezmb.com', ip = '1.1.1.1'} = {}) => new Request('https://worker.test/letter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip}, body: JSON.stringify(body)});
 // Resend plus Turnstile's siteverify. `calls` holds only the Resend calls; `checks` the human checks.
 function fakeResend(status = 200, human = {success: true, action: 'letter'}) {
@@ -93,6 +93,7 @@ res = await handle(post({...ana, email: 'c@example.com'}), env, api.impl);
 assert.equal(res.status, 200, 'over the daily send limit: saved, not refused');
 assert.deepEqual(await res.json(), {ok: true, queued: true});
 assert.equal(api.calls.length, 2, 'nothing sent past the limit');
+assert.equal(env.LETTERS.map.get('day:' + new Date().toISOString().slice(0, 10)), '6', 'each To and BCC address counts against the quota (2 leaders + 1 BCC = 3 a letter)');
 res = await handle(post({...ana, email: 'C@example.com'}), env, api.impl);
 assert.equal(res.status, 409, 'a saved letter still counts as this address\'s one letter');
 
@@ -181,7 +182,7 @@ assert.ok(csv.includes(',keen@example.com,yes,"Line one,\n""two"""'), 'commas, q
 
 // The queue: Resend saying no (its daily limit) saves the letter; the cron sends saved letters
 // oldest first while today has room, stops at the limit, and marks each record sent.
-const qEnv = {...baseEnv, LETTER_DAILY_CAP: '2', LETTERS: fakeKV()};
+const qEnv = {...baseEnv, LETTER_DAILY_CAP: '6', LETTERS: fakeKV()};
 res = await handle(post({...ana, email: 'q1@example.com'}), qEnv, fakeResend(429).impl);
 assert.deepEqual(await res.json(), {ok: true, queued: true}, 'a Resend 429 saves the letter');
 const day1 = new Date();

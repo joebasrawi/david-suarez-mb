@@ -13,8 +13,9 @@ ICONTACT_ACCOUNT_ID = "1783545"
 ICONTACT_FOLDER_ID = "17163"
 ICONTACT_LIST_ID = "212967"
 LETTER_FROM = "letters@davidsuarezmb.com"
-# Letters sent per day (UTC). Resend's free plan allows 100 emails a day; the rest wait in the queue.
-LETTER_DAILY_CAP = "95"
+# Resend quota spent per day (UTC). The free plan allows 100, and each To and BCC address counts, so a
+# letter to two leaders plus the BCC uses 3 (33 letters a day). The rest wait in the queue.
+LETTER_DAILY_CAP = "99"
 # Most letters one day can add to the queue.
 LETTER_QUEUE_CAP = "1000"
 # "Keep me updated about the chapel" box: iContact list "Save the Miami Beach chapel" (folder 17163), created Nov 29.
