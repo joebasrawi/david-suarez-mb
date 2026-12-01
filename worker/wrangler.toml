@@ -41,3 +41,7 @@ simple = { limit = 3, period = 60 }
 # Every 10 minutes: send saved letters while today has room (drainQueue).
 [triggers]
 crons = ["*/10 * * * *"]
+
+# Keep logs (errors, refused requests) so failures can be counted afterwards.
+[observability]
+enabled = true
