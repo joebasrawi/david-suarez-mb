@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399559@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261208T143000Z
+DTEND:20261208T163000Z
+SUMMARY:Miami Beach Convention Center Advisory Board
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Zoom Meeting https://us06web.zoom.us/j/82374361950?pwd=VTCUuE
+ l5alieDItjLu5RvuhtUFW7mj.1 Meeting ID: 82374361950# Passcode: 086744\nSo
+ urce and updates: https://events.miamibeachfl.gov/event/miami-beach-conv
+ ention-center-advisory-board-3/\nSaved calendar entries are one-time cop
+ ies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399559/
+END:VEVENT
+END:VCALENDAR

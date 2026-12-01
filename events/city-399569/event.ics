@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399569@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261209T213000Z
+DTEND:20261209T233000Z
+SUMMARY:Human Rights Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach City Hall 1755 Meridian Avenue\, 2 nd Floor Parki
+ ng Department Conference Room\nSource and updates: https://events.miamib
+ eachfl.gov/event/human-rights-committee-4/\nSaved calendar entries are o
+ ne-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399569/
+END:VEVENT
+END:VCALENDAR

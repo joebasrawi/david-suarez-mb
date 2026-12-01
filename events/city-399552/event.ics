@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399552@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261207T170000Z
+DTEND:20261207T190000Z
+SUMMARY:Sister Cities
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://bit.ly/4056H89 Meeting ID: 26377830613
+ 8# Passcode: a8yH93vn 1.786.636.1480 Conference ID: 803556619# Miami Bea
+ ch City Hall 1755 Meridian Avenue\, 2 nd Floor Economic Development Conf
+ erence Room\nSource and updates: https://events.miamibeachfl.gov/event/s
+ ister-cities/\nSaved calendar entries are one-time copies. Check the sou
+ rce before attending.
+URL:https://davidsuarezmb.com/events/city-399552/
+END:VEVENT
+END:VCALENDAR

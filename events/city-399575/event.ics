@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399575@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261210T153000Z
+DTEND:20261210T163000Z
+SUMMARY:West Avenue Phase II Neighborhood Improvement Project: On Site Wa
+ lkthrough
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach On the corner of Lincoln Road and Alton Road (Nex
+ t to Citizen M Hotel)\nSource and updates: https://events.miamibeachfl.g
+ ov/event/west-avenue-phase-ii-neighborhood-improvement-project-on-site-w
+ alkthrough-2/\nSaved calendar entries are one-time copies. Check the sou
+ rce before attending.
+URL:https://davidsuarezmb.com/events/city-399575/
+END:VEVENT
+END:VCALENDAR

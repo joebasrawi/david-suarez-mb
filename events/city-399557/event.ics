@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399557@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261208T140000Z
+DTEND:20261208T160000Z
+SUMMARY:Marine and Waterfront Protection Authority
+LOCATION:City Manager’s Large Conference Room\, 1700 Convention Center 
+ Drive\, Miami Beach
+DESCRIPTION:Miami Beach City Hall 1700 Convention Center Drive\, 4 th Flo
+ or City Manager’s Large Conference Room\nSource and updates: https://e
+ vents.miamibeachfl.gov/event/marine-and-waterfront-protection-authority-
+ 4/\nSaved calendar entries are one-time copies. Check the source before 
+ attending.
+URL:https://davidsuarezmb.com/events/city-399557/
+END:VEVENT
+END:VCALENDAR

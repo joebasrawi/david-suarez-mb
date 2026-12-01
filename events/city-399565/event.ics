@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399565@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261208T213000Z
+DTEND:20261208T233000Z
+SUMMARY:North Beach CRA Advisory Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Normandy Shores Golf Club 2401 Biarritz Drive\nSource and upd
+ ates: https://events.miamibeachfl.gov/event/north-beach-cra-advisory-com
+ mittee-4/\nSaved calendar entries are one-time copies. Check the source 
+ before attending.
+URL:https://davidsuarezmb.com/events/city-399565/
+END:VEVENT
+END:VCALENDAR

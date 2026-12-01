@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399567@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261208T230000Z
+DTEND:20261209T010000Z
+SUMMARY:Police Citizens Relations Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://bit.ly/PCRC2025 Meeting ID: 2285920187
+ 8373# Passcode: eV9BP7PV 1.786.636.1480 or 814.819.746 Phone Conference 
+ ID: 814819746# Miami Beach Police Department 1100 Washington Avenue\, 1 
+ st Floor MJS Community Room\nSource and updates: https://events.miamibea
+ chfl.gov/event/police-citizens-relations-committee-4/\nSaved calendar en
+ tries are one-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399567/
+END:VEVENT
+END:VCALENDAR

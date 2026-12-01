@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399554@davidsuarezmb.com
+DTSTAMP:20261201T023035Z
+DTSTART:20261207T223000Z
+DTEND:20261207T233000Z
+SUMMARY:Mondays with Monica
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Zoom Meeting https://miamibeachfl-gov.zoom.us/j/83377402686 M
+ eeting ID: 83377402686# 1.305.224.1968 or 833.7740.2686\nSource and upda
+ tes: https://events.miamibeachfl.gov/event/mondays-with-monica-4/\nSaved
+  calendar entries are one-time copies. Check the source before attending
+ .
+URL:https://davidsuarezmb.com/events/city-399554/
+END:VEVENT
+END:VCALENDAR
