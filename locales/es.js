@@ -747,6 +747,7 @@ Please complete the check above, then try again.|Complete la verificación de ar
 Ask Church leaders to preserve the chapel instead of demolishing it. Add your name and the website sends your letter to them.|Pida a los líderes de la Iglesia que conserven la capilla en lugar de demolerla. Agregue su nombre y el sitio les enviará su carta.
 Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a record of each letter.|Su carta llega a los líderes de la Iglesia como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos un registro de cada carta.
 Keep me updated about the chapel.|Manténganme al tanto sobre la capilla.
+Thank you! Your letter is saved and will be sent to Church leaders within a day.|¡Gracias! Su carta está guardada y se enviará a los líderes de la Iglesia en el transcurso de un día.
 Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
 Letters about the chapel|Cartas sobre la capilla
 Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
