@@ -1,7 +1,7 @@
 // Save the church: the page, the letter it shows, and the Worker's /letter route against a fake Resend.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {handle} from '../worker/src/index.js';
+import {handle, drainQueue} from '../worker/src/index.js';
 import {validateLetter, buildEmail, sameAddress, LETTER, SUBJECT} from '../worker/src/letter.js';
 import {spanish} from '../locales/es.js';
 const root = new URL('../', import.meta.url);
@@ -48,8 +48,8 @@ assert.equal(buildEmail({firstName: 'A', lastName: 'B', email: 'a@b.co', note: '
 // Worker /letter against a fake Resend and an in-memory KV.
 function fakeKV() {
   const map = new Map();
-  return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); },
-    list: async ({prefix}) => ({keys: [...map.keys()].filter(k => k.startsWith(prefix)).sort().map(name => ({name})), list_complete: true})};
+  return {map, get: async k => map.get(k) ?? null, put: async (k, v) => { map.set(k, v); }, delete: async k => { map.delete(k); },
+    list: async ({prefix, limit = 1000}) => ({keys: [...map.keys()].filter(k => k.startsWith(prefix)).sort().slice(0, limit).map(name => ({name})), list_complete: true})};
 }
 const baseEnv = {ALLOWED_ORIGINS: 'https://davidsuarezmb.com', RESEND_API_KEY: 're_test', LETTER_FROM: 'letters@davidsuarezmb.com', LETTER_TO: 'e1@church.test, e2@church.test', LETTER_BCC: 'copy@test', LETTER_DAILY_CAP: '2', TURNSTILE_SECRET: 'ts_secret'};
 const post = (body, {origin = 'https://davidsuarezmb.com', ip = '1.1.1.1'} = {}) => new Request('https://worker.test/letter', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip}, body: JSON.stringify(body)});
@@ -90,8 +90,11 @@ res = await handle(post({...ana, email: 'ana+again@example.com'}), env, api.impl
 assert.equal(res.status, 409, 'a +tag is the same person');
 await handle(post({...ana, email: 'b@example.com'}), env, api.impl);
 res = await handle(post({...ana, email: 'c@example.com'}), env, api.impl);
-assert.equal(res.status, 429, 'daily cap');
-assert.equal((await res.json()).error, 'daily_cap');
+assert.equal(res.status, 200, 'over the daily send limit: saved, not refused');
+assert.deepEqual(await res.json(), {ok: true, queued: true});
+assert.equal(api.calls.length, 2, 'nothing sent past the limit');
+res = await handle(post({...ana, email: 'C@example.com'}), env, api.impl);
+assert.equal(res.status, 409, 'a saved letter still counts as this address\'s one letter');
 
 res = await handle(post({...ana, firstName: ''}), {...baseEnv, LETTERS: fakeKV()}, fakeResend().impl);
 assert.equal(res.status, 400);
@@ -172,8 +175,48 @@ res = await handle(get('joe:pw'), csvEnv);
 assert.equal(res.status, 200);
 assert.match(res.headers.get('Content-Disposition'), /chapel-letters-\d{4}-\d{2}-\d{2}\.csv/);
 const csv = await res.text();
-assert.equal(csv.replace(/^﻿/, '').split('\r\n')[0], 'Sent (UTC),First name,Last name,Email,Keep me updated,Note');
+assert.equal(csv.replace(/^﻿/, '').split('\r\n')[0], 'Written (UTC),Status,Sent (UTC),First name,Last name,Email,Keep me updated,Note');
 assert.ok(csv.includes(',quiet@example.com,no,"\'=HYPERLINK(""x"")"'), 'formulas are defused and quotes escaped');
 assert.ok(csv.includes(',keen@example.com,yes,"Line one,\n""two"""'), 'commas, quotes and line breaks stay inside one cell');
 
-console.log('Save the church: page, letter, email and Worker /letter route all check out.');
+// The queue: Resend saying no (its daily limit) saves the letter; the cron sends saved letters
+// oldest first while today has room, stops at the limit, and marks each record sent.
+const qEnv = {...baseEnv, LETTER_DAILY_CAP: '2', LETTERS: fakeKV()};
+res = await handle(post({...ana, email: 'q1@example.com'}), qEnv, fakeResend(429).impl);
+assert.deepEqual(await res.json(), {ok: true, queued: true}, 'a Resend 429 saves the letter');
+const day1 = new Date();
+for (const who of ['q2', 'q3']) await new Promise(done => setTimeout(done, 5)), await handle(post({...ana, email: `${who}@example.com`}), {...qEnv, LETTER_DAILY_CAP: '0'}, fakeResend().impl);
+const queueKeys = () => [...qEnv.LETTERS.map.keys()].filter(k => k.startsWith('queue:'));
+assert.equal(queueKeys().length, 3);
+const rec = () => [...qEnv.LETTERS.map.entries()].filter(([k]) => k.startsWith('letter:')).map(([, v]) => JSON.parse(v));
+assert.ok(rec().every(r => r.status === 'queued' && r.sentAt === ''), 'saved letters are recorded as queued');
+api = fakeResend();
+let drained = await drainQueue(qEnv, api.impl, {now: day1, pause: 0});
+assert.equal(drained.sent, 2, 'sends up to the daily limit');
+assert.deepEqual(api.calls.map(c => c.body.reply_to), ['q1@example.com', 'q2@example.com'], 'oldest first, the same email as written');
+assert.ok(api.calls[0].init.headers['Idempotency-Key'].startsWith('sent:'), 'same idempotency key, so a retry never doubles up');
+assert.equal(queueKeys().length, 1);
+assert.equal(rec().filter(r => r.status === 'sent' && r.sentAt).length, 2, 'sent letters are marked sent');
+api = fakeResend();
+assert.equal((await drainQueue(qEnv, api.impl, {now: day1, pause: 0})).sent, 0, 'no room left today');
+assert.equal(api.calls.length, 0);
+const day2 = new Date(day1.getTime() + 86400000);
+api = fakeResend(429);
+assert.equal((await drainQueue(qEnv, api.impl, {now: day2, pause: 0})).sent, 0);
+assert.equal(queueKeys().length, 1, 'Resend still saying no: the letter waits');
+api = fakeResend(500);
+await drainQueue(qEnv, api.impl, {now: day2, pause: 0});
+assert.equal(JSON.parse(qEnv.LETTERS.map.get(queueKeys()[0])).attempts, 1, 'other failures are retried later');
+api = fakeResend();
+assert.equal((await drainQueue(qEnv, api.impl, {now: day2, pause: 0})).sent, 1, 'next day: the rest goes out');
+assert.equal(queueKeys().length, 0);
+assert.ok(rec().every(r => r.status === 'sent'));
+res = await handle(post({...ana, email: 'q4@example.com'}), {...qEnv, LETTER_DAILY_CAP: '0', LETTER_QUEUE_CAP: '0'}, fakeResend().impl);
+assert.equal(res.status, 429, 'the queue has its own daily cap');
+assert.equal((await res.json()).error, 'daily_cap');
+env = {...baseEnv, LETTER_DAILY_CAP: '0', LETTERS: {...fakeKV(), put: async () => { throw new Error('kv down'); }}};
+res = await handle(post(ana), env, fakeResend().impl);
+assert.equal(res.status, 502, 'a letter that could not be saved is not reported as saved');
+assert.ok(pages.includes('result.queued?'), 'the page says when a letter was saved for later');
+
+console.log('Save the church: page, letter, email, Worker /letter route and the queue all check out.');

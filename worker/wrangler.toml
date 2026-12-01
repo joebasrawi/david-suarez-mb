@@ -13,7 +13,10 @@ ICONTACT_ACCOUNT_ID = "1783545"
 ICONTACT_FOLDER_ID = "17163"
 ICONTACT_LIST_ID = "212967"
 LETTER_FROM = "letters@davidsuarezmb.com"
-LETTER_DAILY_CAP = "300"
+# Letters sent per day (UTC). Resend's free plan allows 100 emails a day; the rest wait in the queue.
+LETTER_DAILY_CAP = "95"
+# Most letters one day can add to the queue.
+LETTER_QUEUE_CAP = "1000"
 # "Keep me updated about the chapel" box: iContact list "Save the Miami Beach chapel" (folder 17163), created Nov 29.
 ICONTACT_CHAPEL_LIST_ID = "213165"
 
@@ -33,3 +36,7 @@ id = "21e5bb1528254e8cb2cdc589d2a793c5"
 name = "LETTER_LIMIT"
 namespace_id = "1001"
 simple = { limit = 3, period = 60 }
+
+# Every 10 minutes: send saved letters while today has room (drainQueue).
+[triggers]
+crons = ["*/10 * * * *"]

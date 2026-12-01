@@ -64,7 +64,7 @@ function letterPage(){
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    const result=await response.json().catch(()=>({}));
-   if(response.ok&&result.ok){form.reset();form.dispatchEvent(new Event('input'));say('Thank you! Your letter is on its way to Church leaders.','success');}
+   if(response.ok&&result.ok){form.reset();form.dispatchEvent(new Event('input'));say(result.queued?'Thank you! Your letter is saved and will be sent to Church leaders within a day.':'Thank you! Your letter is on its way to Church leaders.','success');}
    else say(messages[result.error]||'Something went wrong. Please try again.',result.error==='already_sent'?'success':'error');
   }catch{say('Something went wrong. Please try again.','error');}
   // Each Turnstile token works once, so get a fresh one for the next try.
