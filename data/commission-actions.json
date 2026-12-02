@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-19T07:36:21.519Z",
+  "generatedAt": "2026-12-02T02:57:22.495Z",
   "timezone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
     "throughDate": "2026-10-14",
-    "meetingCount": 14,
+    "meetingCount": 15,
     "publishedMinutesCount": 12,
-    "pendingMinutesCount": 2
+    "pendingMinutesCount": 3
   },
   "source": {
     "label": "City of Miami Beach PrimeGov approved minutes",
@@ -162,6 +162,15 @@
       "minutesStatus": "Pending publication",
       "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
       "videoUrl": "https://miamibeachfl.new.swagit.com/videos/409214",
+      "itemCount": 0
+    },
+    {
+      "id": 1335,
+      "date": "2026-11-30",
+      "title": "Commission Workshop - LOCATION: City Manager's Large Conference Room, 4th Floor, City Hall, 1700 Convention Center Drive, Miami Beach, Florida 33139",
+      "minutesStatus": "Pending publication",
+      "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
+      "videoUrl": "https://miamibeachfl.new.swagit.com/videos/410996",
       "itemCount": 0
     }
   ],

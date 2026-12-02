@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399629@davidsuarezmb.com
+DTSTAMP:20261202T025709Z
+DTSTART:20261209T183000Z
+DTEND:20261209T193000Z
+SUMMARY:Miami Beach Visitor and Convention Authority Board
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Zoom Meeting https://us06web.zoom.us/j/84225374859?pwd=yfN3GI
+ qmAachn7wbVfd7NYst5feYoA.1 Meeting ID: 84225374859# Passcode: 627705\nSo
+ urce and updates: https://events.miamibeachfl.gov/event/miami-beach-visi
+ tor-and-convention-authority-board-2/\nSaved calendar entries are one-ti
+ me copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399629/
+END:VEVENT
+END:VCALENDAR

@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-01T02:30:35.483Z",
+  "generatedAt": "2026-12-02T02:57:09.153Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-11-30&end_date=2027-01-30&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-01&end_date=2027-01-31&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "398432",
-      "title": "City Commission* – Workshop on Citywide Priorities and Matters of Public Interest",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Manager’s Large Conference Room",
-      "startLocal": "2026-11-30T16:30:00",
-      "endLocal": "2026-11-30T19:00:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/city-commission-workshop/",
-      "note": ""
-    },
     {
       "id": "398765",
       "title": "Sister Cities – The Art of Diplomacy",
@@ -203,6 +192,17 @@
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/city-commission-3-2/2026-12-09/",
+      "note": ""
+    },
+    {
+      "id": "399629",
+      "title": "Miami Beach Visitor and Convention Authority Board",
+      "description": "Zoom Meeting https://us06web.zoom.us/j/84225374859?pwd=yfN3GIqmAachn7wbVfd7NYst5feYoA.1 Meeting ID: 84225374859# Passcode: 627705",
+      "startLocal": "2026-12-09T13:30:00",
+      "endLocal": "2026-12-09T14:30:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/miami-beach-visitor-and-convention-authority-board-2/",
       "note": ""
     },
     {

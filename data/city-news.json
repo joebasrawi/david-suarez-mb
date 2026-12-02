@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T21:48:41.137Z",
+  "generatedAt": "2026-12-02T02:57:23.567Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Press Releases",
@@ -7,6 +7,22 @@
     "apiUrl": "https://www.miamibeachfl.gov/wp-json/wp/v2"
   },
   "items": [
+    {
+      "id": "411795",
+      "title": "Miami Beach Menorah Lighting Commemorates Hanukkah 2026",
+      "summary": "Celebrate the Jewish Festival of Lights on Tuesday, Dec. 8",
+      "publishedAt": "2026-12-01T08:12:00",
+      "url": "https://www.miamibeachfl.gov/miami-beach-menorah-lighting-commemorates-hanukkah-2026/",
+      "label": "Official city news"
+    },
+    {
+      "id": "411789",
+      "title": "Miami Beach Sister Cities Committee Presents The Art of Diplomacy",
+      "summary": "International Cultural Exchange Event Highlights the Power of Art to Connect Communities, Strengthen Global Partnerships, and Inspire Future Generations",
+      "publishedAt": "2026-12-01T08:03:00",
+      "url": "https://www.miamibeachfl.gov/miami-beach-sister-cities-committee-presents-the-art-of-diplomacy/",
+      "label": "Official city news"
+    },
     {
       "id": "411664",
       "title": "Celebrate the Holidays in Miami Beach",
@@ -69,22 +85,6 @@
       "summary": "Immerse yourself in eye-catching public art, international performances and elevated special events during Art Week Miami Beach on Nov. 30 to Dec. 6, 2026",
       "publishedAt": "2026-11-09T10:21:00",
       "url": "https://www.miamibeachfl.gov/miami-beach-once-again-becomes-center-of-global-art-world/",
-      "label": "Official city news"
-    },
-    {
-      "id": "410675",
-      "title": "Miami Beach Earns ‘Best of the Best’ Award for its Beaches",
-      "summary": "The city took top honors among restored beaches in the US",
-      "publishedAt": "2026-11-05T08:53:00",
-      "url": "https://www.miamibeachfl.gov/miami-beach-earns-best-of-the-best-award-for-its-beaches/",
-      "label": "Official city news"
-    },
-    {
-      "id": "410693",
-      "title": "Legendary Performer Josephine Baker To Be Honored in Miami Beach",
-      "summary": "The acclaimed singer and dancer’s appearance in the city more than 75 years ago played a pivotal role in ending racially segregated performances",
-      "publishedAt": "2026-11-04T08:03:00",
-      "url": "https://www.miamibeachfl.gov/legendary-performer-josephine-baker-to-be-honored-in-miami-beach/",
       "label": "Official city news"
     }
   ]

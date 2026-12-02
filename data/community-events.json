@@ -1,20 +1,9 @@
 {
-  "updatedAt": "2026-12-01T02:30:35.483Z",
+  "updatedAt": "2026-12-02T02:57:09.153Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-398432",
-      "title": "City Commission* \u2013 Workshop on Citywide Priorities and Matters of Public Interest",
-      "start": "2026-11-30T16:30:00-05:00",
-      "end": "2026-11-30T19:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Manager\u2019s Large Conference Room",
-      "source": "https://events.miamibeachfl.gov/event/city-commission-workshop/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-398765",
       "title": "Sister Cities \u2013 The Art of Diplomacy",
@@ -199,6 +188,17 @@
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
       "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 \u00a0 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
       "source": "https://events.miamibeachfl.gov/event/city-commission-3-2/2026-12-09/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
+      "id": "city-399629",
+      "title": "Miami Beach Visitor and Convention Authority Board",
+      "start": "2026-12-09T13:30:00-05:00",
+      "end": "2026-12-09T14:30:00-05:00",
+      "location": "See the official event notice for location and participation details.",
+      "description": "Zoom Meeting https://us06web.zoom.us/j/84225374859?pwd=yfN3GIqmAachn7wbVfd7NYst5feYoA.1 Meeting ID: 84225374859# Passcode: 627705",
+      "source": "https://events.miamibeachfl.gov/event/miami-beach-visitor-and-convention-authority-board-2/",
       "category": "City calendar",
       "allDay": false
     },
