@@ -1,42 +1,9 @@
 {
-  "updatedAt": "2026-12-02T02:57:09.153Z",
+  "updatedAt": "2026-12-03T07:45:05.954Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-398765",
-      "title": "Sister Cities \u2013 The Art of Diplomacy",
-      "start": "2026-12-01T17:00:00-05:00",
-      "end": "2026-12-01T19:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "",
-      "source": "https://events.miamibeachfl.gov/event/the-art-of-diplomacy/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399338",
-      "title": "Stormwater Critical Needs Project #1 \u2013 North Nautilus F.",
-      "start": "2026-12-01T18:00:00-05:00",
-      "end": "2026-12-01T19:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/85658745381 1.305.224.1968 or 312.626.6799 Access ID: 85658745381# Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/stormwater-critical-needs-project-1-north-nautilus-f/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399342",
-      "title": "North Beach Residential Incentives",
-      "start": "2026-12-02T18:00:00-05:00",
-      "end": "2026-12-02T19:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://miamibeachfl-gov.zoom.us/j/82819041021 1.305.224.1968 or 929.205.6099 Access ID: 82819041021#",
-      "source": "https://events.miamibeachfl.gov/event/north-beach-residential-incentives/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-392566",
       "title": "West Avenue Phase II Neighborhood Improvement Project: On Site Walkthrough",
@@ -78,6 +45,17 @@
       "location": "See the official event notice for location and participation details.",
       "description": "Hybrid Meeting https://bit.ly/4056H89 Meeting ID: 263778306138# Passcode: a8yH93vn 1.786.636.1480 Conference ID: 803556619# Miami Beach City Hall 1755 Meridian Avenue, 2 nd Floor Economic Development Conference Room",
       "source": "https://events.miamibeachfl.gov/event/sister-cities/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
+      "id": "city-399685",
+      "title": "SOFNA Board Meeting",
+      "start": "2026-12-07T17:00:00-05:00",
+      "end": "2026-12-07T19:00:00-05:00",
+      "location": "See the official event notice for location and participation details.",
+      "description": "Continuum South Tower 100 South Pointe Drive, 4 th Floor",
+      "source": "https://events.miamibeachfl.gov/event/sofna-board-meeting/",
       "category": "City calendar",
       "allDay": false
     },
