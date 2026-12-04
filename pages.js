@@ -48,6 +48,17 @@ function letterPage(){
  const say=(text,state)=>{status.textContent=text;status.dataset.state=state||'';};
  const field={first_name:'firstName',last_name:'lastName',email:'email'};
  const emptyName=nameOut.textContent;
+ // After a letter goes out, ask the sender to pass the page on. The link is tagged so shared visits show up in Analytics.
+ const share=$('[data-letter-share]'),shareButton=share?.querySelector('[data-letter-share-button]'),shareStatus=share?.querySelector('.letter-share-status');
+ const shareUrl='https://davidsuarezmb.com/save-the-church/?utm_source=letter_share&utm_medium=referral&utm_campaign=save_the_chapel';
+ const showShare=()=>{if(!share||!share.hidden)return;share.hidden=false;if(shareButton)shareButton.hidden=!navigator.share;};
+ shareButton?.addEventListener('click',async()=>{
+  try{await navigator.share({title:document.title,text:'I just wrote to Church leaders to save the Miami Beach chapel. It takes a minute.',url:shareUrl});window.suarezTrack?.('share',{method:'native',content_type:'save_the_chapel'});}catch{}
+ });
+ share?.querySelector('[data-letter-copy]')?.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(shareUrl);shareStatus.textContent='Link copied';window.suarezTrack?.('share',{method:'copy_link',content_type:'save_the_chapel'});}
+  catch{shareStatus.textContent=shareUrl;}
+ });
  form.addEventListener('input',()=>{
   const d=Object.fromEntries(new FormData(form)),name=`${d.firstName.trim()} ${d.lastName.trim()}`.trim();
   nameOut.textContent=name||emptyName;
@@ -64,8 +75,8 @@ function letterPage(){
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    const result=await response.json().catch(()=>({}));
-   if(response.ok&&result.ok){form.reset();form.dispatchEvent(new Event('input'));say(result.queued?'Thank you! Your letter is saved and will be sent to Church leaders within a day.':'Thank you! Your letter is on its way to Church leaders.','success');}
-   else say(messages[result.error]||'Something went wrong. Please try again.',result.error==='already_sent'?'success':'error');
+   if(response.ok&&result.ok){window.suarezTrack?.('letter_sent',{updates:data.updates==='yes',note:!!data.note.trim()});form.reset();form.dispatchEvent(new Event('input'));say(result.queued?'Thank you! Your letter is saved and will be sent to Church leaders within a day.':'Thank you! Your letter is on its way to Church leaders.','success');showShare();}
+   else{say(messages[result.error]||'Something went wrong. Please try again.',result.error==='already_sent'?'success':'error');if(result.error==='already_sent')showShare();}
   }catch{say('Something went wrong. Please try again.','error');}
   // Each Turnstile token works once, so get a fresh one for the next try.
   finally{button.disabled=false;window.turnstile?.reset(form.querySelector('.cf-turnstile'));}
