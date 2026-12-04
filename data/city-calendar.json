@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-03T07:45:05.954Z",
+  "generatedAt": "2026-12-04T08:01:22.561Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-03&end_date=2027-02-01&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-04&end_date=2027-02-02&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "392566",
-      "title": "West Avenue Phase II Neighborhood Improvement Project: On Site Walkthrough",
-      "description": "Join Commissioner Alex J. Fernandez for an in-person community walkthrough to see the progress firsthand, learn about upcoming plans and get the latest updates on the construction site for the West Avenue Phase II Neighborhood Improvement Project. Thursday, December 3 11 AM On the corner of Lincoln Road and Alton Road (Next to Citizen M Hotel)",
-      "startLocal": "2026-12-03T11:00:00",
-      "endLocal": "2026-12-03T11:00:00",
-      "location": "On the corner of Lincoln Road and Alton Road (Next to Citizen M Hotel)",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project-on-site-walkthrough-9/",
-      "note": ""
-    },
     {
       "id": "10104224",
       "title": "Board of Adjustment*",
@@ -228,6 +217,17 @@
       "note": ""
     },
     {
+      "id": "399713",
+      "title": "Hispanic Affairs Committee",
+      "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
+      "startLocal": "2026-12-14T17:00:00",
+      "endLocal": "2026-12-14T19:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
+      "note": ""
+    },
+    {
       "id": "10104233",
       "title": "Historic Preservation Board*",
       "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82273941924 Access ID: 82273941924# 1.305.224.1968 or .888.475.4499 &nbsp; Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
@@ -236,6 +236,39 @@
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/historic-preservation-board/2026-12-15/",
+      "note": ""
+    },
+    {
+      "id": "399715",
+      "title": "Lincoln Road Business Improvement District Executive Committee",
+      "description": "Zoom Meeting https://zoom.us/j/4744547055?pwd=YXo1TmUrR0ZNMmJYNlVLZVVEVjczZz09 Meeting ID: 4744547055# Password: 808879 1.301.715.8592",
+      "startLocal": "2026-12-15T10:00:00",
+      "endLocal": "2026-12-15T11:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/lincoln-road-business-improvement-district-executive-committee-3/",
+      "note": ""
+    },
+    {
+      "id": "399717",
+      "title": "Public Safety and Neighborhood Quality of Life Committee**",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/87833352956 Webinar ID: 87833352956# 1.312.626.6799 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
+      "startLocal": "2026-12-15T14:00:00",
+      "endLocal": "2026-12-15T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/public-safety-and-neighborhood-quality-of-life-committee-3/",
+      "note": ""
+    },
+    {
+      "id": "399719",
+      "title": "Animal Welfare Committee",
+      "description": "Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Attorney’s Large Conference Room",
+      "startLocal": "2026-12-15T17:00:00",
+      "endLocal": "2026-12-15T19:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/animal-welfare-committee-3/",
       "note": ""
     },
     {
@@ -250,6 +283,17 @@
       "note": ""
     },
     {
+      "id": "399721",
+      "title": "Special Magistrate Hearings",
+      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
+      "startLocal": "2026-12-17T09:00:00",
+      "endLocal": "2026-12-17T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-9/",
+      "note": ""
+    },
+    {
       "id": "392568",
       "title": "West Avenue Phase II Neighborhood Improvement Project: Latest Updates & Community Discussion",
       "description": "Join Commissioner Alex J. Fernandez for a virtual community meeting to explore progress, upcoming plans and a review of construction site updates for the West Avenue Phase II Neighborhood Improvement Project. Thursday, December 17 11 AM Zoom link: https://us06web.zoom.us/j/82324069554",
@@ -258,6 +302,39 @@
       "location": "",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project-latest-updates-community-discussion-7/",
+      "note": ""
+    },
+    {
+      "id": "399723",
+      "title": "West Avenue Phase II Neighborhood Improvement Project",
+      "description": "Zoom Meeting https://us06web.zoom.us/j/82324069554",
+      "startLocal": "2026-12-17T11:00:00",
+      "endLocal": "2026-12-17T12:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project/",
+      "note": ""
+    },
+    {
+      "id": "399725",
+      "title": "Special Events Community Reviews",
+      "description": "Microsoft Teams Meeting http://bit.ly/4xMFeaD Meeting ID: 254413135646867# Passcode: oe74mF7r 1.786.636.1480 Access ID: 695213131#",
+      "startLocal": "2026-12-17T14:00:00",
+      "endLocal": "2026-12-17T15:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/special-events-community-reviews-3/",
+      "note": ""
+    },
+    {
+      "id": "399727",
+      "title": "General Obligation Bond Oversight Committee",
+      "description": "Hybrid Meeting https://us02web.zoom.us/j/7265621380?omn=88619478810 Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Manager’s Large Conference Room",
+      "startLocal": "2026-12-17T16:00:00",
+      "endLocal": "2026-12-17T18:00:00",
+      "location": "City Manager’s Large Conference Room, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/general-obligation-bond-oversight-committee/",
       "note": ""
     }
   ]

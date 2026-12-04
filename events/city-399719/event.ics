@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399719@davidsuarezmb.com
+DTSTAMP:20261204T080122Z
+DTSTART:20261215T220000Z
+DTEND:20261216T000000Z
+SUMMARY:Animal Welfare Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach City Hall 1700 Convention Center Drive\, 4 th Flo
+ or City Attorney’s Large Conference Room\nSource and updates: https://
+ events.miamibeachfl.gov/event/animal-welfare-committee-3/\nSaved calenda
+ r entries are one-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399719/
+END:VEVENT
+END:VCALENDAR

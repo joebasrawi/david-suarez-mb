@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:45:08.270Z",
+  "generatedAt": "2026-12-04T08:01:41.505Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 177,
+    "itemCount": 178,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -33,7 +33,7 @@
     {
       "id": "consent-agenda-resolutions",
       "label": "Consent Agenda — Resolutions",
-      "count": 31
+      "count": 32
     },
     {
       "id": "regular-agenda-competitive-bid-reports",
@@ -590,6 +590,34 @@
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AE"
     },
     {
+      "id": "2026-12-09-consent-agenda-resolutions-c7af",
+      "itemNumber": "C7AF",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "Utility Bills Require Written Rate Increase Notice",
+      "summary": "Utility Bills Require Written Rate Increase Notice. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATION OF THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE MADE ON OCTOBER 28, 2026; ESTABLISHING A REQUIREMENT THAT A WRITTEN NOTICE BE INCLUDED ON UTILITY BILLS OF ANY UTILITY RATE INCREASE.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "Finance"
+      ],
+      "sponsors": [
+        "Finance",
+        "Commissioner Alex Fernandez",
+        "Commissioner David Suarez"
+      ],
+      "officialSponsors": [
+        "alex-fernandez",
+        "david-suarez"
+      ],
+      "davidInvolved": true,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AF"
+    },
+    {
       "id": "2026-12-09-consent-agenda-resolutions-c7b",
       "itemNumber": "C7B",
       "type": "Resolution",
@@ -737,7 +765,7 @@
       "section": "Consent Agenda — Resolutions",
       "title": "Approve West Lots Master Plan",
       "summary": "Approve West Lots Master Plan. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATION OF THE PUBLIC SAFETY AND NEIGHBORHOOD QUALITY OF LIFE COMMITTEE AT ITS OCTOBER 21, 2026, MEETING TO AUTHORIZE ADMINISTRATION TO APPROVE AN AMENDMENT TO THE CONSULTANT SERVICE ORDER (CSO) WITH SAVINO & MILLER DESIGN STUDIO, P.A. FOR THE DEVELOPMENT OF A COMPREHENSIVE CONCEPTUAL MASTER PLAN FOR THE ENTIRETY OF THE WEST LOTS TO INCLUDE THE NORTH SHORE PUBLIC LIBRARY, ALTOS DEL MAR PARK, AND 7605 COLLINS AVENUE.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATION OF THE PUBLIC SAFETY AND NEIGHBORHOOD QUALITY OF LIFE COMMITTEE, AT ITS OCTOBER 21, 2026 MEETING, AND AUTHORIZING THE ADMINISTRATION TO NEGOTIATE A CONSULTANT SERVICE ORDER (CSO) WITH SAVINO & MILLER DESIGN STUDIO, P.A. FOR THE DEVELOPMENT OF A COMPREHENSIVE CONCEPTUAL MASTER PLAN FOR THE ENTIRETY OF THE WEST LOTS TO INCLUDE THE NORTH SHORE PUBLIC LIBRARY, ALTOS DEL MAR PARK, AND 7605 COLLINS AVENUE.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
@@ -857,7 +885,7 @@
       "section": "Consent Agenda — Resolutions",
       "title": "Amend Special Event Guidelines",
       "summary": "Amend Special Event Guidelines. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATIONS OF THE PUBLIC SAFETY AND NEIGHBORHOOD QUALITY OF LIFE COMMITTEE REGARDING AMENDMENTS TO THE SPECIAL EVENT GUIDELINES BASED ON CONCERNS FROM THE ART DECO NEIGHBORHOOD ASSOCIATION; ACCEPT AMENDMENTS TO THE SPECIAL EVENT GUIDELINES INCLUDING DAILY TRASH PICKUP AT EVENTS, REMOVAL OF UNNECESSARY VEHICLES FROM BACK OF HOUSE LOCATIONS, AND CREATE A VISIBLY APPEALING COVER TO THE BACK OF HOUSE; AND FURTHER DIRECT THE ADMINISTRATION TO CONVENE INDUSTRY MEETINGS TO FURTHER ADDRESS COMMUNITY CONCERNS.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE FAVORABLE RECOMMENDATIONS OF THE PUBLIC SAFETY AND NEIGHBORHOOD QUALITY OF LIFE COMMITTEE REGARDING AMENDMENTS TO THE SPECIAL EVENT GUIDELINES BASED ON CONCERNS FROM THE ART DECO NEIGHBORHOOD ASSOCIATION, AND ACCORDINGLY ACCEPTING AMENDMENTS TO THE SPECIAL EVENT GUIDELINES INCLUDING DAILY TRASH PICK UP AT EVENTS, REMOVAL OF UNNECESSARY VEHICLES FROM BACK OF HOUSE LOCATIONS, AND THE REQUIREMENT FOR VISUALLY APPEALING COVERS OR SCREENING FOR BACK-OF-HOUSE AREAS; AND FURTHER, DIRECTING THE ADMINISTRATION TO CONVENE PRODUCTION INDUSTRY STAKEHOLDER MEETINGS TO FURTHER ADDRESS COMMUNITY CONCERNS RELATED TO SPECIAL EVENTS.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
@@ -1215,12 +1243,14 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Vice-Mayor Alex Fernandez"
+        "Vice-Mayor Alex Fernandez",
+        "Commissioner David Suarez"
       ],
       "officialSponsors": [
-        "alex-fernandez"
+        "alex-fernandez",
+        "david-suarez"
       ],
-      "davidInvolved": false,
+      "davidInvolved": true,
       "isNew": false,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7Z"
     },
@@ -2493,10 +2523,12 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "Finance"
+        "Finance",
+        "Item moved to C7 AF"
       ],
       "sponsors": [
         "Finance",
+        "Item moved to C7 AF",
         "Commissioner Alex Fernandez",
         "Commissioner David Suarez"
       ],
@@ -2624,10 +2656,12 @@
       "hearingTime": "2:00 p.m. Public Hearing",
       "neighborhood": "Citywide",
       "departments": [
-        "Management and Budget"
+        "Management and Budget",
+        "Resolution uploaded on 12/3/2026"
       ],
       "sponsors": [
-        "Management and Budget"
+        "Management and Budget",
+        "Resolution uploaded on 12/3/2026"
       ],
       "officialSponsors": [],
       "davidInvolved": false,
@@ -4095,10 +4129,12 @@
       "neighborhood": "Citywide",
       "departments": [],
       "sponsors": [
-        "Mayor Steven Meiner"
+        "Mayor Steven Meiner",
+        "Commissioner Laura Dominguez"
       ],
       "officialSponsors": [
-        "steven-meiner"
+        "steven-meiner",
+        "laura-dominguez"
       ],
       "davidInvolved": false,
       "isNew": false,

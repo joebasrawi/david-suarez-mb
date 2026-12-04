@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399717@davidsuarezmb.com
+DTSTAMP:20261204T080122Z
+DTSTART:20261215T190000Z
+DTEND:20261215T220000Z
+SUMMARY:Public Safety and Neighborhood Quality of Life Committee
+LOCATION:City Hall Commission Chamber\, 1700 Convention Center Drive\, Mi
+ ami Beach
+DESCRIPTION:Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/87833352956
+  Webinar ID: 87833352956# 1.312.626.6799 or 888.475.4499 Miami Beach Cit
+ y Hall 1700 Convention Center Drive\, 3 rd Floor Commission Chamber\nSou
+ rce and updates: https://events.miamibeachfl.gov/event/public-safety-and
+ -neighborhood-quality-of-life-committee-3/\nSaved calendar entries are o
+ ne-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399717/
+END:VEVENT
+END:VCALENDAR

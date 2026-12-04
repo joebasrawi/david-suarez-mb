@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399723@davidsuarezmb.com
+DTSTAMP:20261204T080122Z
+DTSTART:20261217T160000Z
+DTEND:20261217T170000Z
+SUMMARY:West Avenue Phase II Neighborhood Improvement Project
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Zoom Meeting https://us06web.zoom.us/j/82324069554\nSource an
+ d updates: https://events.miamibeachfl.gov/event/west-avenue-phase-ii-ne
+ ighborhood-improvement-project/\nSaved calendar entries are one-time cop
+ ies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399723/
+END:VEVENT
+END:VCALENDAR

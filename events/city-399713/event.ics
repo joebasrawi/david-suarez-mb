@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399713@davidsuarezmb.com
+DTSTAMP:20261204T080122Z
+DTSTART:20261214T220000Z
+DTEND:20261215T000000Z
+SUMMARY:Hispanic Affairs Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach 414 71 st Street Cafe Prima Pasta\nSource and upd
+ ates: https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5
+ /\nSaved calendar entries are one-time copies. Check the source before a
+ ttending.
+URL:https://davidsuarezmb.com/events/city-399713/
+END:VEVENT
+END:VCALENDAR

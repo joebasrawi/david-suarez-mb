@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399727@davidsuarezmb.com
+DTSTAMP:20261204T080122Z
+DTSTART:20261217T210000Z
+DTEND:20261217T230000Z
+SUMMARY:General Obligation Bond Oversight Committee
+LOCATION:City Manager’s Large Conference Room\, 1700 Convention Center 
+ Drive\, Miami Beach
+DESCRIPTION:Hybrid Meeting https://us02web.zoom.us/j/7265621380?omn=88619
+ 478810 Miami Beach City Hall 1700 Convention Center Drive\, 4 th Floor C
+ ity Manager’s Large Conference Room\nSource and updates: https://event
+ s.miamibeachfl.gov/event/general-obligation-bond-oversight-committee/\nS
+ aved calendar entries are one-time copies. Check the source before atten
+ ding.
+URL:https://davidsuarezmb.com/events/city-399727/
+END:VEVENT
+END:VCALENDAR
