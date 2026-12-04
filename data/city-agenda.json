@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:01:41.505Z",
+  "generatedAt": "2026-12-04T20:58:02.234Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 178,
+    "itemCount": 179,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -33,7 +33,7 @@
     {
       "id": "consent-agenda-resolutions",
       "label": "Consent Agenda — Resolutions",
-      "count": 32
+      "count": 33
     },
     {
       "id": "regular-agenda-competitive-bid-reports",
@@ -616,6 +616,29 @@
       "davidInvolved": true,
       "isNew": true,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AF"
+    },
+    {
+      "id": "2026-12-09-consent-agenda-resolutions-c7ag",
+      "itemNumber": "C7AG",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "Approve Amendment for Heroes Event Funding Agre...",
+      "summary": "Approve Amendment for Heroes Event Funding Agre. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, APPROVING, IN SUBSTANTIAL FORM, AMENDMENT NO. 9 TO THE AGREEMENT BETWEEN THE CITY AND A NATIONAL SALUTE TO AMERICA'S HEROES, LLC, DATED FEBRUARY 1, 2016; SAID AMENDMENT PROVIDING THAT THE CITY'S MAXIMUM ANNUAL CONTRIBUTION OF $350,000, ALREADY BUDGETED IN THE FY 2027 RESORT TAX BUDGET, WILL CONTINUE TO BE USED TO REIMBURSE EVENT-RELATED CITY SERVICE COSTS AND, FOR THE 2027 EVENT ONLY, ANY REMAINING BALANCE MAY ALSO BE USED, ON A REIMBURSEMENT BASIS, FOR COSTS ASSOCIATED WITH THE PRODUCTION OF A CONCERT(S) TO BE HELD DURING THE 2027 HYUNDAI AIR & SEA SHOW, AT A MUTUALLY-AGREED UPON LOCATION; AND FURTHER AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE THE AMENDMENT.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "South Beach",
+      "departments": [
+        "Tourism and Culture"
+      ],
+      "sponsors": [
+        "Tourism and Culture"
+      ],
+      "officialSponsors": [],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AG"
     },
     {
       "id": "2026-12-09-consent-agenda-resolutions-c7b",
@@ -1244,11 +1267,13 @@
       "sponsors": [
         "City Attorney",
         "Vice-Mayor Alex Fernandez",
-        "Commissioner David Suarez"
+        "Commissioner David Suarez",
+        "Mayor Steven Meiner"
       ],
       "officialSponsors": [
         "alex-fernandez",
-        "david-suarez"
+        "david-suarez",
+        "steven-meiner"
       ],
       "davidInvolved": true,
       "isNew": false,
@@ -2634,10 +2659,12 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Commissioner David Suarez"
+        "Commissioner David Suarez",
+        "Commissioner Alex Fernandez"
       ],
       "officialSponsors": [
-        "david-suarez"
+        "david-suarez",
+        "alex-fernandez"
       ],
       "davidInvolved": true,
       "isNew": false,
