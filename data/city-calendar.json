@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-04T08:01:22.561Z",
+  "generatedAt": "2026-12-05T07:59:27.563Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-04&end_date=2027-02-02&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-05&end_date=2027-02-03&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "10104224",
-      "title": "Board of Adjustment*",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82869615309 1.301.715.8592 or 877.853.5257 Access ID: 82869615309# &nbsp; Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
-      "startLocal": "2026-12-04T09:00:00",
-      "endLocal": "2026-12-04T17:00:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/board-of-adjustment-2/2026-12-04/",
-      "note": ""
-    },
     {
       "id": "399550",
       "title": "Special Magistrate Hearings",

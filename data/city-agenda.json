@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T20:58:02.234Z",
+  "generatedAt": "2026-12-05T07:59:29.172Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 179,
+    "itemCount": 180,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -33,7 +33,7 @@
     {
       "id": "consent-agenda-resolutions",
       "label": "Consent Agenda — Resolutions",
-      "count": 33
+      "count": 34
     },
     {
       "id": "regular-agenda-competitive-bid-reports",
@@ -224,10 +224,12 @@
       "neighborhood": "North Beach",
       "departments": [],
       "sponsors": [
-        "Commissioner Laura Dominguez"
+        "Commissioner Laura Dominguez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
-        "laura-dominguez"
+        "laura-dominguez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -345,8 +347,8 @@
         "Commissioner Tanya Bhatt",
         "Commissioner Alex Fernandez",
         "Commissioner Joseph Magazine",
-        "Commissioner Laura Dominguez",
         "Commissioner Monica Matteo-Salinas",
+        "Commissioner Laura Dominguez",
         "Mayor Steven Meiner",
         "Commissioner David Suarez"
       ],
@@ -354,8 +356,8 @@
         "tanya-bhatt",
         "alex-fernandez",
         "joseph-magazine",
-        "laura-dominguez",
         "monica-matteo-salinas",
+        "laura-dominguez",
         "steven-meiner",
         "david-suarez"
       ],
@@ -494,12 +496,14 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney"
+        "City Attorney",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "sponsors": [
         "City Attorney",
         "Commissioner Alex Fernandez",
-        "Commissioner Laura Dominguez"
+        "Commissioner Laura Dominguez",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "alex-fernandez",
@@ -639,6 +643,32 @@
       "davidInvolved": false,
       "isNew": true,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AG"
+    },
+    {
+      "id": "2026-12-09-consent-agenda-resolutions-c7ah",
+      "itemNumber": "C7AH",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "City Attorney Appeals Court Ruling If Warranted",
+      "summary": "City Attorney Appeals Court Ruling If Warranted. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, URGING THE CITY ATTORNEY TO APPEAL THE ADVERSE RULING OF THE CIRCUIT COURT ON PLAINTIFF 1501 COLLINS LLC’S AMENDED MOTION FOR PARTIAL SUMMARY JUDGMENT AS TO COUNT I, TO BE RENDERED FOLLOWING A HEARING HELD ON NOVEMBER 23, 2026, IN THE MATTER OF 1501 COLLINS LLC v. CITY OF MIAMI BEACH, ET AL., IF THE CITY ATTORNEY DETERMINES, WITHIN HIS PROFESSIONAL JUDGMENT, THAT A GOOD-FAITH BASIS EXISTS TO FILE AN APPEAL AND SUCH APPEAL WOULD BE IN THE BEST INTEREST OF THE CITY.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "City Attorney"
+      ],
+      "sponsors": [
+        "City Attorney",
+        "Vice-Mayor Alex Fernandez"
+      ],
+      "officialSponsors": [
+        "alex-fernandez"
+      ],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AH"
     },
     {
       "id": "2026-12-09-consent-agenda-resolutions-c7b",
@@ -1159,11 +1189,13 @@
       "sponsors": [
         "City Attorney",
         "Vice-Mayor Alex Fernandez",
-        "Commissioner Laura Dominguez"
+        "Commissioner Laura Dominguez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "alex-fernandez",
-        "laura-dominguez"
+        "laura-dominguez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -1213,11 +1245,13 @@
       "sponsors": [
         "City Attorney",
         "Mayor Steven Meiner",
-        "Vice-Mayor Alex Fernandez"
+        "Vice-Mayor Alex Fernandez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "steven-meiner",
-        "alex-fernandez"
+        "alex-fernandez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -1240,10 +1274,12 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Commissioner Laura Dominguez"
+        "Commissioner Laura Dominguez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
-        "laura-dominguez"
+        "laura-dominguez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -1262,13 +1298,15 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney"
+        "City Attorney",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "sponsors": [
         "City Attorney",
         "Vice-Mayor Alex Fernandez",
         "Commissioner David Suarez",
-        "Mayor Steven Meiner"
+        "Mayor Steven Meiner",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "alex-fernandez",
