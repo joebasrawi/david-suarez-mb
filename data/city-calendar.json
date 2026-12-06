@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-05T07:59:27.563Z",
+  "generatedAt": "2026-12-06T07:46:13.201Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-05&end_date=2027-02-03&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-06&end_date=2027-02-04&per_page=50&page=2"
   },
   "items": [
     {
