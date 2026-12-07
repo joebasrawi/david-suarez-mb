@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T01:46:34.341Z",
+  "generatedAt": "2026-12-07T08:32:38.521Z",
   "since": "2023-01-01",
   "source": {
     "label": "City of Miami Beach Civic Access (Design Review Board, Historic Preservation Board and Planning Board cases) and City parcel layer",
@@ -1050,7 +1050,7 @@
       "heightFt": 40,
       "location": "1311 15 Ter",
       "folio": "0232330160050",
-      "owner": "OMBRETTA LLC ANDIO LLC",
+      "owner": "OMBRETTA LLC",
       "lotSize": 7500,
       "existing": {
         "yearBuilt": 1925,
@@ -1755,7 +1755,7 @@
       "status": "Approved",
       "stories": 1,
       "heightFt": 10,
-      "location": "630 Alton Rd",
+      "location": "630 Alton Rd Miami Beach",
       "folio": "0242030010100",
       "owner": "TCH 500 ALTON LLC",
       "lotSize": 12720,
