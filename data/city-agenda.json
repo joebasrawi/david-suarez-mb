@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:59:29.172Z",
+  "generatedAt": "2026-12-08T02:15:44.791Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 180,
+    "itemCount": 183,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -33,7 +33,7 @@
     {
       "id": "consent-agenda-resolutions",
       "label": "Consent Agenda — Resolutions",
-      "count": 34
+      "count": 37
     },
     {
       "id": "regular-agenda-competitive-bid-reports",
@@ -496,18 +496,20 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney",
-        "​​​​​​​Commissioner Tanya Bhatt"
+        "City Attorney"
       ],
       "sponsors": [
         "City Attorney",
         "Commissioner Alex Fernandez",
         "Commissioner Laura Dominguez",
-        "​​​​​​​Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt",
+        "Commissioner Monica Matteo-Salinas"
       ],
       "officialSponsors": [
         "alex-fernandez",
-        "laura-dominguez"
+        "laura-dominguez",
+        "tanya-bhatt",
+        "monica-matteo-salinas"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -606,12 +608,14 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "Finance"
+        "Finance",
+        "​​​​​​​Commissioner Monica Matteo-Salinas"
       ],
       "sponsors": [
         "Finance",
         "Commissioner Alex Fernandez",
-        "Commissioner David Suarez"
+        "Commissioner David Suarez",
+        "​​​​​​​Commissioner Monica Matteo-Salinas"
       ],
       "officialSponsors": [
         "alex-fernandez",
@@ -661,14 +665,98 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Vice-Mayor Alex Fernandez"
+        "Vice-Mayor Alex Fernandez",
+        "Commissioner Laura Dominguez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
-        "alex-fernandez"
+        "alex-fernandez",
+        "laura-dominguez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": true,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AH"
+    },
+    {
+      "id": "2026-12-09-consent-agenda-resolutions-c7ai",
+      "itemNumber": "C7AI",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "Investigate Fire Apparatus Anticompetitive Damages",
+      "summary": "Investigate Fire Apparatus Anticompetitive Damages. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AUTHORIZING AND DIRECTING THE CITY ADMINISTRATION AND CITY ATTORNEY'S OFFICE TO INVESTIGATE WHETHER THE CITY HAS SUFFERED DAMAGES AS A RESULT OF ALLEGED ANTICOMPETITIVE PRACTICES IN THE FIRE APPARATUS INDUSTRY AND, IF WARRANTED, TO TAKE ALL STEPS NECESSARY TO COMMENCE OR JOIN RELATED LITIGATION SEEKING RECOVERY OF SUCH DAMAGES.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "City Attorney"
+      ],
+      "sponsors": [
+        "City Attorney",
+        "Commissioner Monica Matteo-Salinas"
+      ],
+      "officialSponsors": [
+        "monica-matteo-salinas"
+      ],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AI"
+    },
+    {
+      "id": "2026-12-09-consent-agenda-resolutions-c7aj",
+      "itemNumber": "C7AJ",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "Develop Parking Policy for Swales",
+      "summary": "Develop Parking Policy for Swales. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, DIRECTING THE CITY ADMINISTRATION TO WORK WITH APPROPRIATE STAKEHOLDERS AND THE SPONSOR OF THIS ITEM TO DEVELOP AND IMPLEMENT, IN ACCORDANCE WITH ITS PROFESSIONAL JUDGMENT, ITS POLICY REGARDING THE CITY'S APPROACH TO PARKING ON CITY SWALES IN SINGLE-FAMILY RESIDENTIAL NEIGHBORHOODS, INCLUDING THE PARKING-RELATED AND ENFORCEMENT ISSUES OCCURRING ON NORTH BAY ROAD; AND FURTHER, DIRECTING THE CITY ADMINISTRATION TO PUBLISH SUCH POLICY, VIA LETTER TO COMMISSION, WITHIN FORTY-FIVE (45) DAYS OF THE ADOPTION OF THIS RESOLUTION.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "City Attorney"
+      ],
+      "sponsors": [
+        "City Attorney",
+        "Commissioner Joseph Magazine"
+      ],
+      "officialSponsors": [
+        "joseph-magazine"
+      ],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AJ"
+    },
+    {
+      "id": "2026-12-09-consent-agenda-resolutions-c7ak",
+      "itemNumber": "C7AK",
+      "type": "Resolution",
+      "section": "Consent Agenda — Resolutions",
+      "title": "Excuse Student Tardies During G20",
+      "summary": "Excuse Student Tardies During G20. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, URGING RAFAEL A. VILLALOBOS, SUPERINTENDENT OF MIAMI-DADE COUNTY PUBLIC SCHOOLS, MIAMI-DADE COUNTY SCHOOL BOARD MEMBER JOSEPH S. GELLER, AND THE MIAMI-DADE COUNTY SCHOOL BOARD TO EXCUSE ALL STUDENT TARDIES AT PUBLIC SCHOOLS IN MIAMI BEACH FROM DECEMBER 14 THROUGH DECEMBER 17, 2026, IN ANTICIPATION OF TRAFFIC DISRUPTIONS CAUSED BY LANE CLOSURES ON COLLINS AVENUE AND SECURITY MEASURES ASSOCIATED WITH THE G20 LEADERS' SUMMIT, AND DIRECTING THE CITY CLERK TO TRANSMIT THIS RESOLUTION TO THE FOREGOING PARTIES WITHIN MIAMI-DADE COUNTY PUBLIC SCHOOLS.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "City Attorney"
+      ],
+      "sponsors": [
+        "City Attorney",
+        "Commissioner Monica Matteo-Salinas",
+        "Commissioner Tanya Bhatt"
+      ],
+      "officialSponsors": [
+        "monica-matteo-salinas",
+        "tanya-bhatt"
+      ],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AK"
     },
     {
       "id": "2026-12-09-consent-agenda-resolutions-c7b",
@@ -977,13 +1065,15 @@
         "Vice-Mayor Alex Fernandez",
         "Commissioner David Suarez",
         "Commissioner Tanya Bhatt",
-        "Commissioner Laura Dominguez"
+        "Commissioner Laura Dominguez",
+        "Commissioner Monica Matteo-Salinas"
       ],
       "officialSponsors": [
         "alex-fernandez",
         "david-suarez",
         "tanya-bhatt",
-        "laura-dominguez"
+        "laura-dominguez",
+        "monica-matteo-salinas"
       ],
       "davidInvolved": true,
       "isNew": false,
@@ -1126,7 +1216,7 @@
       "section": "Consent Agenda — Resolutions",
       "title": "Modify Bay Drive Loading Zone",
       "summary": "Modify Bay Drive Loading Zone. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, DIRECTING THE CITY ADMINISTRATION TO MODIFY THE DESIGNATED DAYS AND HOURS OF OPERATION OF THE COMMERCIAL LOADING ZONE AT THE INTERSECTION OF BAY DRIVE AND BREST ESPLANADE BY RETAINING THE EXISTING COMMERCIAL LOADING ZONE HOURS OF 7:00 A.M. TO 3:00 P.M. ON NON-HOLIDAY MONDAYS THROUGH FRIDAYS, REMOVING THE COMMERCIAL LOADING ZONE HOURS OF 7:00 A.M. TO 3:00 P.M. ON SATURDAYS, AND DESIGNATING THE COMMERCIAL LOADING ZONE AS RESIDENTIAL PARKING ON SATURDAYS AND ON ALL HOLIDAY MONDAYS THROUGH FRIDAYS.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, DIRECTING THE CITY ADMINISTRATION TO MODIFY THE DESIGNATED DAYS AND HOURS OF OPERATION OF THE COMMERCIAL LOADING ZONE SPACES AT THE INTERSECTION OF BAY DRIVE AND BREST ESPLANADE SUCH THAT: (1) ON NON-HOLIDAY MONDAYS THROUGH FRIDAYS, FROM 9:00 A.M. TO 5:00 P.M., ALL BUT ONE COMMERCIAL LOADING ZONE SPACE SHALL HAVE A MAXIMUM TIME LIMIT OF FOUR (4) HOURS; (2) ON NON-HOLIDAY MONDAYS THROUGH FRIDAYS, FROM 9:00 A.M. TO 5:00 P.M., ONE COMMERCIAL LOADING ZONE SPACE SHALL HAVE A MAXIMUM TIME LIMIT OF THIRTY (30) MINUTES; AND (3) ALL SUCH SPACES SHALL BE DESIGNATED AS RESIDENTIAL PARKING AT ALL OTHER DAYS AND TIMES.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
@@ -1190,12 +1280,14 @@
         "City Attorney",
         "Vice-Mayor Alex Fernandez",
         "Commissioner Laura Dominguez",
-        "Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt",
+        "Commissioner Monica Matteo-Salinas"
       ],
       "officialSponsors": [
         "alex-fernandez",
         "laura-dominguez",
-        "tanya-bhatt"
+        "tanya-bhatt",
+        "monica-matteo-salinas"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -1275,11 +1367,13 @@
       "sponsors": [
         "City Attorney",
         "Commissioner Laura Dominguez",
-        "Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt",
+        "Commissioner Monica Matteo-Salinas"
       ],
       "officialSponsors": [
         "laura-dominguez",
-        "tanya-bhatt"
+        "tanya-bhatt",
+        "monica-matteo-salinas"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -1298,22 +1392,20 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney",
-        "​​​​​​​Commissioner Tanya Bhatt"
+        "City Attorney"
       ],
       "sponsors": [
         "City Attorney",
         "Vice-Mayor Alex Fernandez",
-        "Commissioner David Suarez",
         "Mayor Steven Meiner",
-        "​​​​​​​Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "alex-fernandez",
-        "david-suarez",
-        "steven-meiner"
+        "steven-meiner",
+        "tanya-bhatt"
       ],
-      "davidInvolved": true,
+      "davidInvolved": false,
       "isNew": false,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7Z"
     },
@@ -2534,16 +2626,18 @@
       "section": "Regular Agenda — Resolutions",
       "title": "Approve Sodexo Catering Agreement Waiving Bidding",
       "summary": "Approve Sodexo Catering Agreement Waiving Bidding. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATION OF THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE AT ITS SEPTEMBER 23, 2026 MEETING AND OF THE CITY MANAGER, AND WAIVING, BY A 5/7TH VOTE, THE FORMAL COMPETITIVE BIDDING REQUIREMENT SET FORTH IN SECTION 2-367(E) OF THE CITY CODE, FINDING SUCH WAIVER TO BE IN THE BEST INTEREST OF THE CITY, AND APPROVING, IN FINAL FORM, AN AGREEMENT BETWEEN THE CITY AND SERVICE AMERICA CORPORATION D/B/A SODEXO LIVE! (“SODEXO”) FOR CATERING AND CONCESSION MANAGEMENT SERVICES AT THE MIAMI BEACH CONVENTION CENTER AND CARL FISHER CLUBHOUSE BUILDINGS (“AGREEMENT”); AUTHORIZING THE CITY MANAGER TO FINALIZE THE AGREEMENT; AND FURTHER, AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE THE AGREEMENT.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ACCEPTING THE RECOMMENDATION OF THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE AT ITS SEPTEMBER 23, 2026 MEETING AND OF THE CITY MANAGER; WAIVING, BY A 5/7TH VOTE, THE FORMAL COMPETITIVE BIDDING REQUIREMENT SET FORTH IN SECTION 2-367(E) OF THE CITY CODE, FINDING SUCH WAIVER TO BE IN THE BEST INTEREST OF THE CITY; APPROVING THE AGREEMENT BETWEEN THE CITY OF MIAMI BEACH AND SERVICE AMERICA CORPORATION D/B/A SODEXO LIVE! FOR CATERING AND CONCESSION MANAGEMENT SERVICES AT THE MIAMI BEACH CONVENTION CENTER AND CARL FISHER CLUBHOUSE BUILDINGS; AUTHORIZING THE CITY MANAGER TO FINALIZE THE AGREEMENT; AND AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE THE AGREEMENT.",
       "status": "Deferred on 11/18/2026 - R7 BD1; Continued from 10/14/2026 - R7 AV1",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
       "neighborhood": "South Beach",
       "departments": [
-        "Economic Development"
+        "Economic Development",
+        "Resolution uploaded on 12/7/2026"
       ],
       "sponsors": [
-        "Economic Development"
+        "Economic Development",
+        "Resolution uploaded on 12/7/2026"
       ],
       "officialSponsors": [],
       "davidInvolved": false,
@@ -2557,16 +2651,18 @@
       "section": "Regular Agenda — Resolutions",
       "title": "Reduce Miami City Ballet Rent to $1",
       "summary": "Reduce Miami City Ballet Rent to $1. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, APPROVING AND AUTHORIZING AMENDMENT NO. 1 TO THE SUBLEASE AGREEMENT BETWEEN THE CITY AND MIAMI CITY BALLET, INC. (\"BALLET\"), FOR THE TEMPORARY USE OF THE GROUND FLOOR SPACE LOCATED AT 224 23RD STREET, REDUCING THE RENT TO ONE DOLLAR ($1.00), IN SUPPORT OF THE BALLET'S CITY AND COUNTYWIDE DANCE EDUCATION PROGRAM WHILE THE BALLET REFURBISHES ITS FACILITY; WAIVING, BY A 5/7TH VOTE, THE FORMAL COMPETITIVE BIDDING REQUIREMENT SET FORTH IN SECTION 2-367(E) OF THE CITY CODE, FINDING SUCH WAIVER TO BE IN THE BEST INTEREST OF THE CITY, AND FURTHER, AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE AMENDMENT NO. 1 TO THE SUBLEASE IN A FORM ACCEPTABLE TO THE CITY ATTORNEY.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, APPROVING AMENDMENT NO. 1 TO THE SUBLEASE AGREEMENT BETWEEN THE CITY OF MIAMI BEACH AND MIAMI CITY BALLET, INC. (\"MCB\"), FOR THE TEMPORARY USE OF CITY-CONTROLLED SPACE LOCATED AT 224 23RD STREET; SAID AMENDMENT (I) REDUCING THE RENTAL RATE TO ONE DOLLAR ($1.00) FOR THE REMAINDER OF THE TEMPORARY TERM, IN RECOGNITION OF THE SUBSTANTIAL PUBLIC BENEFITS PROVIDED THROUGH MCB'S ARTS EDUCATION, SCHOLARSHIP, AND YOUTH DANCE PROGRAMMING, (II) REQUIRING ANNUAL DOCUMENTATION OF SUCH PUBLIC BENEFITS, AND (III) PROVIDING THAT FAILURE TO DEMONSTRATE THE REQUIRED PUBLIC BENEFITS SHALL RESULT IN THE IMPOSITION OF FAIR MARKET RENT, RETROACTIVE TO THE COMMENCEMENT OF THE TERM; AND FURTHER, AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE AMENDMENT NO. 1 IN A FORM ACCEPTABLE TO THE CITY ATTORNEY.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "Economic Development"
+        "Economic Development",
+        "Resolution uploaded on 12/7/2026"
       ],
       "sponsors": [
-        "Economic Development"
+        "Economic Development",
+        "Resolution uploaded on 12/7/2026"
       ],
       "officialSponsors": [],
       "davidInvolved": false,
@@ -2693,16 +2789,20 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney"
+        "City Attorney",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "sponsors": [
         "City Attorney",
         "Commissioner David Suarez",
-        "Commissioner Alex Fernandez"
+        "Commissioner Alex Fernandez",
+        "Commissioner Monica Matteo-Salinas",
+        "​​​​​​​Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "david-suarez",
-        "alex-fernandez"
+        "alex-fernandez",
+        "monica-matteo-salinas"
       ],
       "davidInvolved": true,
       "isNew": false,
