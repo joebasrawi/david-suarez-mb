@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:15:44.791Z",
+  "generatedAt": "2026-12-08T18:43:28.390Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 183,
+    "itemCount": 184,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -23,7 +23,7 @@
     {
       "id": "consent-agenda-committee-assignments",
       "label": "Consent Agenda — Committee Assignments",
-      "count": 7
+      "count": 8
     },
     {
       "id": "consent-agenda-committee-reports",
@@ -389,6 +389,29 @@
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C4G"
     },
     {
+      "id": "2026-12-09-consent-agenda-committee-assignments-c4h",
+      "itemNumber": "C4H",
+      "type": "Committee assignment",
+      "section": "Consent Agenda — Committee Assignments",
+      "title": "Finance Committee Allocates Dog Park Upgrades",
+      "summary": "Finance Committee Allocates Dog Park Upgrades. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "REFERRAL TO THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE TO DISCUSS AND TAKE ACTION ON IDENTIFYING AND ALLOCATING FUNDING FOR UPGRADES TO THE DOG PARK LOCATED AT THE CORNER OF BIARRITZ DRIVE AND RUE VENDOME IN NORTH BEACH.",
+      "status": "On upcoming agenda",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [],
+      "sponsors": [
+        "Commissioner Tanya Bhatt"
+      ],
+      "officialSponsors": [
+        "tanya-bhatt"
+      ],
+      "davidInvolved": false,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C4H"
+    },
+    {
       "id": "2026-12-09-consent-agenda-committee-reports-c6a",
       "itemNumber": "C6A",
       "type": "Committee report",
@@ -464,7 +487,7 @@
       "section": "Consent Agenda — Resolutions",
       "title": "Donate Rainbow Crosswalk Pavers",
       "summary": "Donate Rainbow Crosswalk Pavers. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, DIRECTING THE CITY ADMINISTRATION, INSTEAD OF AUCTIONING OR OTHERWISE DISPOSING OF THE SURPLUS RAINBOW CROSSWALK PAVERS REMOVED BY THE FLORIDA DEPARTMENT OF TRANSPORTATION, TO DONATE A PORTION OF THE PAVERS TO LGBTQ+ PRIDE ORGANIZATIONS AND/OR OTHER RELEVANT NONPROFIT OR COMMUNITY ORGANIZATIONS, SUBJECT TO APPLICABLE LAW AND CITY PROCEDURES GOVERNING THE DISPOSITION OF SURPLUS PROPERTY.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, DIRECTING THE CITY ADMINISTRATION, INSTEAD OF AUCTIONING OR OTHERWISE DISPOSING OF ALL OF THE SURPLUS RAINBOW CROSSWALK PAVERS REMOVED BY THE FLORIDA DEPARTMENT OF TRANSPORTATION, TO DONATE FIFTY (50) PAVERS TO MIAMI BEACH PRIDE, SUBJECT TO APPLICABLE LAW AND CITY PROCEDURES GOVERNING THE DISPOSITION OF SURPLUS PROPERTY, WITH MIAMI BEACH PRIDE TO COORDINATE WITH THE MIAMI BEACH LGBTQ CHAMBER OF COMMERCE, SAVE, AND EQUALITY FLORIDA REGARDING THE USE OF THE DONATED PAVERS AND THE SHARING OF ANY PROCEEDS.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
@@ -1003,16 +1026,18 @@
       "section": "Consent Agenda — Resolutions",
       "title": "Approve Art Deco Weekend Sponsorship",
       "summary": "Approve Art Deco Weekend Sponsorship. Open the official record for complete legal language, attachments, and fiscal details.",
-      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, APPROVING SPONSORSHIP FUNDING FOR THE 2027 ART DECO WEEKEND SPECIAL EVENT (THE “EVENT”), TO BE HELD FROM JANUARY 15, 2027 THROUGH JANUARY 17, 2027 ON OCEAN DRIVE BETWEEN 6TH AND 14TH STREETS, INCLUDING: (I) A CITY CONTRIBUTION FOR EVENT RELATED PUBLIC SERVICES IN AN AMOUNT NOT TO EXCEED $150,000, WITH ANY REMAINING BALANCE TO BE AVAILABLE FOR THE REIMBURSEMENT OF PRODUCTION EXPENSES IN CONNECTION WITH THE EVENT, AND (II) A WAIVER OF ALL SPECIAL EVENT FEES RELATED TO THE EVENT, IN AN AMOUNT NOT TO EXCEED $85,000; AND FURTHER, AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE A SPONSORSHIP AGREEMENT WITH THE MIAMI DESIGN PRESERVATION LEAGUE, INC.",
+      "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, APPROVING A SPONSORSHIP FOR THE 2027 ART DECO WEEKEND SPECIAL EVENT (THE “EVENT”), TO BE HELD FROM JANUARY 15, 2027 THROUGH JANUARY 17, 2027 ON OCEAN DRIVE BETWEEN 6TH AND 14TH STREETS, INCLUDING: (I) A CITY CONTRIBUTION FOR EVENT RELATED PUBLIC SERVICES IN AN AMOUNT NOT TO EXCEED $150,000.00, WITH ANY REMAINING BALANCE TO BE AVAILABLE FOR THE REIMBURSEMENT OF PRODUCTION EXPENSES IN CONNECTION WITH THE EVENT, AND (II) A WAIVER OF ALL SPECIAL EVENT FEES RELATED TO THE EVENT, IN AN AMOUNT NOT TO EXCEED $85,000.00; FURTHER, AUTHORIZING THE CITY MANAGER TO FINALIZE A SPONSORSHIP AGREEMENT WITH MIAMI DESIGN PRESERVATION LEAGUE, INC.; AND FURTHER, AUTHORIZING THE CITY MANAGER AND CITY CLERK TO EXECUTE SAID SPONSORSHIP AGREEMENT.",
       "status": "On upcoming agenda",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
       "neighborhood": "South Beach",
       "departments": [
-        "Tourism and Culture"
+        "Tourism and Culture",
+        "Resolution uploaded on 12/8/2026"
       ],
       "sponsors": [
-        "Tourism and Culture"
+        "Tourism and Culture",
+        "Resolution uploaded on 12/8/2026"
       ],
       "officialSponsors": [],
       "davidInvolved": false,
@@ -1872,10 +1897,12 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Commissioner Monica Matteo-Salinas"
+        "Commissioner Monica Matteo-Salinas",
+        "Commissioner Alex Fernandez"
       ],
       "officialSponsors": [
-        "monica-matteo-salinas"
+        "monica-matteo-salinas",
+        "alex-fernandez"
       ],
       "davidInvolved": false,
       "isNew": false,

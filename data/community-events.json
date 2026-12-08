@@ -1,53 +1,9 @@
 {
-  "updatedAt": "2026-12-08T02:15:43.070Z",
+  "updatedAt": "2026-12-08T18:43:26.636Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-399550",
-      "title": "Special Magistrate Hearings",
-      "start": "2026-12-07T09:00:00-05:00",
-      "end": "2026-12-07T17:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/special-magistrate-hearings/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399552",
-      "title": "Sister Cities",
-      "start": "2026-12-07T12:00:00-05:00",
-      "end": "2026-12-07T14:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Hybrid Meeting https://bit.ly/4056H89 Meeting ID: 263778306138# Passcode: a8yH93vn 1.786.636.1480 Conference ID: 803556619# Miami Beach City Hall 1755 Meridian Avenue, 2 nd Floor Economic Development Conference Room",
-      "source": "https://events.miamibeachfl.gov/event/sister-cities/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399685",
-      "title": "SOFNA Board Meeting",
-      "start": "2026-12-07T17:00:00-05:00",
-      "end": "2026-12-07T19:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Continuum South Tower 100 South Pointe Drive, 4 th Floor",
-      "source": "https://events.miamibeachfl.gov/event/sofna-board-meeting/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399554",
-      "title": "Mondays with Monica",
-      "start": "2026-12-07T17:30:00-05:00",
-      "end": "2026-12-07T18:30:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://miamibeachfl-gov.zoom.us/j/83377402686 Meeting ID: 83377402686# 1.305.224.1968 or 833.7740.2686",
-      "source": "https://events.miamibeachfl.gov/event/mondays-with-monica-4/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-10104215",
       "title": "Planning Board",

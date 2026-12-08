@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:18:17.624Z",
+  "generatedAt": "2026-12-08T18:47:09.536Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -10,8 +10,8 @@
   },
   "counts": {
     "cases": 588,
-    "licensed": 311,
-    "pending": 122,
+    "licensed": 313,
+    "pending": 120,
     "buildings": 65,
     "unmapped": 2
   },
@@ -50,7 +50,7 @@
         -80.122823,
         25.816614
       ],
-      "licensed": 24,
+      "licensed": 23,
       "pending": 3,
       "closed": 2,
       "latest": "2026-12-04"
@@ -206,7 +206,7 @@
         -80.122066,
         25.816285
       ],
-      "licensed": 6,
+      "licensed": 7,
       "pending": 4,
       "closed": 2,
       "latest": "2026-10-09"
@@ -379,6 +379,32 @@
       "pending": 0,
       "closed": 0,
       "latest": "2026-09-14"
+    },
+    {
+      "id": "STR-0232340080870",
+      "folio": "0232340080870",
+      "address": "1435 Washington Ave",
+      "center": [
+        -80.131354,
+        25.78652
+      ],
+      "licensed": 1,
+      "pending": 7,
+      "closed": 0,
+      "latest": "2026-10-09"
+    },
+    {
+      "id": "STR-0242032700001",
+      "folio": "0242032700001",
+      "address": "763 Pennsylvania Ave",
+      "center": [
+        -80.133648,
+        25.778128
+      ],
+      "licensed": 1,
+      "pending": 4,
+      "closed": 0,
+      "latest": "2026-10-22"
     },
     {
       "id": "STR-0232260480001",
@@ -678,32 +704,6 @@
       "pending": 0,
       "closed": 0,
       "latest": "2025-08-12"
-    },
-    {
-      "id": "STR-0232340080870",
-      "folio": "0232340080870",
-      "address": "1435 Washington Ave",
-      "center": [
-        -80.131354,
-        25.78652
-      ],
-      "licensed": 0,
-      "pending": 8,
-      "closed": 0,
-      "latest": "2026-10-09"
-    },
-    {
-      "id": "STR-0242032700001",
-      "folio": "0242032700001",
-      "address": "763 Pennsylvania Ave",
-      "center": [
-        -80.133648,
-        25.778128
-      ],
-      "licensed": 0,
-      "pending": 5,
-      "closed": 0,
-      "latest": "2026-10-22"
     },
     {
       "id": "STR-0232020070760",
@@ -1075,7 +1075,7 @@
         "type": "Feature",
         "properties": {
           "id": "STR-0232230230001",
-          "licensed": 24,
+          "licensed": 23,
           "pending": 3
         },
         "geometry": {
@@ -1977,7 +1977,7 @@
         "type": "Feature",
         "properties": {
           "id": "STR-0232230260001",
-          "licensed": 6,
+          "licensed": 7,
           "pending": 4
         },
         "geometry": {
@@ -3070,6 +3070,84 @@
               [
                 -80.132359,
                 25.777959
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "STR-0232340080870",
+          "licensed": 1,
+          "pending": 7
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.131234,
+                25.786441
+              ],
+              [
+                -80.131201,
+                25.786656
+              ],
+              [
+                -80.131594,
+                25.78664
+              ],
+              [
+                -80.131616,
+                25.786505
+              ],
+              [
+                -80.131294,
+                25.786513
+              ],
+              [
+                -80.131304,
+                25.786447
+              ],
+              [
+                -80.131234,
+                25.786441
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "STR-0242032700001",
+          "licensed": 1,
+          "pending": 4
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.133559,
+                25.778019
+              ],
+              [
+                -80.133498,
+                25.778294
+              ],
+              [
+                -80.133817,
+                25.778292
+              ],
+              [
+                -80.133808,
+                25.778016
+              ],
+              [
+                -80.133559,
+                25.778019
               ]
             ]
           ]
@@ -5067,84 +5145,6 @@
               [
                 -80.135816,
                 25.793308
-              ]
-            ]
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "properties": {
-          "id": "STR-0232340080870",
-          "licensed": 0,
-          "pending": 8
-        },
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -80.131234,
-                25.786441
-              ],
-              [
-                -80.131201,
-                25.786656
-              ],
-              [
-                -80.131594,
-                25.78664
-              ],
-              [
-                -80.131616,
-                25.786505
-              ],
-              [
-                -80.131294,
-                25.786513
-              ],
-              [
-                -80.131304,
-                25.786447
-              ],
-              [
-                -80.131234,
-                25.786441
-              ]
-            ]
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "properties": {
-          "id": "STR-0242032700001",
-          "licensed": 0,
-          "pending": 5
-        },
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -80.133559,
-                25.778019
-              ],
-              [
-                -80.133498,
-                25.778294
-              ],
-              [
-                -80.133817,
-                25.778292
-              ],
-              [
-                -80.133808,
-                25.778016
-              ],
-              [
-                -80.133559,
-                25.778019
               ]
             ]
           ]
