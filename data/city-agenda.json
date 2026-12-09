@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:43:28.390Z",
+  "generatedAt": "2026-12-09T11:38:47.241Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -10,7 +10,7 @@
     "type": "City Commission",
     "date": "2026-12-09",
     "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-    "itemCount": 184,
+    "itemCount": 185,
     "url": "https://miamibeachagenda.com/agenda/december/9/2026",
     "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
   },
@@ -23,7 +23,7 @@
     {
       "id": "consent-agenda-committee-assignments",
       "label": "Consent Agenda — Committee Assignments",
-      "count": 8
+      "count": 9
     },
     {
       "id": "consent-agenda-committee-reports",
@@ -412,6 +412,42 @@
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C4H"
     },
     {
+      "id": "2026-12-09-consent-agenda-committee-assignments-c4i",
+      "itemNumber": "C4I",
+      "type": "Committee assignment",
+      "section": "Consent Agenda — Committee Assignments",
+      "title": "Install Signage: Beaches Public, Free Access",
+      "summary": "Install Signage: Beaches Public, Free Access. Open the official record for complete legal language, attachments, and fiscal details.",
+      "officialTitle": "REFERRAL TO THE PUBLIC SAFETY AND NEIGHBORHOOD QUALITY OF LIFE COMMITTEE – A RESOLUTION DIRECTING THE CITY ADMINISTRATION TO INSTALL SIGNAGE AT BEACH ENTRANCES AND OTHER BEACH AREAS INFORMING THE PUBLIC THAT CITY BEACHES ARE PUBLIC AND FREE TO ENJOY, THAT BEACHGOERS MAY USE THEIR OWN TOWELS OR BEACH CHAIRS WITHOUT RENTING CONCESSION EQUIPMENT, THAT UNOCCUPIED CONCESSION CHAIRS AND UMBRELLAS MAY BE MOVED UPON REQUEST AT NO ADDITIONAL CHARGE TO ACCOMMODATE BEACHGOERS, AND THAT BEACH CHAIRS AND UMBRELLAS ARE AVAILABLE FOR RENT AS AN OPTIONAL AMENITY AND FURTHER DIRECTING THE ADMINISTRATION TO WORK WITH THE SPONSOR ON IMPLEMENTATION.",
+      "status": "Deferred on 11/18/2026 - C7 U; Deferred on 10/14/2026 - C7 T; Deferred on 9/10/2026 - C7 BF",
+      "meetingDate": "2026-12-09",
+      "hearingTime": "",
+      "neighborhood": "Citywide",
+      "departments": [
+        "City Attorney",
+        "Item moved from C7 N"
+      ],
+      "sponsors": [
+        "City Attorney",
+        "Item moved from C7 N",
+        "Vice-Mayor Alex Fernandez",
+        "Commissioner David Suarez",
+        "Commissioner Tanya Bhatt",
+        "Commissioner Laura Dominguez",
+        "Commissioner Monica Matteo-Salinas"
+      ],
+      "officialSponsors": [
+        "alex-fernandez",
+        "david-suarez",
+        "tanya-bhatt",
+        "laura-dominguez",
+        "monica-matteo-salinas"
+      ],
+      "davidInvolved": true,
+      "isNew": true,
+      "url": "https://miamibeachagenda.com/agenda/12/09/2026/C4I"
+    },
+    {
       "id": "2026-12-09-consent-agenda-committee-reports-c6a",
       "itemNumber": "C6A",
       "type": "Committee report",
@@ -497,10 +533,12 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt",
+        "Commissioner Alex Fernandez"
       ],
       "officialSponsors": [
-        "tanya-bhatt"
+        "tanya-bhatt",
+        "alex-fernandez"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -631,18 +669,20 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "Finance",
-        "​​​​​​​Commissioner Monica Matteo-Salinas"
+        "Finance"
       ],
       "sponsors": [
         "Finance",
         "Commissioner Alex Fernandez",
         "Commissioner David Suarez",
-        "​​​​​​​Commissioner Monica Matteo-Salinas"
+        "Commissioner Monica Matteo-Salinas",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "alex-fernandez",
-        "david-suarez"
+        "david-suarez",
+        "monica-matteo-salinas",
+        "tanya-bhatt"
       ],
       "davidInvolved": true,
       "isNew": true,
@@ -771,11 +811,13 @@
       "sponsors": [
         "City Attorney",
         "Commissioner Monica Matteo-Salinas",
-        "Commissioner Tanya Bhatt"
+        "Commissioner Tanya Bhatt",
+        "Commissioner Alex Fernandez"
       ],
       "officialSponsors": [
         "monica-matteo-salinas",
-        "tanya-bhatt"
+        "tanya-bhatt",
+        "alex-fernandez"
       ],
       "davidInvolved": false,
       "isNew": true,
@@ -1083,10 +1125,12 @@
       "hearingTime": "",
       "neighborhood": "Citywide",
       "departments": [
-        "City Attorney"
+        "City Attorney",
+        "Item moved to C4 I"
       ],
       "sponsors": [
         "City Attorney",
+        "Item moved to C4 I",
         "Vice-Mayor Alex Fernandez",
         "Commissioner David Suarez",
         "Commissioner Tanya Bhatt",
@@ -1363,11 +1407,13 @@
         "City Attorney",
         "Mayor Steven Meiner",
         "Vice-Mayor Alex Fernandez",
+        "Commissioner Monica Matteo-Salinas",
         "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "steven-meiner",
         "alex-fernandez",
+        "monica-matteo-salinas",
         "tanya-bhatt"
       ],
       "davidInvolved": false,
@@ -1524,7 +1570,7 @@
       "title": "Washington Avenue Residential Plan Amendments",
       "summary": "Washington Avenue Residential Plan Amendments. Open the official record for complete legal language, attachments, and fiscal details.",
       "officialTitle": "WASHINGTON AVENUE RESIDENTIAL PLAN – LDR AMENDMENTS AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING THE MIAMI BEACH RESILIENCY CODE, BY AMENDING CHAPTER 1, ENTITLED “GENERAL PROVISIONS,” ARTICLE II, ENTITLED “DEFINITIONS,” SECTION 1.2.1, ENTITLED “GENERAL DEFINITIONS,” BY AMENDING THE DEFINITION OF FLOOR AREA AND CREATING A DEFINITION FOR MICRO-MOBILITY STATION; BY AMENDING CHAPTER 5, ENTITLED “OFF-STREET PARKING,” ARTICLE II, ENTITLED “VEHICLE PARKING, BICYCLE PARKING AND OFF-STREET LOADING REQUIREMENTS,” AT SECTION 5.2.4, ENTITLED “VEHICLE OFF-STREET PARKING REQUIREMENTS,” BY AMENDING THE PARKING REQUIREMENTS FOR PARKING TIER 2; BY AMENDING CHAPTER 7, ENTITLED “ZONING DISTRICTS AND REGULATIONS,” ARTICLE I, ENTITLED “GENERAL TO ALL ZONING DISTRICTS,” BY AMENDING SECTION 7.1.11, ENTITLED “RESIDENTIAL USE INCENTIVES,” TO ESTABLISH RESIDENTIAL USE INCENTIVES SPECIFIC TO PROPERTIES FRONTING WASHINGTON AVENUE FROM 5TH STREET TO 17TH STREET; BY AMENDING ARTICLE II, ENTITLED “DISTRICT REGULATIONS,” SECTION 7.2.5, ENTITLED “RM-2 RESIDENTIAL MULTIFAMILY, MEDIUM INTENSITY,” AT SUBSECTION 7.2.5.5, ENTITLED “MID BEACH RESIDENTIAL USE INCENTIVE AREA (RM-2),” TO ESTABLISH RESIDENTIAL USE INCENTIVES SPECIFIC TO PROPERTIES IN APPLICABLE RM-2 ZONING DISTRICTS FRONTING WASHINGTON AVENUE FROM 6TH STREET TO 7TH STREET; BY AMENDING SECTION 7.2.11, ENTITLED “CD-2 COMMERCIAL, MEDIUM INTENSITY DISTRICT,” AT SUBSECTION 7.2.11.5, ENTITLED “WASHINGTON AVENUE (CD-2),” TO MODIFY EXISTING DEVELOPMENT REGULATIONS SPECIFIC TO PROPERTIES FRONTING WASHINGTON AVENUE AND TO CREATE A RESIDENTIAL INCENTIVE AREA SPECIFIC TO WASHINGTON AVENUE; BY AMENDING SECTION 7.2.12, ENTITLED “CD-3 COMMERCIAL, HIGH INTENSITY DISTRICT,” BY CREATING SUBSECTION 7.2.12.5, ENTITLED “WASHINGTON AVENUE RESIDENTIAL INCENTIVE AREA (CD-3),” TO CREATE A RESIDENTIAL INCENTIVE AREA SPECIFIC TO WASHINGTON AVENUE; BY AMENDING SECTION 7.2.15, ENTITLED “PERFORMANCE STANDARD DISTRICT (PS),” AT SUBSECTION 7.2.15.3, ENTITLED “COMMERCIAL PERFORMANCE STANDARDS DISTRICTS (C-PS),” TO CREATE A RESIDENTIAL INCENTIVE AREA SPECIFIC TO WASHINGTON AVENUE; AND PROVIDING FOR CODIFICATION, REPEALER, SEVERABILITY, AND AN EFFECTIVE DATE.",
-      "status": "Not reached on 11/18/2026 - R5 AJ; Not reached on 10/14/2026 - R5 AO; Not reached on 9/10/2026 - R5 AL; Not reached on 7/22/2026 - R5 AJ",
+      "status": "Item Withdrawn",
       "meetingDate": "2026-12-09",
       "hearingTime": "4:01 p.m. First Reading Public Hearing",
       "neighborhood": "South Beach",
@@ -1628,7 +1674,7 @@
       "title": "Rm-3 Oceanfront FAR Limit Comp",
       "summary": "Rm-3 Oceanfront FAR Limit Comp. Open the official record for complete legal language, attachments, and fiscal details.",
       "officialTitle": "RM-3 ARCHITECTURAL DISTRICT - COMPREHENSIVE PLAN AMENDMENT AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING THE CITY OF MIAMI BEACH YEAR 2040 COMPREHENSIVE PLAN BY AMENDING THE \"RESILIENT LAND USE & DEVELOPMENT ELEMENT,\" GOAL RLU 1, ENTITLED \"LAND USE,\" OBJECTIVE RLU 1.1, ENTITLED \"ESTABLISHMENT OF FUTURE LAND USE CATEGORIES,\" AT TABLE RLU 1.1, BY AMENDING POLICY RLU 1.1.7, ENTITLED \"HIGH DENSITY MULTI FAMILY RESIDENTIAL (RM-3),\" TO ESTABLISH A LIMITED FLOOR AREA RATIO (FAR) PROVISION FOR CERTAIN OCEANFRONT PROPERTIES WITH A LOT AREA GREATER THAN 100,000 SQUARE FEET AND AN EXISTING CONTRIBUTING BUILDING AS OF JANUARY 1, 2026; PROVIDING FOR INCLUSION IN THE COMPREHENSIVE PLAN, REPEALER, SEVERABILITY, TRANSMITTAL AND AN EFFECTIVE DATE.",
-      "status": "Continued from 11/18/2026 - R5 AN; First Reading Public Hearing on 10/14/2026 - R5 AH; Deferred on 9/10/2026 - R5 AI",
+      "status": "Item Opened and Continued to First Commission Meeting of 2027 at 5:02 p.m.",
       "meetingDate": "2026-12-09",
       "hearingTime": "5:02 p.m. Second Reading Public Hearing*",
       "neighborhood": "South Beach",
@@ -1653,7 +1699,7 @@
       "title": "Rm-3 Oceanfront FAR Limit Zoning",
       "summary": "Rm-3 Oceanfront FAR Limit Zoning. Open the official record for complete legal language, attachments, and fiscal details.",
       "officialTitle": "RM-3 ARCHITECTURAL DISTRICT - LDR AMENDMENT AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING THE RESILIENCY CODE OF THE CITY OF MIAMI BEACH, BY AMENDING CHAPTER 7, ENTITLED “ZONING DISTRICTS AND REGULATIONS,” BY AMENDING ARTICLE II, ENTITLED “DISTRICT REGULATIONS,” BY AMENDING SECTION 7.2.6, ENTITLED “RM-3 RESIDENTIAL MULTIFAMILY, HIGH INTENSITY,” TO ESTABLISH A LIMITED FLOOR AREA RATIO (FAR) PROVISION FOR CERTAIN OCEANFRONT PROPERTIES WITH A LOT AREA GREATER THAN 100,000 SQUARE FEET AND AN EXISTING CONTRIBUTING BUILDING AS OF JANUARY 1, 2026; PROVIDING FOR CODIFICATION; TRANSMITTAL; REPEALER; SEVERABILITY; AND AN EFFECTIVE DATE.",
-      "status": "Continued from 11/18/2026 - R5 AO; First Reading Public Hearing on 10/14/2026 - R5 AI; Deferred on 9/10/2026 - R5 AJ",
+      "status": "Item Opened and Continued to First Commission Meeting of 2027 at 5:02 p.m.",
       "meetingDate": "2026-12-09",
       "hearingTime": "5:02 p.m. Second Reading Public Hearing*",
       "neighborhood": "South Beach",
@@ -2187,10 +2233,12 @@
       ],
       "sponsors": [
         "City Attorney",
-        "Vice-Mayor Alex Fernandez"
+        "Vice-Mayor Alex Fernandez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
-        "alex-fernandez"
+        "alex-fernandez",
+        "tanya-bhatt"
       ],
       "davidInvolved": false,
       "isNew": false,
@@ -2312,7 +2360,7 @@
       "title": "Washington Avenue Comp Plan FAR Incentives",
       "summary": "Washington Avenue Comp Plan FAR Incentives. Open the official record for complete legal language, attachments, and fiscal details.",
       "officialTitle": "WASHINGTON AVENUE RESIDENTIAL PLAN - COMPREHENSIVE PLAN AMENDMENT AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING THE CITY OF MIAMI BEACH YEAR 2040 COMPREHENSIVE PLAN, PURSUANT TO THE EXPEDITED STATE REVIEW PROCESS OF SECTION 163.3184(3), FLORIDA STATUTES, BY AMENDING THE “RESILIENT LAND USE & DEVELOPMENT ELEMENT,” GOAL RLU 1, ENTITLED “LAND USE,” OBJECTIVE RLU 1.1, ENTITLED “ESTABLISHMENT OF FUTURE LAND USE CATEGORIES,” AT TABLE RLU 1.1 TO CONFORM TABLE RLU 1.1 WITH THE AMENDED FLOOR AREA RATIO (FAR) REGULATIONS FOR EACH RESPECTIVE FUTURE LAND USE CATEGORY; BY AMENDING POLICY RLU 1.1.6, ENTITLED “MEDIUM DENSITY MULTI FAMILY RESIDENTIAL (RM-2),” POLICY RLU 1.1.9, ENTITLED “MEDIUM INTENSITY COMMERCIAL (CD-2),” POLICY RLU 1.1.10, ENTITLED “HIGH INTENSITY COMMERCIAL (CD-3),” AND POLICY RLU 1.1.28, ENTITLED “GENERAL MIXED USE COMMERCIAL PERFORMANCE STANDARD (C-PS2),” TO PROVIDE FAR AND DENSITY INCENTIVES TO ENCOURAGE THE DEVELOPMENT OF NON-TRANSIENT RESIDENTIAL USES AND THE CONVERSION OF EXISTING TRANSIENT USES TO NON-TRANSIENT RESIDENTIAL USES FOR APPLICABLE PROPERTIES LOCATED ON WASHINGTON AVENUE; BY AMENDING OBJECTIVE RLU 1.2, ENTITLED “LAND USE REGULATION,” TO AMEND POLICY 1.2.8, ENTITLED “RESIDENTIAL USE INCENTIVES,” TO AMEND THE MINIMUM STANDARDS FOR OBTAINING THE FAR AND DENSITY INCENTIVES SET FORTH IN THIS ORDINANCE; AND PROVIDING FOR CODIFICATION, REPEALER, SEVERABILITY, TRANSMITTAL AND AN EFFECTIVE DATE.",
-      "status": "Not reached on 11/18/2026 - R5 AI; Not reached on 10/14/2026 - R5 AN; Not reached on 9/10/2026 - R5 AK; Not reached on 7/22/2026 - R5 AI",
+      "status": "Item Withdrawn",
       "meetingDate": "2026-12-09",
       "hearingTime": "4:00 p.m. First Reading Public Hearing",
       "neighborhood": "South Beach",
@@ -2744,11 +2792,13 @@
       "sponsors": [
         "Parks, Facilities, Fleet & Beaches",
         "Commissioner Joseph Magazine",
-        "Commissioner David Suarez"
+        "Commissioner David Suarez",
+        "Commissioner Tanya Bhatt"
       ],
       "officialSponsors": [
         "joseph-magazine",
-        "david-suarez"
+        "david-suarez",
+        "tanya-bhatt"
       ],
       "davidInvolved": true,
       "isNew": false,
@@ -3392,7 +3442,7 @@
       "title": "Establish Commissioner Priority Item Procedure",
       "summary": "Establish Commissioner Priority Item Procedure. Open the official record for complete legal language, attachments, and fiscal details.",
       "officialTitle": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ESTABLISHING A PROCEDURE FOR EACH CITY COMMISSIONER TO IDENTIFY UP TO THREE PRIORITY ITEMS ON EACH REGULAR CITY COMMISSION MEETING AGENDA THAT THE COMMISSIONER WISHES TO PRESENT; PROVIDING THAT EACH COMMISSIONER MAY PROVIDE A RANKED LIST OF PRIORITY ITEMS IN WRITING TO THE OFFICE OF THE MAYOR NO LATER THAN 5:00 P.M. ON THE LAST BUSINESS DAY BEFORE THE CITY COMMISSION MEETING; PROVIDING THAT THE MAYOR SHALL USE REASONABLE EFFORTS TO CALL EACH COMMISSIONER’S PRIORITY ITEMS, SUBJECT TO APPLICABLE TIME LIMITS IN THE CITY CODE; AND PROVIDING FOR THE ORDER IN WHICH PRIORITY ITEMS SHALL BE CALLED.",
-      "status": "Not reached on 11/18/2026 - R7 Z; Not reached on 10/14/2026 - R7 W; Not reached on 9/10/2026 - R7 W; Not reached on 7/22/2026 - R7 X; Not reached on 6/24/2026 - R7 M; Not reached on 5/20/2026 - R7 J; Not reached on 4/22/",
+      "status": "Item Withdrawn",
       "meetingDate": "2026-12-09",
       "hearingTime": "",
       "neighborhood": "Citywide",

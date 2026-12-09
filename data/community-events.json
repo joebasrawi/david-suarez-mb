@@ -1,97 +1,9 @@
 {
-  "updatedAt": "2026-12-08T18:43:26.636Z",
+  "updatedAt": "2026-12-09T11:38:45.960Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-10104215",
-      "title": "Planning Board",
-      "start": "2026-12-08T09:00:00-05:00",
-      "end": "2026-12-08T17:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/86143426327 Access ID: 86143426327# 1.929.205.6099 or 877.853.5257 \u00a0 Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/planning-board-3/2026-12-08/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399557",
-      "title": "Marine and Waterfront Protection Authority",
-      "start": "2026-12-08T09:00:00-05:00",
-      "end": "2026-12-08T11:00:00-05:00",
-      "location": "City Manager\u2019s Large Conference Room, 1700 Convention Center Drive, Miami Beach",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Manager\u2019s Large Conference Room",
-      "source": "https://events.miamibeachfl.gov/event/marine-and-waterfront-protection-authority-4/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399559",
-      "title": "Miami Beach Convention Center Advisory Board",
-      "start": "2026-12-08T09:30:00-05:00",
-      "end": "2026-12-08T11:30:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://us06web.zoom.us/j/82374361950?pwd=VTCUuEl5alieDItjLu5RvuhtUFW7mj.1 Meeting ID: 82374361950# Passcode: 086744",
-      "source": "https://events.miamibeachfl.gov/event/miami-beach-convention-center-advisory-board-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399561",
-      "title": "Black Affairs Advisory Committee",
-      "start": "2026-12-08T10:00:00-05:00",
-      "end": "2026-12-08T12:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Hybrid Meeting http://bit.ly/4m65Vk4 Meeting ID: 2471439076129# Passcode: pg7h3vd2 1.786.636.1480 Access ID: 315500952# Miami Beach City Hall 1755 Meridian Avenue, 5 th Floor Conference Room",
-      "source": "https://events.miamibeachfl.gov/event/black-affairs-advisory-committee-4/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399563",
-      "title": "Miami Beach Employees\u2019 Retirement Plan Board",
-      "start": "2026-12-08T10:00:00-05:00",
-      "end": "2026-12-08T12:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Miami Beach Chamber of Commerce 1920 Meridian Avenue, 2 nd Floor",
-      "source": "https://events.miamibeachfl.gov/event/miami-beach-employees-retirement-plan-board-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399565",
-      "title": "North Beach CRA Advisory Committee",
-      "start": "2026-12-08T16:30:00-05:00",
-      "end": "2026-12-08T18:30:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Normandy Shores Golf Club 2401 Biarritz Drive",
-      "source": "https://events.miamibeachfl.gov/event/north-beach-cra-advisory-committee-4/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-394809",
-      "title": "Virtual Town Hall Meeting with Mayor Steven Meiner",
-      "start": "2026-12-08T17:30:00-05:00",
-      "end": "2026-12-08T19:00:00-05:00",
-      "location": "Zoom Meeting",
-      "description": "https://miamibeachfl-gov.zoom.us/j/89869137516 1.929.205.6099 or 877.853.5257 Meeting ID: 89869137516#",
-      "source": "https://events.miamibeachfl.gov/event/virtual-town-hall-meeting-with-mayor-steven-meiner-2/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399567",
-      "title": "Police Citizens Relations Committee",
-      "start": "2026-12-08T18:00:00-05:00",
-      "end": "2026-12-08T20:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Hybrid Meeting https://bit.ly/PCRC2025 Meeting ID: 22859201878373# Passcode: eV9BP7PV 1.786.636.1480 or 814.819.746 Phone Conference ID: 814819746# Miami Beach Police Department 1100 Washington Avenue, 1 st Floor MJS Community Room",
-      "source": "https://events.miamibeachfl.gov/event/police-citizens-relations-committee-4/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-10104084",
       "title": "City Commission",
