@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:20:39.028Z",
+  "generatedAt": "2026-12-10T23:03:16.133Z",
   "youtube": {
     "items": [
       {
@@ -62,14 +62,7 @@
       "url": "https://miamibeachagenda.com/agenda/december/9/2026",
       "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
     },
-    "commissionMeetings": [
-      {
-        "title": "City Commission*",
-        "startLocal": "2026-12-09T09:00:00",
-        "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-        "url": "https://events.miamibeachfl.gov/event/city-commission-3-2/2026-12-09/"
-      }
-    ]
+    "commissionMeetings": []
   },
   "news": {
     "items": [

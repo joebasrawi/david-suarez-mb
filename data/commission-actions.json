@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T02:57:22.495Z",
+  "generatedAt": "2026-12-10T23:02:10.139Z",
   "timezone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
     "throughDate": "2026-10-14",
-    "meetingCount": 15,
+    "meetingCount": 16,
     "publishedMinutesCount": 12,
-    "pendingMinutesCount": 3
+    "pendingMinutesCount": 4
   },
   "source": {
     "label": "City of Miami Beach PrimeGov approved minutes",
@@ -171,6 +171,15 @@
       "minutesStatus": "Pending publication",
       "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
       "videoUrl": "https://miamibeachfl.new.swagit.com/videos/410996",
+      "itemCount": 0
+    },
+    {
+      "id": 1326,
+      "date": "2026-12-09",
+      "title": "Commission Meeting",
+      "minutesStatus": "Pending publication",
+      "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
+      "videoUrl": "https://miamibeachfl.new.swagit.com/videos/411975",
       "itemCount": 0
     }
   ],
