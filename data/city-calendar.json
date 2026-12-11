@@ -1,34 +1,12 @@
 {
-  "generatedAt": "2026-12-10T23:01:57.903Z",
+  "generatedAt": "2026-12-11T15:20:53.142Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-10&end_date=2027-02-08&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-11&end_date=2027-02-09&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "10104252",
-      "title": "Design Review Board*",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82273941924 Access ID: 82273941924# 1.305.224.1968 or 888.475.4499 &nbsp; Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "startLocal": "2026-12-10T09:00:00",
-      "endLocal": "2026-12-10T17:00:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/design-review-board-3/2026-12-10/",
-      "note": ""
-    },
-    {
-      "id": "399575",
-      "title": "West Avenue Phase II Neighborhood Improvement Project: On Site Walkthrough",
-      "description": "Miami Beach On the corner of Lincoln Road and Alton Road (Next to Citizen M Hotel)",
-      "startLocal": "2026-12-10T10:30:00",
-      "endLocal": "2026-12-10T11:30:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project-on-site-walkthrough-2/",
-      "note": ""
-    },
     {
       "id": "399573",
       "title": "Special Magistrate Hearings",

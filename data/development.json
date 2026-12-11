@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:32:38.521Z",
+  "generatedAt": "2026-12-11T15:23:43.707Z",
   "since": "2023-01-01",
   "source": {
     "label": "City of Miami Beach Civic Access (Design Review Board, Historic Preservation Board and Planning Board cases) and City parcel layer",
@@ -13,7 +13,7 @@
     "new": 67,
     "major": 4,
     "rezoning": 0,
-    "review": 21
+    "review": 20
   },
   "projects": [
     {
@@ -860,8 +860,8 @@
     {
       "id": "DRB23-0934",
       "kind": "new",
-      "stage": "review",
-      "status": "Under Review",
+      "stage": "approved",
+      "status": "Approved",
       "stories": 5,
       "heightFt": 55,
       "location": "1940 Bay Dr",
@@ -883,7 +883,7 @@
           "number": "DRB23-0934",
           "board": "Design Review Board",
           "type": "DRB Approval",
-          "status": "Under Review",
+          "status": "Approved",
           "filed": "2023-05-17",
           "link": "https://energovcss.miamibeachfl.gov/EnerGovProd/SelfService#/plan/65bf6968-b657-47ab-978b-85a0ef923dc7?tab=attachments"
         }
@@ -7264,7 +7264,7 @@
         "type": "Feature",
         "properties": {
           "id": "DRB23-0934",
-          "stage": "review",
+          "stage": "approved",
           "kind": "new",
           "stories": 5
         },

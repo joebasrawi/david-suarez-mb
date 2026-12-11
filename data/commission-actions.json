@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-10T23:02:10.139Z",
+  "generatedAt": "2026-12-11T15:21:08.282Z",
   "timezone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
-    "throughDate": "2026-10-14",
+    "throughDate": "2026-11-30",
     "meetingCount": 16,
-    "publishedMinutesCount": 12,
-    "pendingMinutesCount": 4
+    "publishedMinutesCount": 14,
+    "pendingMinutesCount": 2
   },
   "source": {
     "label": "City of Miami Beach PrimeGov approved minutes",
@@ -150,10 +150,12 @@
       "id": 1331,
       "date": "2026-11-16",
       "title": "Special Commission Meeting",
-      "minutesStatus": "Pending publication",
+      "minutesStatus": "Approved minutes published",
+      "minutesPublishedAt": "2026-12-11T14:55:09.33",
+      "minutesUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6326&compileOutputType=1",
       "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
       "videoUrl": "https://miamibeachfl.new.swagit.com/videos/408665",
-      "itemCount": 0
+      "itemCount": 1
     },
     {
       "id": 1324,
@@ -168,10 +170,12 @@
       "id": 1335,
       "date": "2026-11-30",
       "title": "Commission Workshop - LOCATION: City Manager's Large Conference Room, 4th Floor, City Hall, 1700 Convention Center Drive, Miami Beach, Florida 33139",
-      "minutesStatus": "Pending publication",
+      "minutesStatus": "Approved minutes published",
+      "minutesPublishedAt": "2026-12-11T14:39:24.747",
+      "minutesUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6350&compileOutputType=1",
       "officialMeetingUrl": "https://miamibeachfl.primegov.com/public/portal?fromiframe=true",
       "videoUrl": "https://miamibeachfl.new.swagit.com/videos/410996",
-      "itemCount": 0
+      "itemCount": 2
     },
     {
       "id": 1326,
@@ -56318,6 +56322,100 @@
       "amendments": [],
       "sponsors": [],
       "sourceUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6248&compileOutputType=1#page=198"
+    },
+    {
+      "id": "2026-11-16-r7-a",
+      "meetingId": 1331,
+      "meetingDate": "2026-11-16",
+      "itemNumber": "R7 A",
+      "title": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, ADOPTING THE CERTIFICATE OF ELECTION RESULTS OF THE NOVEMBER 3, 2026 SPECIAL ELECTION FOR THE CITY OF MIAMI BEACH, AND DECLARING THE RESULTS THEREOF.",
+      "outcome": "Passed",
+      "action": "Resolution 2026-34530 was adopted. Commissioner Fernandez moved to adopt the Resolution; seconded by Commissioner Matteo-Salinas. Vote: 6-0. Absent: Commissioner Suarez. Rafael E. Granado to handle.",
+      "voteSummary": "6-0",
+      "voteType": "Separate vote",
+      "consentPlacement": "Regular agenda",
+      "voteBasis": "Item-specific vote extracted from the minutes.",
+      "rollCall": [
+        {
+          "member": "Mayor Steven Meiner",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Tanya K. Bhatt",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Laura Dominguez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Vice-Mayor Alex Fernandez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Absent"
+        }
+      ],
+      "voteBlockCount": 1,
+      "sourcePage": 2,
+      "recordExcerpt": "ACTION: Resolution 2026-34530 was adopted. Commissioner Fernandez moved to adopt the\nResolution; seconded by Commissioner Matteo-Salinas. Vote: 6-0. Absent: Commissioner Suarez.\nRafael E. Granado to handle.\nVOTES:\nMayor Steven Meiner: Yes\nCommissioner Tanya K. Bhatt: Yes\nCommissioner Laura Dominguez: Yes\nVice-Mayor Alex Fernandez: Yes\nCommissioner Joseph Magazine: Yes\nCommissioner Monica Matteo-Salinas: Yes\nCommissioner David Suarez: Absent\nCity Clerk Rafael E. Granado explained that the November 3, 2026 Special Election consisted of\none referendum question concerning two 20-year lease extension options for City property located\nat 1691 Michigan Avenue. City Clerk Granado presented the election results provided by the Miami-\nDade County Supervisor of Elections, as follows:\nTwo 20-Year Lease Extension Options for City Property at 1691 Michigan Avenue\nYes 9,203 37.38%\nNo 15,419 62.62%\nCommissioner Fernandez moved to adopt the Resolution; seconded by Commissioner Matteo-\nSalinas. Vote: 6-0. Absent: Commissioner Suarez.\nClerk’s Note:\nPursuant to Florida law and the City Code, the Miami-Dade County Canvassing Board was\nappointed and authorized to canvass the City of Miami Beach's November 3, 2026 Special Election\n(the “Special Election”), which was duly conducted by the Miami-Dade County Office of the\nSupervisor of Elections. The Canvassing Board was present during the Elections Department’s\ntabulation of the returns of the Special Election and has certified the results thereof. The Certificate\nof Election Results for the Special Election has been received and is attached to Resolution No.\n2026-34530 as Composite Exhibit “A” and incorporated herein by reference. Said Certificate reflects\nthat the Miami Beach Referendum, as set forth below, was not approved by the electorate of the\nCity of Miami Beach. Having received the certified results from the Miami-Dade County Canvassing\nBoard, acting as the Miami Beach Canvassing Board, the Mayor and City Commission: (i) adopted\nthe Certificate of Election Results for the Special Election; and (ii) ordered that the Certificate of\nElection Results and this Resolution be recorded in the minutes of the November 16, 2026 Special\nCity Commission Meeting as a permanent record of the results of the Special Election. The City\nCommission further resolved that the Miami-Dade County Canvassing Board had discharged its\nduties with respect to the Special Election by canvassing the returns and certifying the election\nresults, and that, as a result of the City of Miami Beach’s November 3, 2026 Special Election, the\nvotes cast on the ballot question reflect the results set forth in the Certificate of Election Results.\nTwo 20-year Lease Extension Options for City Property at 1691 Michigan Avenue\nShould City, pursuant to Resolution 2026-34388, amend ground lease with RK Rivani LLC for\nproperty at 1691 Michigan Avenue, granting two 20-year extension options, authorizing 47,000 SF\nof new development above existing garage, guaranteeing $247,733,206.12 in base rent and\nestimated percentage rent of $184,140,862.35 during such option periods (40 years), and\nincreasing percentage rent from 2.5% to 3% (estimated increase of $13,261,308.15 during\nremaining term (64 years))?\nYes 9,203 37.38%\nNo 15,419 62.62%\nThe Miami Beach Referendum was not approved, having failed to receive the approval of a majority\nof the qualified electors voting on the measure, and therefore shall not take effect.\nHandouts and Reference Materials:\n1. Certification of Official Results – Exhibit A\nDiscussion Items – R9\n9:09:28 a.m.",
+      "motion": "",
+      "amendments": [],
+      "sponsors": [],
+      "sourceUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6326&compileOutputType=1#page=2"
+    },
+    {
+      "id": "2026-11-30-r9-a",
+      "meetingId": 1335,
+      "meetingDate": "2026-11-30",
+      "itemNumber": "R9 A",
+      "title": "COMMUNITY-FOCUSED WORKSHOP REGARDING CITYWIDE PRIORITIES, STRATEGIC GOALS, MAJOR PROJECTS, AND MATTERS OF PUBLIC INTEREST.",
+      "outcome": "Other action",
+      "action": "Discussion held. Opening Remarks",
+      "voteSummary": "",
+      "voteType": "Not recorded",
+      "consentPlacement": "Regular agenda",
+      "voteBasis": "No separate vote identified. A vote has not been inferred.",
+      "rollCall": [],
+      "voteBlockCount": 0,
+      "sourcePage": 1,
+      "recordExcerpt": "ACTION: Discussion held.\nOpening Remarks\nCommissioner Magazine stated that he would defer to the Mayor if the Mayor arrived, but did\nnot believe the Workshop required a chair in the traditional sense. He thanked everyone for\nattending and explained that the Workshop originated from a legislative Item he sponsored.\nAlthough he proposed the concept, he wanted it to be a collective undertaking. He envisioned\nthe Workshop serving two purposes: introducing a better way to conduct government business\nin Miami Beach and providing a forum for open discussion of matters that may not culminate in\na vote. He observed that Government in the Sunshine requirements do not readily allow informal\ndialogue among elected officials, and that regular City Commission meetings devote substantial\nCity of Miami Beach Commission Workshop\ntime to voting and legislative matters. He proposed using the Workshops to establish strategic\npriorities, discuss what is and is not working, and provide residents with more opportunities to\nengage in a meaningful, back-and-forth dialogue with their elected officials. Commissioner\nMagazine explained that public comment during Sutnick Hour generally does not allow for an\nexchange of views and that comments during Second Reading must relate specifically to the\nItem under consideration. He referenced his conversations with residents during Early Voting\nand Election Day, noting that many of the issues raised did not fit naturally within the structure\nof a regular City Commission meeting because no vote was contemplated. He encouraged\nelected officials, City staff, visitors, and residents to participate in a constructive and respectful\ndialogue, recognizing that participants would not necessarily agree. He suggested evaluating\nthe Workshop format through several trial sessions to determine whether the meetings should\noccur monthly, quarterly, or on another schedule.\nCommissioner Dominguez thanked Commissioner Magazine for convening the Workshop and\nacknowledged the value of encouraging additional dialogue. She stated that she preferred\nmeetings with an agenda and a defined objective. She believed the existing City Commission\nmeeting structure generally worked well because it included Sutnick Hour, resident participation,\nand opportunities to place nonvoting discussion Items on the agenda. However, she observed\nthat one or two subjects sometimes consumed too much time and prevented the City\nCommission from reaching the substantive Items remaining on the agenda. She supported\nstreamlining City Commission meetings and referenced Commissioner Monica Matteo-Salinas’\ninitiative to shorten agenda submissions during a trial period covering December, January, and\nFebruary. She expressed her desire for Miami Beach to become the best version of itself and\nstated that the City Commission must work collectively to address sea-level rise and other\nchallenges to ensure the City’s long-term future.\nArt Week and G20 Transportation Planning\nCommissioner Magazine invited Commissioner Dominguez to introduce the matters she wished\nto discuss, noting the immediate relevance of Art Basel and the upcoming G20-related activities.\nCommissioner Dominguez requested an update on the transportation plan and the measures\nbeing implemented to mitigate traffic during the following several days. She noted that the City’s\nTransportation, Parking and Bicycle-Pedestrian Facilities Committee (Transportation\nCommittee) had previously developed a multipage package of recommendations and\nexpressed concern that not all of its ideas had been implemented, although several had been\nincorporated. She requested information from the Transportation and Mobility Department\nregarding the steps being taken to keep Miami Beach moving.\nCity Manager Eric Carpenter stated that the Administration had adopted a multidisciplinary\napproach. The City was ensuring that all trolley operations were functioning and had\nsupplemented them with water taxis and shuttles. The City had also coordinated with other\njurisdictions and venues to facilitate travel across the causeways. Additionally, a monitoring\nteam had been established at the Real-Time Intelligence Center to observe available camera\nfeeds and respond to developing traffic conditions.\nCommissioner Dominguez asked whether the City had explored a Transportation Committee\nrecommendation to establish a water-taxi stop at the Shane Rowing Center.\nCity Manager Eric Carpenter responded that the Shane Rowing Center did not currently have\nthe infrastructure necessary to allow passengers to board and disembark safely.\nCity of Miami Beach Commission Workshop\nTransportation and Mobility Director Jose Gonzalez agreed and explained that any docking\nlocation used for public transportation must also provide accessibility in accordance with the\nAmericans with Disabilities Act (ADA).\nCommissioner Dominguez recalled that a prior docking location lacked Americans with\nDisabilities Act (ADA) accessibility for several months until a ramp was constructed. She stated\nthat the Shane Rowing Center could be considered as a future water-taxi stop, although not for\nthe current year, and indicated that she would place an Item on a future City Commission\nagenda to explore options in advance of next year's Art Week.\nCommissioner Bhatt noted ongoing conversations regarding permanent north-south docking\nlocations. She asked whether temporary ADA-accessible floating docks could be used during\nspecial events without undergoing the same permitting requirements as permanent structures.\nCity Manager Eric Carpenter clarified that Commissioner Bhatt was referring to a temporary\nfloating dock configuration.\nTransportation and Mobility Director Jose Gonzalez responded that temporary structures may\nbe subject to guidelines that are less stringent than those applicable to permanent facilities and\nstated that staff could explore those options.\nCommissioner Bhatt emphasized the need to expand transportation options for North Beach\nduring Art Week, citing the City's efforts to attract programming and visitors to the area, including\nactivities at the International Inn and the Bandshell. She urged immediate planning for next year\nto establish ferry service connecting North Beach, either through direct routes or integrated\ntransportation connections, and expressed hope that a permanent solution could be developed.\nCommissioner Monica Matteo-Salinas asked whether the City could seek donations of floating\ndocks or other infrastructure used during the Boat Show that might otherwise be discarded after\nthe event. She suggested that such infrastructure could potentially be repurposed to support\nADA-accessible docking facilities at the Shane Rowing Center.\nTransportation and Mobility Director Jose Gonzalez sought clarification regarding the proposed\ndonation of floating docks.\nCommissioner Monica Matteo-Salinas reiterated that reusable floating docks and related\ninfrastructure could potentially be repurposed by the City.\nCity Manager Eric Carpenter stated that the City could inquire whether such infrastructure might\nbe available, although he could not predict the response.\nCommissioner Monica Matteo-Salinas reiterated that repurposing unused infrastructure could\nhelp create an ADA-accessible dock at the Shane Rowing Center.\nCommissioner Magazine asked whether ADA compliance for a temporary or pop-up\ntransportation service constituted a best practice or a legal requirement similar to that imposed\non permanent facilities.\nTransportation and Mobility Director Jose Gonzalez replied that ADA accessibility requirements\nare generally mandatory because they stem from Federal law and apply to public transportation\nservices.\nCity of Miami Beach Commission Workshop\nCommissioner Magazine questioned whether temporary special-event transportation services\nthat could not fully satisfy ADA requirements should be disregarded entirely if they would\notherwise provide significant mobility benefits. He suggested that temporary accommodations,\nif properly advertised, could still alleviate transportation pressure throughout the City while\nlonger-term compliant infrastructure solutions were pursued.\nTransportation and Mobility Director Jose Gonzalez stated that temporary services might be\nafforded some flexibility and indicated that staff could investigate what accommodations or\nexceptions may be available.\nCommissioner Magazine requested additional information regarding any flexibility available for\ntemporary transportation services, emphasizing that expanded water-taxi options could\nsignificantly reduce traffic pressures Citywide during major events.\nCommissioner Monica Matteo-Salinas asked whether the Boat Show is required to comply with\nADA requirements and, if so, whether any ADA-compliant infrastructure used for the event could\npotentially be repurposed or donated for future City use.\nTransportation and Mobility Director Jose Gonzalez stated that he was uncertain regarding the\nBoat Show's specific ADA requirements.\nCommissioner Bhatt agreed that ADA compliance would likely be required.\nVice-Mayor Fernandez noted that Commissioner Bhatt had the floor and encouraged\ncontinuation of the discussion.\nCommissioner Monica Matteo-Salinas explained that she wished to make her point before the\nconversation moved to a different topic.\nCommissioner Bhatt raised concerns regarding the operating schedule of the enhanced Art\nWeek water-taxi service, noting that a 10:00 a.m. start time would not adequately serve\nindividuals commuting into and out of Miami Beach during the morning hours.\nTransportation and Mobility Director Jose Gonzalez clarified that the enhanced Art Week\nservice begins at 10:00 a.m., while the regular commuter water-taxi service continues operating\non its normal schedule beginning at 7:30 a.m.\nCommissioner Bhatt requested that the distinction between the regular commuter service and\nthe enhanced Art Week service be clearly communicated to the public. She also expressed\nconcern regarding traffic conditions near Convention Center Drive, the Botanical Garden, and\nPride Park. She reported observing vehicles stopped in the southbound lane, creating\nsignificant traffic backups and causing drivers to enter opposing traffic lanes in an effort to\nbypass the congestion. She stated that the situation presented a serious safety hazard and\nsuggested that additional personnel may be needed to manage traffic operations and prevent\ndangerous driver behavior.\nTransportation and Mobility Director Jose Gonzalez acknowledged that activity levels would\ncontinue increasing throughout the week and stated that additional personnel would be\ndeployed as conditions warranted.\nCity of Miami Beach Commission Workshop\nCommissioner Bhatt emphasized that the hazardous conditions were already occurring before\nthe peak of Art Week activity and warned that motorists were already driving into oncoming\ntraffic to avoid congestion.\nCommissioner Magazine observed that the City's primary bottlenecks increasingly appeared to\nbe traffic attempting to access the Venetian Causeway and Julia Tuttle Causeway. He noted\nthat major art-related events occurring near downtown Miami appeared to be compounding\nregional traffic conditions and asked whether the City was coordinating with multiple agencies\nregarding transportation management.\nTransportation and Mobility Director Jose Gonzalez confirmed that the City was coordinating\nwith multiple agencies. He reported that the City had obtained Coast Guard approval to restrict\nopenings of the eastern bridge on the Venetian Causeway between approximately 3:00 p.m.\nand 9:00 p.m. during Art Week to improve traffic flow. He also stated that the City was actively\npromoting Cross Bay shuttle and Cross Bay water-taxi services as alternatives to automobile\ntravel. In addition, one of the City's shuttle routes travels across the Julia Tuttle Causeway using\ndedicated shoulder lanes and connects Miami Beach with destinations in the Design District,\nhelping provide an alternative transportation option for visitors and residents.\nCommissioner Magazine then shifted the discussion to anticipated traffic impacts associated\nwith the G20 Conference. He noted that several international delegations were expected to stay\nat Mid-Beach hotels and expressed concern that Secret Service motorcade activity and security\noperations could result in severe traffic disruptions similar to, but substantially greater than,\nprevious presidential visits.\nTransportation and Mobility Director Jose Gonzalez stated that information received to date\nindicated that traffic management planning for those activities was being led by law enforcement\nagencies in coordination with the Secret Service, and he deferred to those entities for the most\ncurrent operational information.\nPolice Chief Wayne Jones advised that multiple international delegations would be staying in\nMiami Beach and traveling between the City and Doral. He cautioned that traffic conditions\nwould be difficult, particularly along Collins Avenue in Mid-Beach, as diplomatic movements and\nrelated events would require temporary roadway closures. He stated that the transportation and\nsecurity plan involved multiple agencies, including the Secret Service, and that public\ninformation concerning the anticipated impacts had been released.\nCommissioner Magazine asked the Administration to coordinate directly with schools in the\naffected area, particularly North Beach Elementary School, because of the anticipated traffic\ndisruptions.\nCommissioner Dominguez noted that a senior event was scheduled at the Miami Beach\nConvention Center on December 14 and asked whether it should be rescheduled.\nCommissioner Magazine mentioned a Gift of Life event, and Commissioner Dominguez clarified\nthat the event had been moved to December 17.\nCity Manager Eric Carpenter stated that the Administration would coordinate with the Miami\nBeach Convention Center and area schools. He reported that the City had already issued a\ntraffic advisory and press release and would communicate the information again during the\nweek. He explained that the delegations staying in Miami Beach would create a continuous\nCity of Miami Beach Commission Workshop\nimpact and that high-profile events in the City would attract additional G20 participants. He\nwarned that the resulting traffic conditions would likely cause gridlock.\nCommissioner Dominguez recommended rescheduling the senior event at the Miami Beach\nConvention Center because seniors would be transported by bus from eight locations\nthroughout the City and would likely experience substantial difficulty reaching the venue.\nCity Manager Eric Carpenter stated that he would discuss an alternate date with John Rebar\nand Miami Beach Convention Center personnel.\nCommissioner Magazine stated that the event should be rescheduled rather than merely\ndiscussed.\nCommissioner Dominguez agreed, emphasizing that the anticipated gridlock would prevent\nseniors from reaching the Miami Beach Convention Center.\nVice-Mayor Fernandez directed the Administration to communicate repeatedly with\ncondominium associations, homeowners’ associations, and other community stakeholders\nregarding the anticipated G20 traffic impacts. He noted that Doral had conducted multiple\ncommunity meetings and stated that Miami Beach should similarly provide residents with\nadvance notice through virtual meetings, text messages, and repeated communications during\nthe days preceding the event. He expressed concern that residents did not fully understand the\nseverity of the anticipated traffic interruptions or the City’s limited ability to control security-\nrelated roadway closures.\nCity Manager Eric Carpenter acknowledged that the Administration had been considering\nwhether to issue G20-related text messages during Art Week, approximately one and a half\nweeks before the G20 activities.\nVice-Mayor Fernandez supported issuing the messages immediately. He requested that the\nAdministration use schools, parent-teacher associations, business associations, major\nemployers, community organizations, and houses of worship to distribute the information. He\nnoted that the impacts would affect not only residents but also employees commuting to major\ninstitutions and businesses, including Mount Sinai Medical Center and the Fontainebleau Miami\nBeach. He emphasized that the outreach should be repetitive and distributed through multiple\nchannels so the public would understand the magnitude of the expected disruptions.\nChristina Baguer stated that G20-related emails had been distributed beginning the previous\nweek and that information had also been shared through social media around Thanksgiving.\nShe indicated that the Administration had considered waiting several days before continuing the\ncampaign because Art Week was already underway, but confirmed that G20 information had\nbeen distributed.\nVice-Mayor Fernandez requested that the Neighborhood Affairs Division personally contact\neach neighborhood association to confirm that the information had been received, reviewed,\nand understood. He emphasized that outreach should extend beyond merely sending\ninformation and should include direct engagement asking neighborhood and condominium\nassociations to disseminate the information to their members.\nPolice Chief Wayne Jones stated that a meeting with the hotel business community, the Hotel\nSymposium, was scheduled for Wednesday and that G20-related information would be\ndiscussed alongside the City’s social media outreach.\nCity of Miami Beach Commission Workshop\nVice-Mayor Fernandez asked whether the City had directly engaged with the public schools\nregarding the anticipated G20 impacts.\nJason Greene, Chief Financial Officer, stated that school administrators were aware of the\nanticipated impacts.\nChristina Baguer confirmed that the schools were aware and noted that school closures were\nbeing considered or coordinated in Doral.\nVice-Mayor Fernandez emphasized that awareness at the admini",
+      "motion": "",
+      "amendments": [],
+      "sponsors": [
+        "joseph-magazine"
+      ],
+      "sourceUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6350&compileOutputType=1#page=1"
+    },
+    {
+      "id": "2026-11-30-r9-b",
+      "meetingId": 1335,
+      "meetingDate": "2026-11-30",
+      "itemNumber": "R9 B",
+      "title": "DR. STANLEY SUTNICK CITIZENS’ FORUM FOR PUBLIC COMMENT DURING THE CITY COMMISSION WORKSHOP.",
+      "outcome": "Other action",
+      "action": "Discussion held. See Item R9 A. The meeting was adjourned at 6:11 p.m.",
+      "voteSummary": "",
+      "voteType": "Not recorded",
+      "consentPlacement": "Regular agenda",
+      "voteBasis": "No separate vote identified. A vote has not been inferred.",
+      "rollCall": [],
+      "voteBlockCount": 0,
+      "sourcePage": 21,
+      "recordExcerpt": "ACTION: Discussion held. See Item R9 A.\nThe meeting was adjourned at 6:11 p.m.",
+      "motion": "",
+      "amendments": [],
+      "sponsors": [],
+      "sourceUrl": "https://miamibeachfl.primegov.com/Public/CompiledDocument?meetingTemplateId=6350&compileOutputType=1#page=21"
     }
   ]
 }

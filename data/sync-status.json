@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:03:16.134Z",
+  "generatedAt": "2026-12-11T15:24:36.367Z",
   "source": {
     "label": "Public data publishing workflow",
     "url": "https://github.com/joebasrawi/david-suarez-mb/actions/workflows/sync-public-data.yml"
@@ -8,70 +8,67 @@
     {
       "name": "youtube",
       "status": "success",
-      "checkedAt": "2026-12-10T23:01:56.977Z"
+      "checkedAt": "2026-12-11T15:20:52.035Z"
     },
     {
       "name": "calendar",
       "status": "success",
-      "checkedAt": "2026-12-10T23:01:57.904Z"
+      "checkedAt": "2026-12-11T15:20:53.143Z"
     },
     {
       "name": "agendas",
       "status": "success",
-      "checkedAt": "2026-12-10T23:01:59.529Z"
+      "checkedAt": "2026-12-11T15:20:55.040Z"
     },
     {
       "name": "actions",
       "status": "success",
-      "checkedAt": "2026-12-10T23:02:10.233Z"
+      "checkedAt": "2026-12-11T15:21:08.387Z"
     },
     {
       "name": "news",
       "status": "success",
-      "checkedAt": "2026-12-10T23:02:11.666Z"
+      "checkedAt": "2026-12-11T15:21:09.833Z"
     },
     {
       "name": "projects",
       "status": "success",
-      "checkedAt": "2026-12-10T23:02:35.802Z"
+      "checkedAt": "2026-12-11T15:21:29.276Z"
     },
     {
       "name": "neighborhoods",
       "status": "success",
-      "checkedAt": "2026-12-10T23:02:40.295Z"
+      "checkedAt": "2026-12-11T15:21:33.434Z"
     },
     {
       "name": "records",
       "status": "success",
-      "checkedAt": "2026-12-10T23:02:41.874Z"
+      "checkedAt": "2026-12-11T15:21:34.885Z"
     },
     {
       "name": "live-local",
-      "status": "failed",
-      "checkedAt": "2026-12-10T23:02:52.358Z",
-      "message": "The source could not be refreshed. The last validated snapshot remains available."
+      "status": "success",
+      "checkedAt": "2026-12-11T15:22:04.504Z"
     },
     {
       "name": "development",
-      "status": "failed",
-      "checkedAt": "2026-12-10T23:03:02.853Z",
-      "message": "The source could not be refreshed. The last validated snapshot remains available."
+      "status": "success",
+      "checkedAt": "2026-12-11T15:23:43.712Z"
     },
     {
       "name": "flood",
       "status": "success",
-      "checkedAt": "2026-12-10T23:03:03.383Z"
+      "checkedAt": "2026-12-11T15:23:45.134Z"
     },
     {
       "name": "around",
       "status": "success",
-      "checkedAt": "2026-12-10T23:03:05.549Z"
+      "checkedAt": "2026-12-11T15:23:48.497Z"
     },
     {
       "name": "str",
-      "status": "failed",
-      "checkedAt": "2026-12-10T23:03:16.029Z",
-      "message": "The source could not be refreshed. The last validated snapshot remains available."
+      "status": "success",
+      "checkedAt": "2026-12-11T15:24:36.266Z"
     }
   ]
 }
