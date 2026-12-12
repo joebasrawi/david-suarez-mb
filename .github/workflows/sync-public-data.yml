@@ -25,11 +25,21 @@ jobs:
         run: npm run sync:data
       - name: Regenerate Events from validated City snapshot
         run: python3 scripts/build-events-preview.py
-      - name: Rebuild the site search with the refreshed events
+      - name: Install the picture library
+        run: python3 -m pip install --quiet pillow==11.3.0
+      - name: Add new emails from David
+        id: emails
+        continue-on-error: true
+        env:
+          EMAILS_URL: ${{ vars.EMAILS_URL }}
+          EMAILS_TOKEN: ${{ secrets.EMAILS_TOKEN }}
+        run: python3 scripts/sync-emails.py
+      - name: Regenerate the email archive
+        run: python3 scripts/build-emails.py
+      - name: Rebuild the site search with the refreshed events and emails
         run: node scripts/build-search-index.mjs
       - name: Give every page its own link preview image
         run: |
-          python3 -m pip install --quiet pillow==11.3.0
           python3 scripts/build-social-cards.py
       - name: Validate Events failure handling
         run: python3 scripts/test-events.py
@@ -40,19 +50,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if test -z "$(git status --porcelain -- data events julia-tuttle-cleanup assets/social g20)"; then
+          if test -z "$(git status --porcelain -- data events emails julia-tuttle-cleanup assets/social assets/emails g20 sitemap.xml)"; then
             echo "Public feeds are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data events julia-tuttle-cleanup assets/social g20
+          git add data events emails julia-tuttle-cleanup assets/social assets/emails g20 sitemap.xml
           git commit -m "chore: refresh public data"
           git push
           # GITHUB_TOKEN pushes do not automatically trigger a Pages build.
           gh api --method POST "repos/$GH_REPO/pages/builds"
       - name: Report any source refresh failures
-        if: steps.refresh.outcome == 'failure'
+        if: steps.refresh.outcome == 'failure' || steps.emails.outcome == 'failure'
         run: |
           echo "One or more sources failed to refresh. Validated updates were published; affected sources retain their previous snapshot."
           exit 1

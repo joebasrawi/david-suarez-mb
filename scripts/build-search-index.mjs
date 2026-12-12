@@ -27,6 +27,7 @@ const PAGES = [
   ['Miami Beach Today', 'news/', 'Official city news'],
   ['Resident guide', 'resident-guide/', 'Parking, trash, permits, flooding and more'],
   ['About David', 'about/', 'Commissioner David Suarez, Group 5'],
+  ['Emails from David', 'emails/', 'Every email David has sent to residents'],
   ['Get the city app', 'app/', 'Report issues with Miami Beach e-Gov'],
   ['Stay informed', '#stay-informed', 'Sign up for updates from David'],
 ];
@@ -43,6 +44,7 @@ for (const p of (await load('city-projects.json')).items || []) add('Project', p
 const events = [...((await load('community-events.json')).items || [])];
 for (const ev of events) add('Event', ev.title, (await exists(`events/${ev.id}/index.html`)) ? `events/${ev.id}/` : (await exists(`${ev.id}/index.html`)) ? `${ev.id}/` : 'events/', ev.description, String(ev.start || '').slice(0, 10));
 for (const v of (await load('youtube.json')).items || []) add('Video', sentenceCase(v.title), `media/?video=${v.id}`, v.series, String(v.publishedAt || '').slice(0, 10));
+for (const m of (await load('emails.json')).items || []) add('Email', m.subject, `emails/${m.slug}/`, m.summary, m.date, [...m.html.matchAll(/<h[23]>(.*?)<\/h[23]>/g)].map(h => h[1].replace(/<[^>]+>/g, '')).join(' · ').slice(0, 400));
 for (const n of (await load('city-news.json')).items || []) add('News', n.title, n.url, n.summary, String(n.publishedAt || '').slice(0, 10));
 
 await writeFile(new URL('data/search-index.json', root), JSON.stringify({items: rows}));

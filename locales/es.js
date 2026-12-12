@@ -13,6 +13,25 @@ Projects|Proyectos
 Map|Mapa
 Open the 3D Info Map|Abrir el mapa informativo en 3D
 Watch|Videos
+Emails from David|Correos de David
+Latest email|Correo más reciente
+Read the email|Leer el correo
+Search every email|Buscar en todos los correos
+Water bills, Deauville, parking|Factura del agua, Deauville, estacionamiento
+All years|Todos los años
+Get the next one|Recibir el próximo
+Get David’s emails|Recibir los correos de David
+Sent again|Enviado de nuevo:
+Older|Anterior
+Newer|Siguiente
+More emails|Más correos
+David sent this email in English.|David envió este correo en inglés.
+No email matches that. Try a street, a project or a name.|Ningún correo coincide. Prueba con una calle, un proyecto o un nombre.
+Search didn’t load. Check your connection and try again.|La búsqueda no cargó. Revisa tu conexión e inténtalo de nuevo.
+Read his past emails|Leer sus correos anteriores
+Every email David has sent to residents|Todos los correos que David ha enviado a los residentes
+1 email|1 correo
+Emails|Correos
 About David|Sobre David
 Display|Apariencia
 Menu|Menú
