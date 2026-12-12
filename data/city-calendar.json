@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-12T03:42:18.056Z",
+  "generatedAt": "2026-12-12T09:43:37.515Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-11&end_date=2027-02-10&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-12&end_date=2027-02-10&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "399573",
-      "title": "Special Magistrate Hearings",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "startLocal": "2026-12-11T09:00:00",
-      "endLocal": "2026-12-11T17:00:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-8/",
-      "note": ""
-    },
     {
       "id": "399900",
       "title": "Special Magistrate Hearings",
