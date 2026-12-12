@@ -1,18 +1,18 @@
 // The opening picture on /my-block/: every Miami Beach address as a dot, colored by the height of its street.
-const M_LNG = 100230, M_LAT = 110574, PLACES = [['North Beach', 25.8585, 1], ['Mid-Beach', 25.8185, 1], ['South Beach', 25.7835, 1], ['Venetian Islands', 25.7965, 0, -80.162], ['Normandy Isles', 25.8525, -1], ['Fisher Island', 25.7612, -1]];
+const M_LNG = 100230, M_LAT = 110574, PLACES = [['North Beach', 25.8585, 1], ['Mid-Beach', 25.8185, 1], ['South Beach', 25.7835, 1], ['Venetian Islands', 25.7985, 0, -80.162], ['Normandy Isles', 25.8525, -1], ['Fisher Island', 25.7612, -1]];
 const RAMP = {dark: [[1, 240, 112, 78], [2.5, 246, 178, 92], [4, 150, 214, 190], [6, 226, 250, 240]], light: [[1, 196, 62, 32], [2.5, 203, 128, 30], [4, 43, 132, 114], [6, 12, 66, 70]]};
 export function heightColor(ft, theme = 'dark') {
   const stops = RAMP[theme], at = Math.max(stops[0][0], Math.min(stops.at(-1)[0], ft));
   const n = Math.max(1, stops.findIndex(s => s[0] >= at)), [a, b] = [stops[n - 1], stops[n]], t = (at - a[0]) / (b[0] - a[0]);
   return `rgb(${[1, 2, 3].map(i => Math.round(a[i] + (b[i] - a[i]) * t)).join()})`;
 }
-// onPick(street, row) runs when someone opens a dot. Returns {stop} to end the drawing when the page moves on.
+// onPick(street, row) runs when someone opens a dot. Returns {clear} to drop the highlighted dot.
 export function cityPicture({book, canvas, tip, level, value, count, name, onPick}) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = canvas.getContext('2d');
-  const dots = Object.entries(book.streets).flatMap(([street, rows]) => rows.map(row => ({street, row, ft: row[8], mx: (book.origin[0] + row[1] / 1e5) * M_LNG, my: (book.origin[1] + row[2] / 1e5) * M_LAT})));
+  const dots = Object.entries(book.streets).flatMap(([street, rows]) => rows.map(row => ({street, row, ft: row[8], dark: row[8] == null ? '' : heightColor(row[8], 'dark'), light: row[8] == null ? '' : heightColor(row[8], 'light'), mx: (book.origin[0] + row[1] / 1e5) * M_LNG, my: (book.origin[1] + row[2] / 1e5) * M_LAT})));
   const known = dots.filter(d => d.ft != null), heights = known.map(d => d.ft).sort((a, b) => a - b);
   const span = k => dots.reduce(([lo, hi], d) => [Math.min(lo, d[k]), Math.max(hi, d[k])], [Infinity, -Infinity]), [x0, x1] = span('mx'), [y0, y1] = span('my');
-  let w = 0, h = 0, shown = calm ? 1 : 0, picked = null, frame = 0, dot = 2, gone = false;
+  let w = 0, h = 0, shown = calm ? 1 : 0, picked = null, frame = 0, dot = 2;
   const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   const limit = () => (+level.value >= +level.max ? Infinity : +level.value);
   function size() {
@@ -25,8 +25,8 @@ export function cityPicture({book, canvas, tip, level, value, count, name, onPic
     dot = Math.max(2, scale * 36); draw();
   }
   function draw() {
-    if (gone || !w) return;
-    const under = limit(), look = theme(), filtering = under !== Infinity, style = getComputedStyle(canvas);
+    if (!w || !canvas.offsetParent) return;
+    const under = limit(), look = theme(), filtering = under !== Infinity, style = getComputedStyle(canvas), plain = style.color;
     ctx.clearRect(0, 0, w, h);
     // The picture fills in from south to north.
     const edge = h - h * shown;
@@ -35,7 +35,7 @@ export function cityPicture({book, canvas, tip, level, value, count, name, onPic
       const on = !filtering || (d.ft != null && d.ft < under);
       if (+on !== pass) continue;
       ctx.globalAlpha = on ? (d.ft == null ? .35 : .92) : .16;
-      ctx.fillStyle = d.ft == null || !on ? style.color : heightColor(d.ft, look);
+      ctx.fillStyle = d.ft == null || !on ? plain : d[look];
       ctx.fillRect(d.x - dot / 2, d.y - dot / 2, dot, dot);
     }
     ctx.globalAlpha = .8 * shown; ctx.fillStyle = style.color; ctx.font = '500 13px Inter, sans-serif'; ctx.textBaseline = 'middle';
@@ -55,7 +55,6 @@ export function cityPicture({book, canvas, tip, level, value, count, name, onPic
     const under = limit(), n = heights.filter(v => v < under).length, all = heights.length.toLocaleString('en-US');
     value.textContent = under === Infinity ? 'at any height' : `lower than ${under.toFixed(1)} ft`;
     count.textContent = under === Infinity ? `${all} addresses with a measured street height.` : `${n.toLocaleString('en-US')} of ${all} addresses sit on a street lower than ${under.toFixed(1)} ft.`;
-    level.setAttribute('aria-valuetext', value.textContent);
   }
   function nearest(ev, reach) {
     const box = canvas.getBoundingClientRect(), x = ev.clientX - box.left, y = ev.clientY - box.top, under = limit();
@@ -64,7 +63,7 @@ export function cityPicture({book, canvas, tip, level, value, count, name, onPic
     return best;
   }
   function point(d, button) {
-    if (picked === d && !tip.hidden) return;
+    if (picked === d && !tip.hidden && tip.classList.contains('is-touch') === !!button) return;
     picked = d; canvas.style.cursor = d ? 'pointer' : ''; tip.hidden = !d;
     if (d) {
       const title = document.createElement('strong'), info = document.createElement('span');
@@ -82,7 +81,8 @@ export function cityPicture({book, canvas, tip, level, value, count, name, onPic
   canvas.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') point(nearest(ev, 16), false); });
   canvas.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') point(null); });
   // A finger covers many dots, so a tap shows which address it found before opening it.
-  canvas.addEventListener('click', ev => { const d = nearest(ev, touch ? 30 : 16); if (touch) point(d, true); else if (d) onPick(d.street, d.row); });
+  canvas.addEventListener('click', ev => { // A click opens exactly the address shown beside the pointer, never a neighbor a fraction of a pixel away.
+    const d = touch ? nearest(ev, 30) : picked || nearest(ev, 16); if (touch) point(d, true); else if (d) onPick(d.street, d.row); });
   level.addEventListener('input', () => { point(null); say(); redraw(); });
   document.addEventListener('theme:change', redraw);
   const watch = new ResizeObserver(() => { point(null); size(); }); watch.observe(canvas.parentElement);

@@ -775,7 +775,9 @@ Evacuation zone|Zona de evacuación
 New buildings|Edificios nuevos
 See the full example →|Ver el ejemplo completo →
 Every address, by street height|Cada dirección, según la altura de la calle
-Each dot is an address. Pick one to open its block.|Cada punto es una dirección. Elija uno para abrir su cuadra.
+Each dot is an address. Pick one to open its block. Heights are above sea level.|Cada punto es una dirección. Elija uno para abrir su cuadra. Las alturas son sobre el nivel del mar.
+City projects nearby|Proyectos cercanos
+New buildings nearby|Edificios nuevos cerca
 Show only streets|Mostrar solo calles
 at any height|a cualquier altura
 6 ft+|6 pies o más

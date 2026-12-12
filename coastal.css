@@ -1564,3 +1564,8 @@ html body[data-page="my-block"] .block-open:not(.is-found) { grid-template-rows:
 @media (max-width:1180px) { .block-sample dl { grid-template-columns:repeat(3,auto); justify-content:start; gap:18px 34px; } }
 @media (max-width:860px) { html body[data-page="my-block"] .block-open:not(.is-found) { grid-template-rows:none; } .block-ask, .block-city, .block-sample { grid-column:1; grid-row:auto; } .city-frame { height:min(560px,118vw); } }
 .block-sample dd { white-space:nowrap; }
+.block-sample dl > div { justify-content:flex-end; } .block-sample dt { max-width:9em; }
+html body .city-tip { box-shadow:0 8px 26px #0005; } :root[data-theme="light"] body .city-tip { background:#12303a; color:#f2f8f5; } :root[data-theme="light"] .city-tip.is-touch .hub-button { background:#b8e0cc; color:#102e2f; }
+/* While suggestions are open, the message sits above them. */
+html body[data-page="my-block"] .block-ask { display:flex; flex-direction:column; align-items:stretch; } .block-ask > .dv-kicker { order:-3; } .block-ask > h1 { order:-2; } .block-ask > h1 + p { order:-1; }
+html body[data-page="my-block"] .block-ask > .block-status:not(:empty) { order:-1; margin:0 0 12px; font-weight:600; }

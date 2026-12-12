@@ -1,6 +1,6 @@
 import {json, escape as e, date, searchSite, href, plainItem} from './shared.js?v=403a9a0cde';
 import {findAddresses, readRow, streetName, metersTo, metersToLine, feetAway, walkMinutes, zoningName, floodMeaning, tideRead} from './block-lookup.js?v=92516c0abf';
-import {cityPicture} from './block-city.js?v=9674777fc7';
+import {cityPicture} from './block-city.js?v=306f62aa9c';
 import {installBasemap} from './city-map.js?v=094b460af6';
 
 const $ = s => document.querySelector(s);
@@ -143,10 +143,10 @@ function votes(home, mine) {
 }
 
 const layers = {};
-async function look(home) {
+async function look(home, only = ['around', 'city-projects', 'development', 'live-local', 'str']) {
   // A file that fails to load is asked for again next time, and its list says so instead of reading as "nothing nearby".
   const load = name => (layers[name] ||= json(name).catch(() => { delete layers[name]; return null; }));
-  const [around, projects, development, liveLocal, str] = await Promise.all(['around', 'city-projects', 'development', 'live-local', 'str'].map(load));
+  const [around, projects, development, liveLocal, str] = await Promise.all(['around', 'city-projects', 'development', 'live-local', 'str'].map(n => (only.includes(n) ? load(n) : null)));
   const soon = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
   const roads = [...new Map((around?.closures.features || []).map(f => ({p: f.properties, m: metersToLine(home, f.geometry.coordinates), at: f.geometry.coordinates[f.geometry.coordinates.length >> 1]})).filter(r => r.m < NEAR && (r.p.expires || '9') >= soon).sort((a, b) => b.m - a.m).map(r => [r.p.permit, r])).values()].sort((a, b) => a.m - b.m);
   const work = [...new Map((projects?.items || []).filter(p => Number.isFinite(p.lat)).map(p => ({p, m: metersTo(home, [p.lng, p.lat]), at: [p.lng, p.lat]})).filter(r => r.m < NEAR).sort((a, b) => b.m - a.m).map(r => [r.p.projectNumber || r.p.title, r])).values()].sort((a, b) => a.m - b.m);
@@ -207,8 +207,8 @@ async function sample() {
   const paintSample = more => { box.innerHTML = `<h2>For example, <span translate="no">${e(home.label)}</span></h2><dl>${[...cells, ...more].join('')}</dl><button type="button" class="block-sample-open">See the full example →</button>`; };
   paintSample([]);
   box.addEventListener('click', ev => { if (ev.target.closest('.block-sample-open')) choose({street: SAMPLE[0], row, exact: true}); });
-  const {projects, development, liveLocal, work, builds} = await look(home);
-  paintSample([projects && cell(work.length, 'City projects'), development && liveLocal && cell(builds.length, 'New buildings')].filter(Boolean));
+  const {projects, development, liveLocal, work, builds} = await look(home, ['city-projects', 'development', 'live-local']);
+  paintSample([projects && cell(work.length, 'City projects nearby'), development && liveLocal && cell(builds.length, 'New buildings nearby')].filter(Boolean));
 }
 
 // Typed on the homepage, or remembered from last time. The address never goes in the page URL, because visit counters record URLs.
