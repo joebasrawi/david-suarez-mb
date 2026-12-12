@@ -7,7 +7,7 @@ if (list) {
   const years = [...document.querySelectorAll('.mail-years button')], rows = [...list.querySelectorAll('.mail-row')];
   let year = '', texts = null, turn = 0;
   const load = () => texts ||= fetch(new URL('data/emails-search.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(all => new Map(Object.entries(all).map(([slug, text]) => [slug, {text, plain: fold(text)}]))).catch(error => { texts = null; throw error; });
+    .then(all => new Map(Object.entries(all).map(([slug, editions]) => [slug, editions.map(text => ({text, plain: fold(text)}))]))).catch(error => { texts = null; throw error; });
 
   // The sentence around the first match, with the match marked.
   function quote({text, plain}, words) {
@@ -29,8 +29,11 @@ if (list) {
     const filtered = Boolean(year || words.length);
     let shown = 0;
     for (const row of rows) {
-      const entry = all?.get(row.dataset.slug), exact = entry?.plain.includes(query);
-      const hit = (!year || row.dataset.year === year) && (!all || exact || (words.length > 2 && words.slice(1).every(w => entry?.plain.includes(w))));
+      // English, then Spanish if there is one; the reader's language goes first.
+      const editions = [...all?.get(row.dataset.slug) || []], some = e => words.length > 2 && words.slice(1).every(w => e.plain.includes(w));
+      if (document.documentElement.lang === 'es') editions.reverse();
+      const entry = editions.find(e => e.plain.includes(query)) || editions.find(some), exact = entry?.plain.includes(query);
+      const hit = (!year || row.dataset.year === year) && (!all || Boolean(entry));
       // The newest email is already on top of the page until someone filters.
       row.hidden = !hit || (!filtered && row === rows[0]); shown += hit;
       row.querySelector('.mail-quote')?.remove();

@@ -25,15 +25,15 @@ jobs:
         run: npm run sync:data
       - name: Regenerate Events from validated City snapshot
         run: python3 scripts/build-events-preview.py
+      - name: Install the picture library
+        run: python3 -m pip install --quiet pillow==11.3.0
       - name: Add new emails from David
         id: emails
         continue-on-error: true
         env:
           EMAILS_URL: ${{ vars.EMAILS_URL }}
           EMAILS_TOKEN: ${{ secrets.EMAILS_TOKEN }}
-        run: |
-          python3 -m pip install --quiet pillow==11.3.0
-          python3 scripts/sync-emails.py
+        run: python3 scripts/sync-emails.py
       - name: Regenerate the email archive
         run: python3 scripts/build-emails.py
       - name: Rebuild the site search with the refreshed events and emails

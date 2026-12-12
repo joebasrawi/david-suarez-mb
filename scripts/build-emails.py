@@ -118,7 +118,7 @@ for folder in (ROOT / 'emails').iterdir():
 
 # The words of every email, loaded only when someone searches.
 words = lambda source: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', source))).strip()
-(ROOT / 'data/emails-search.json').write_text(json.dumps({i['slug']: ' '.join([i['subject'], words(i['html'])] + ([i['es']['subject'], words(i['es']['html'])] if 'es' in i else [])) for i in items}, ensure_ascii=False, separators=(',', ':')))
+(ROOT / 'data/emails-search.json').write_text(json.dumps({i['slug']: [part['subject'] + ' · ' + words(part['html']) for part in (i, i.get('es')) if part] for i in items}, ensure_ascii=False, separators=(',', ':')))
 
 sitemap = ROOT / 'sitemap.xml'
 text = re.sub(r'  <url><loc>[^<]*/emails/[^<]*</loc>.*?</url>\n', '', sitemap.read_text())

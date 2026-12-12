@@ -1,9 +1,10 @@
 // Every published page loads Cloudflare Web Analytics exactly once.
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 const root = new URL('../', import.meta.url);
-const pages = execFileSync('git', ['ls-files', '*.html'], {cwd: root, encoding: 'utf8'}).split('\n').filter(f => f && (f.endsWith('index.html') || f === '404.html') && !f.startsWith('tmp/'));
+const pages = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.html'], {cwd: root, encoding: 'utf8'}).split('\n').filter(f => f && (f.endsWith('index.html') || f === '404.html') && !f.startsWith('tmp/') && existsSync(new URL(f, root))); // new pages count, removed ones don't
 assert.ok(pages.length > 20, 'found the published pages');
 for (const page of pages) {
   const html = await readFile(new URL(page, root), 'utf8');

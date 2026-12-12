@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "build:previews": "python3 scripts/build-social-cards.py",
-    "test": "node scripts/test-agenda-validation.mjs && node scripts/validate-data.mjs && node scripts/test-site.mjs && node scripts/test-motion.mjs && node scripts/test-home-film.mjs && node scripts/test-home-videos.mjs && node scripts/test-youtube-sync.mjs && node scripts/test-coastal.mjs && node scripts/test-signup.mjs && node scripts/test-letter.mjs && node scripts/test-g20.mjs && node scripts/test-my-block.mjs && node scripts/test-emails.mjs && node scripts/test-social-cards.mjs && node scripts/test-analytics.mjs",
+    "test": "node scripts/test-agenda-validation.mjs && node scripts/validate-data.mjs && node scripts/test-site.mjs && node scripts/test-motion.mjs && node scripts/test-home-film.mjs && node scripts/test-home-videos.mjs && node scripts/test-youtube-sync.mjs && node scripts/test-coastal.mjs && node scripts/test-signup.mjs && node scripts/test-letter.mjs && node scripts/test-g20.mjs && node scripts/test-my-block.mjs && node scripts/test-emails.mjs && python3 scripts/test-emails-sync.py && node scripts/test-social-cards.mjs && node scripts/test-analytics.mjs",
     "sync:data": "node scripts/sync-all.mjs",
     "sync:agendas": "node scripts/sync-agendas.mjs",
     "sync:actions": "node scripts/sync-actions.mjs",

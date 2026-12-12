@@ -232,8 +232,8 @@ async function exportLetters(request, env) {
 // Every email already sent from the folder, for the archive at davidsuarezmb.com/emails/. Read-only, and drafts stay out.
 // The daily site refresh calls it with the EMAILS_TOKEN secret.
 async function exportEmails(request, env, fetchImpl) {
-  const given = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
-  if (!env.EMAILS_TOKEN || await sha256(given) !== await sha256(env.EMAILS_TOKEN)) return reply(404, {ok: false, error: 'not_found'}, '');
+  const [scheme, given = ''] = (request.headers.get('Authorization') || '').split(' ');
+  if (!env.EMAILS_TOKEN || scheme !== 'Bearer' || await sha256(given) !== await sha256(env.EMAILS_TOKEN)) return reply(404, {ok: false, error: 'not_found'}, '');
   const base = `https://app.icontact.com/icp/a/${env.ICONTACT_ACCOUNT_ID}/c/${env.ICONTACT_FOLDER_ID}`;
   const headers = {'Accept': 'application/json', 'Content-Type': 'application/json', 'API-Version': '2.2', 'API-AppId': env.ICONTACT_APP_ID, 'API-Username': env.ICONTACT_USERNAME, 'API-Password': env.ICONTACT_PASSWORD};
   const all = async name => {
@@ -249,7 +249,7 @@ async function exportEmails(request, env, fetchImpl) {
   };
   const pick = (row, keys) => Object.fromEntries(keys.map(key => [key, row[key]]));
   try {
-    const sends = (await all('sends')).filter(send => ['released', 'unknown'].includes(send.status) && Number(send.recipientCount) > 0);
+    const sends = (await all('sends')).filter(send => ['released', 'unknown'].includes(send.status) && Number(send.recipientCount) > 0 && !(Date.parse(send.scheduledTime) > Date.now()));
     const sent = new Set(sends.map(send => String(send.messageId)));
     const messages = (await all('messages')).filter(message => sent.has(String(message.messageId)));
     return reply(200, {

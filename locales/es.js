@@ -21,7 +21,7 @@ Water bills, Deauville, parking|Factura del agua, Deauville, estacionamiento
 All years|Todos los años
 Get the next one|Recibir el próximo
 Get David’s emails|Recibir los correos de David
-Sent again|Enviado de nuevo
+Sent again|Enviado de nuevo:
 Older|Anterior
 Newer|Siguiente
 More emails|Más correos
