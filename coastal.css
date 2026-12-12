@@ -1102,6 +1102,9 @@ html.nav-compact body .hub-nav.is-open { display:grid; grid-template-columns:rep
 html.nav-compact body .hub-nav > a:not(.nav-signup), html.nav-compact body .nav-group { width:auto; }
 html.nav-compact body .hub-nav .nav-signup { margin:0; justify-self:start; }
 html.nav-compact body .nav-group[open] { grid-column:1 / -1; }
+/* Inside the Menu panel a group opens in place and pushes the other items down; it never floats over them. */
+html.nav-compact body .hub-nav .nav-dropdown { position:static; width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:4px 0 8px; border:0; background:none; box-shadow:none; }
+html.nav-compact body .hub-nav .nav-dropdown a { display:flex; align-items:center; width:auto; min-height:44px; padding:0 12px; }
 
 /* ===== Decisions & votes: editorial redesign ===== */
 html body:is([data-page="commission-actions"],[data-page="commission-agenda"]) .dv-intro { padding:44px 0 30px; border:0; background:none; }
