@@ -33,6 +33,13 @@ function statusLabel(item) {
   if (/addendum/i.test(item.status)) return 'Addendum noted';
   return 'On agenda';
 }
+const plainOf = value => globalThis.plainItem ? globalThis.plainItem(value, 120) : { kind: '', headline: value };
+const sectionId = label => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const todayMiami = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+function shortDate(value) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`));
+}
+
 function optionLabel(value) {
   return value || 'Not specified';
 }
@@ -67,26 +74,39 @@ function setupFilters() {
 }
 
 function renderMeeting() {
-  const meeting = state.agenda.nextMeeting;
-  document.querySelector('#meeting-title').textContent = 'Commission agenda';
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+  const meeting = state.agenda.nextMeeting, items = state.agenda.items;
+  const today = todayMiami();
   // The source keeps the last agenda until the next one is posted.
-  document.querySelector('#meeting-meta').textContent = meeting.date >= today
+  const current = meeting.date >= today;
+  document.querySelector('#meeting-meta').textContent = current
     ? `${displayDate(meeting.date)} · ${meeting.itemCount} items for consideration`
-    : `${displayDate(meeting.date)} · ${meeting.itemCount} items considered · The next agenda has not been posted yet`;
+    : `${displayDate(meeting.date)} · ${meeting.itemCount} items considered`;
   document.querySelector('#official-agenda-link').href = meeting.officialAgendaUrl;
+  document.querySelector('#items-stat').textContent = items.length;
+  document.querySelector('#david-stat').textContent = items.filter(item => item.davidInvolved).length;
+  document.querySelector('#hearing-stat').textContent = items.filter(item => item.hearingTime).length;
+  document.querySelector('#section-stat').textContent = state.agenda.sections.length;
+  const status = document.querySelector('#agenda-status');
+  if (!current) {
+    const next = (state.calendar || []).filter(i => /^City Commission\*?\s*$/i.test(i.title || '') && (i.startLocal || '').slice(0, 10) >= today)
+      .sort((a, b) => a.startLocal.localeCompare(b.startLocal))[0];
+    const nextDate = next?.startLocal.slice(0, 10);
+    const lead = nextDate === today ? 'The commission meets today.' : nextDate ? `Next meeting: ${displayDate(nextDate)}.` : 'The next agenda has not been posted yet.';
+    status.innerHTML = `<strong>${escapeHtml(lead)}</strong> <span>${nextDate ? 'Its agenda isn’t in this reader yet, so you’re seeing the last meeting.' : 'You’re seeing the last meeting.'}</span>${next?.url ? ` <a href="${escapeHtml(next.url)}" target="_blank" rel="noreferrer">Meeting notice ↗</a>` : ''}${nextDate === today ? ' <a href="https://www.miamibeachfl.gov/MBTV/" target="_blank" rel="noreferrer">Watch live ↗</a>' : ''}`;
+    status.hidden = false;
+  }
 }
 
 function renderTabs() {
   const tabs = [{ id: 'all', label: 'All items', count: state.agenda.items.length }, ...state.agenda.sections];
-  document.querySelector('#section-tabs').innerHTML = `<label class="section-picker">Agenda section<select id="section-select">${tabs.map(tab => `<option value="${escapeHtml(tab.id)}" ${state.activeSection===tab.id?'selected':''}>${escapeHtml(tab.label)} (${tab.count})</option>`).join('')}</select></label>`;
+  document.querySelector('#section-tabs').innerHTML = `<div class="ag-chips" role="group" aria-label="Agenda sections">${tabs.map(tab => `<button type="button" class="ag-chip" data-section="${escapeHtml(tab.id)}" aria-pressed="${state.activeSection === tab.id}">${escapeHtml(tab.label)} <span>${tab.count}</span></button>`).join('')}</div>`;
 }
 
 function filteredItems() {
   const query = state.query.toLowerCase();
   return state.agenda.items.filter(item => {
     const haystack = [item.itemNumber, item.title, item.officialTitle, item.section, item.neighborhood, item.status, ...item.departments, ...item.sponsors].join(' ').toLowerCase();
-    return (state.activeSection === 'all' || item.section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === state.activeSection)
+    return (state.activeSection === 'all' || sectionId(item.section) === state.activeSection)
       && (!query || haystack.includes(query))
       && (state.department === 'all' || item.departments.includes(state.department))
       && (state.neighborhood === 'all' || item.neighborhood === state.neighborhood)
@@ -97,8 +117,16 @@ function filteredItems() {
 }
 
 function listMeta(item) {
+  const plain = plainOf(item.officialTitle || item.title);
   const department = item.departments[0] || item.type;
-  return `<span>${escapeHtml(department)}</span>${item.davidInvolved ? '<span class="david-mark"><i class="fa-solid fa-star" aria-hidden="true"></i> David</span>' : ''}`;
+  return `${plain.kind && plain.kind !== 'Item' ? `<span class="dv-kind">${escapeHtml(plain.kind)}</span>` : ''}<span class="dv-tag">${escapeHtml(department)}</span>${item.hearingTime ? `<span class="dv-tag">${escapeHtml(item.hearingTime)}</span>` : ''}${item.davidInvolved ? '<span class="david-mark"><i class="fa-solid fa-star" aria-hidden="true"></i> David</span>' : ''}`;
+}
+
+function rowHtml(item) {
+  return `<button type="button" class="agenda-card dv-row ${state.selectedItem === item.id ? 'is-selected' : ''}" data-item="${escapeHtml(item.id)}" aria-pressed="${state.selectedItem === item.id}">
+    <span class="agenda-number">${escapeHtml(item.itemNumber)}</span>
+    <span class="agenda-card-copy"><h3>${escapeHtml(item.title)}</h3><span class="dv-meta">${listMeta(item)}</span></span>
+  </button>`;
 }
 
 function renderList({ preserveSelection = true } = {}) {
@@ -114,23 +142,20 @@ function renderList({ preserveSelection = true } = {}) {
     return;
   }
   if (!preserveSelection || !items.some(item => item.id === state.selectedItem)) state.selectedItem = items[0].id;
-  list.innerHTML = items.map(item => `<button type="button" class="agenda-card ${state.selectedItem === item.id ? 'is-selected' : ''}" data-item="${escapeHtml(item.id)}" aria-pressed="${state.selectedItem === item.id}">
-    <span class="agenda-number">${escapeHtml(item.itemNumber)}</span>
-    <span class="agenda-card-copy"><h3>${escapeHtml(item.title)}</h3><span class="agenda-card-meta">${listMeta(item)}</span></span>
-  </button>`).join('');
+  const groups = [];
+  for (const item of items) { const last = groups.at(-1); if (last && last.section === item.section) last.items.push(item); else groups.push({ section: item.section, items: [item] }); }
+  list.innerHTML = groups.map(group => `<div class="dv-group" role="presentation"><span>${escapeHtml(group.section)}</span><span>${group.items.length}</span></div>${group.items.map(rowHtml).join('')}`).join('');
   renderDetail();
 }
 
 function sponsorCards(item) {
-  if (!item.officialSponsors.length) return '<p class="department-sponsors">No elected official is listed as a sponsor on the source page.</p>';
-  return `<div class="sponsor-grid">${item.officialSponsors.map(slug => {
-    const person = state.people.get(slug);
-    if (!person) return '';
-    return `<a class="sponsor-card" href="${escapeHtml(person.profileUrl)}" target="_blank" rel="noreferrer">
-      <img src="${escapeHtml(person.portrait)}" alt="Official portrait of ${escapeHtml(person.name)}">
-      <span><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.title)} · ${escapeHtml(person.group)}</span></span>
-    </a>`;
-  }).join('')}</div>`;
+  const people = item.officialSponsors.map(slug => state.people.get(slug)).filter(Boolean);
+  if (!people.length) return '<p class="department-sponsors">No elected official is listed as a sponsor on the source page.</p>';
+  return `<ul class="dv-roll">${people.map(person => `<li class="${person.slug === 'david-suarez' ? 'is-david' : ''}">
+      <img src="${escapeHtml(person.portrait)}" alt="" loading="lazy">
+      <span class="dv-who"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.title)}${person.group && person.group !== person.title ? ' · ' + escapeHtml(person.group) : ''}</span></span>
+      <a class="dv-chip ag-profile" href="${escapeHtml(person.profileUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(person.name)} official profile">Profile ↗</a>
+    </li>`).join('')}</ul>`;
 }
 
 function renderDetail() {
@@ -141,31 +166,27 @@ function renderDetail() {
     return;
   }
   const departments = item.departments.length ? item.departments.join(', ') : 'No department listed';
-  const electedLabel = item.officialSponsors.length === 1 ? 'Elected sponsor' : 'Elected sponsors';
-  detail.innerHTML = `<div class="detail-inner">
-    <div class="detail-topline">
-      <div class="detail-ident"><span class="detail-number">${escapeHtml(item.itemNumber)}</span><span class="detail-type">${escapeHtml(item.type)}</span></div>
-      <span class="status-badge">${escapeHtml(statusLabel(item))}</span>
-    </div>
+  const electedLabel = item.officialSponsors.length === 1 ? 'Sponsor' : 'Sponsors';
+  const plain = plainOf(item.officialTitle || item.title);
+  const upcoming = item.meetingDate >= todayMiami();
+  detail.innerHTML = `<div class="detail-inner dv-detail">
+    <div class="dv-detail-top"><span class="dv-num">${escapeHtml(item.itemNumber)}</span>${plain.kind && plain.kind !== 'Item' ? `<span class="dv-kind">${escapeHtml(plain.kind)}</span>` : ''}<span>${escapeHtml(item.section)}</span><span class="outcome-badge ag-badge">${upcoming ? 'On the agenda' : `Heard ${escapeHtml(shortDate(item.meetingDate))}`}</span></div>
     <h2>${escapeHtml(item.title)}</h2>
-    <p class="detail-section">${escapeHtml(item.section)}</p>
-    <div class="resident-overview"><p>On the agenda for discussion. <strong>Not a recorded decision.</strong></p></div>
-    <div class="detail-tools"><button type="button" class="back-to-list" data-back-to-list>Back to items</button><button type="button" data-copy-link>Copy item link</button><a href="../meetings/">Meeting details & participation</a><a href="../commission-actions/?q=${encodeURIComponent(item.title)}&outcome=all">Search recorded actions</a></div>
-    <div class="detail-facts">
-      <div class="detail-fact"><span>Department</span><strong>${escapeHtml(departments)}</strong></div>
-      <div class="detail-fact"><span>Neighborhood</span><strong>${escapeHtml(optionLabel(item.neighborhood))}</strong></div>
-      <div class="detail-fact"><span>Hearing time</span><strong>${escapeHtml(optionLabel(item.hearingTime))}</strong></div>
+    ${item.officialTitle && item.officialTitle.toLowerCase() !== item.title.toLowerCase() ? `<details class="official-title"><summary>Read the official title</summary><p>${escapeHtml(item.officialTitle)}</p></details>` : ''}
+    <p class="ag-note">${upcoming ? 'Scheduled for the commission to consider. Nothing has been decided yet.' : 'This item was on the agenda. Outcomes appear on Decisions & votes once the minutes are approved.'}</p>
+    <div class="ag-facts">
+      <div><span>Department</span><strong>${escapeHtml(departments)}</strong></div>
+      <div><span>Neighborhood</span><strong>${escapeHtml(optionLabel(item.neighborhood))}</strong></div>
+      <div><span>Hearing time</span><strong>${escapeHtml(optionLabel(item.hearingTime))}</strong></div>
     </div>
-    <section class="sponsors-section" aria-labelledby="sponsors-label"><h3 class="detail-label" id="sponsors-label">${electedLabel}</h3>${sponsorCards(item)}${item.departments.length ? `<p class="department-sponsors"><strong>Department sponsor:</strong> ${escapeHtml(departments)}</p>` : ''}</section>
-    <div class="official-record">
-      <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
-      <div><strong>Check the official record</strong><p>PrimeGov is the legal source for the final language, attachments, and any meeting updates.</p></div>
-      <a href="${escapeHtml(state.agenda.nextMeeting.officialAgendaUrl)}" target="_blank" rel="noreferrer">Open PrimeGov <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    <section class="dv-block" aria-labelledby="sponsors-label"><h3 id="sponsors-label">${electedLabel}</h3>${sponsorCards(item)}</section>
+    <div class="dv-actions">
+      <a class="dv-primary" href="${escapeHtml(state.agenda.nextMeeting.officialAgendaUrl)}" target="_blank" rel="noreferrer">Official agenda <span aria-hidden="true">↗</span></a>
+      ${upcoming ? '<a href="../meetings/">How to speak or attend</a>' : `<a href="../commission-actions/?q=${encodeURIComponent(item.title)}&outcome=all">See the decision</a>`}
+      <button type="button" data-copy-link>Copy link</button>
+      <button type="button" class="back-to-list" data-back-to-list>Back to list</button>
     </div>
-    <div class="details-stack">
-      <details><summary>Source status & history</summary><div class="details-body"><p>${escapeHtml(item.status)}</p></div></details><details><summary>Official agenda title</summary><div class="details-body"><p>${escapeHtml(item.officialTitle)}</p></div></details>
-      <details><summary>Source and item navigation</summary><div class="details-body"><p>Short titles and sponsorship details come from the third-party agenda navigator. Consult the official PrimeGov packet for legal language and current meeting details.</p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">Open this item in the agenda navigator</a></div></details>
-    </div>
+    <details class="dv-more"><summary>Source details</summary><div class="details-body"><p>${escapeHtml(item.status)}. Short titles and sponsors come from the third-party agenda navigator. PrimeGov is the legal source for final language, attachments and meeting updates.</p><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">Open this item in the agenda navigator ↗</a></div></details>
   </div>`;
   const params = new URLSearchParams(location.search);
   params.set('item', item.id);
@@ -192,9 +213,11 @@ function resetFilters() {
 }
 
 function bindEvents() {
-  document.querySelector('#section-tabs').addEventListener('change', event => {
-    if (event.target.id !== 'section-select') return;
-    state.activeSection = event.target.value;
+  document.querySelector('#section-tabs').addEventListener('click', event => {
+    const chip = event.target.closest('[data-section]');
+    if (!chip) return;
+    state.activeSection = chip.dataset.section;
+    renderTabs();
     renderList({ preserveSelection: false });
   });
   document.querySelector('#item-list').addEventListener('click', event => {
@@ -205,6 +228,7 @@ function bindEvents() {
     renderDetail();
     document.querySelector('#item-detail').scrollTop=0;
     if (matchMedia('(max-width: 860px)').matches) document.querySelector('#item-detail').scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block: 'start' });
+    revealDetail(document.querySelector('#item-detail'));
   });
   document.querySelector('#agenda-search').addEventListener('input', event => { state.query = event.target.value.trim(); renderList({ preserveSelection: false }); });
   [['#department-filter', 'department'], ['#neighborhood-filter', 'neighborhood'], ['#hearing-filter', 'hearing'], ['#status-filter', 'status']].forEach(([selector, key]) => {
@@ -217,7 +241,8 @@ function bindEvents() {
 
 async function initialize() {
   try {
-    const [agenda, commissioners] = await Promise.all([loadJson(DATA_URLS.agenda), loadJson(DATA_URLS.commissioners)]);
+    const [agenda, commissioners, calendar] = await Promise.all([loadJson(DATA_URLS.agenda), loadJson(DATA_URLS.commissioners), loadJson('../data/city-calendar.json').catch(() => null)]);
+    state.calendar = calendar?.items || [];
     state.agenda = agenda;
     state.people = new Map(commissioners.items.map(person => [person.slug, person]));
     const params = new URLSearchParams(location.search);
@@ -241,3 +266,16 @@ async function initialize() {
 }
 
 initialize().finally(()=>document.dispatchEvent(new Event('page:ready')));
+
+// The detail pane fades in as one unit (never per paragraph). On phones, where the list and
+// detail stack, keyboard and screen-reader focus moves to the new heading.
+function revealDetail(pane) {
+  const inner = pane.querySelector('.detail-inner');
+  if (inner && inner.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    inner.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  if (matchMedia('(max-width: 860px)').matches) {
+    const heading = pane.querySelector('h2');
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  }
+}

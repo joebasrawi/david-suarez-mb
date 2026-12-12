@@ -25,6 +25,8 @@ jobs:
         run: npm run sync:data
       - name: Regenerate Events from validated City snapshot
         run: python3 scripts/build-events-preview.py
+      - name: Rebuild the site search with the refreshed events
+        run: node scripts/build-search-index.mjs
       - name: Give every page its own link preview image
         run: |
           python3 -m pip install --quiet pillow==11.3.0

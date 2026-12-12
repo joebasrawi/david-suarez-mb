@@ -35,6 +35,8 @@ PAGES = {
     'map': dict(kicker='3D map', headline='Miami Beach *info map*'),
     'media': dict(kicker='David Suarez', headline='Watch & *listen*'),
     'meetings': dict(kicker='City Hall', headline='Meetings & how to *take part*'),
+    'my-block': dict(kicker='Residents', headline='What’s happening on *your block?*',
+                     sub='Flood zone, street height, street work and projects near your address.'),
     'news': dict(kicker='News', headline='Miami Beach *today*'),
     'privacy': dict(kicker='davidsuarezmb.com', headline='Your *privacy*'),
     'resident-guide': dict(kicker='Residents', headline='Your Miami Beach *resident guide*'),

@@ -21,6 +21,16 @@ const copy = [...html.slice(html.indexOf('<form class="letter-form"'), html.inde
   .map(m => m[1].trim()).filter(text => text && text !== 'Website');
 for (const text of copy) assert.ok(spanish[text], `Spanish for "${text}"`);
 
+// After sending: count the letter in Google and ask the sender to pass the page on.
+const letterJs = pages.slice(pages.indexOf('function letterPage'), pages.indexOf("if(page==='save-the-church')"));
+assert.ok(letterJs.includes("suarezTrack?.('letter_sent'"), 'a sent letter is reported to analytics');
+assert.ok(letterJs.includes('navigator.share'), 'senders can share the page from their phone');
+assert.ok(html.includes('class="letter-share"') && html.includes('data-letter-copy'), 'share box with a copy-link button');
+assert.ok(/<div class="letter-share"[^>]*hidden/.test(html), 'share box stays hidden until a letter is sent');
+for (const text of [...html.slice(html.indexOf('<div class="letter-share"')).split('</div>')[0].matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(Boolean)) assert.ok(spanish[text], `Spanish for share text "${text}"`);
+// The chapel photo is the page's largest paint, so the browser fetches it first.
+assert.ok(/<img src="..\/assets\/miami-beach-chapel.jpg"[^>]*fetchpriority="high"/.test(html), 'chapel photo loads first');
+
 // Validation.
 assert.deepEqual(validateLetter({firstName: ' Ana ', lastName: 'Diaz', email: 'ANA@Example.com', note: '  Hi\r\n\r\n\r\n\r\nthere  '}).letter, {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', updates: false, note: 'Hi\n\nthere'});
 assert.equal(validateLetter({firstName: '', lastName: 'D', email: 'a@b.co'}).error, 'first_name');

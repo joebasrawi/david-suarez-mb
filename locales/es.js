@@ -80,7 +80,7 @@ Text messages are optional and not required to sign up. Message frequency varies
 Who handles your information|Quién maneja su información
 Sign-ups are passed through a secure form service hosted by Cloudflare and stored with iContact, our email service. They handle your information only to deliver our messages. We don’t sell your information.|Las suscripciones pasan por un servicio de formularios seguro alojado en Cloudflare y se guardan en iContact, nuestro servicio de correo electrónico. Ellos manejan su información solo para entregar nuestros mensajes. No vendemos su información.
 Your browser|Su navegador
-This site saves a few settings in your own browser, such as your language, light or dark display, and whether you closed the sign-up window. They never leave your device.|Este sitio guarda algunas preferencias en su propio navegador, como el idioma, la apariencia clara u oscura y si cerró la ventana de suscripción. Nunca salen de su dispositivo.
+This site saves a few settings in your own browser, such as your language, light or dark display, whether you closed the sign-up window, and your address if you ask My block to remember it. They never leave your device.|Este sitio guarda algunas preferencias en su propio navegador, como el idioma, la apariencia clara u oscura, si cerró la ventana de suscripción y su dirección si le pide a Mi cuadra que la recuerde. Nunca salen de su dispositivo.
 Unsubscribing|Cancelar la suscripción
 Every email has an unsubscribe link. You can also email the office and ask us to remove your information.|Cada correo electrónico incluye un enlace para cancelar la suscripción. También puede escribir a la oficina y pedirnos que eliminemos su información.
 Florida public records|Registros públicos de Florida
@@ -323,6 +323,23 @@ Get alerts|Reciba alertas
 Text MBAlert to 888777|Envíe MBAlert al 888777
 for traffic and emergency alerts. Restrictions can change on short notice. Non-City construction that closes roads, sidewalks or lanes is paused citywide December 10–20.|para recibir alertas de tráfico y emergencias. Las restricciones pueden cambiar con poco aviso. Del 10 al 20 de diciembre se suspenden en toda la ciudad las obras no municipales que cierren calles, aceras o carriles.
 Open full-size street map|Abrir el mapa completo
+Miami Beach G20 traffic guide · Dec 10–16 | Commissioner David Suarez|Guía de tráfico del G20 en Miami Beach · 10–16 de dic. | Comisionado David Suarez
+Miami Beach G20 traffic guide|Guía de tráfico del G20 en Miami Beach
+Last updated|Última actualización
+November 30, 2026|30 de noviembre de 2026
+G20 questions|Preguntas sobre el G20
+When are the G20 road closures in Miami Beach?|¿Cuándo son los cierres de calles del G20 en Miami Beach?
+From Thursday, December 10 through Wednesday, December 16, 2026. The summit itself is at Trump National Doral on December 14–15.|Desde el jueves 10 hasta el miércoles 16 de diciembre de 2026. La cumbre se celebra en Trump National Doral el 14 y 15 de diciembre.
+Which part of Collins Avenue closes?|¿Qué parte de la avenida Collins se cierra?
+The northbound lanes between 44th and 47th streets. Both directions share the southbound lanes, so you can still drive north and south.|Los carriles hacia el norte entre las calles 44 y 47. Ambos sentidos comparten los carriles hacia el sur, así que podrá seguir manejando hacia el norte y hacia el sur.
+Can I park on Collins Avenue during the G20?|¿Puedo estacionar en la avenida Collins durante el G20?
+No. Curbside parking on Collins between 44th and 47th streets and the 46th Street municipal lot (P71) are closed December 10–16.|No. El estacionamiento en la calle en Collins entre las calles 44 y 47 y el estacionamiento municipal de la calle 46 (P71) están cerrados del 10 al 16 de diciembre.
+Is the Beachwalk open during the G20?|¿Está abierto el Beachwalk durante el G20?
+The Beachwalk between 44th and 47th streets is closed December 10–16. Follow signs for the alternate pedestrian path.|El Beachwalk entre las calles 44 y 47 está cerrado del 10 al 16 de diciembre. Siga las señales hacia el camino peatonal alternativo.
+Will trolleys and buses run?|¿Funcionarán los trolleys y autobuses?
+Yes. The free city trolley keeps running, but routes on Collins Avenue, 41st Street and Alton Road may detour.|Sí. El trolley gratuito de la ciudad sigue funcionando, pero las rutas de la avenida Collins, la calle 41 y Alton Road podrían desviarse.
+How do I get G20 traffic alerts?|¿Cómo recibo alertas de tráfico del G20?
+Text MBAlert to 888777 for City traffic and emergency alerts.|Envíe MBAlert al 888777 para recibir alertas de tráfico y emergencias de la Ciudad.
 David Suarez Resident Hub|Portal para residentes de David Suarez
 Collins Avenue from 44th to 47th Street. Red Xs mark the closed northbound lanes. Both arrows are on the southbound side. The P71 parking lot and Beachwalk segment are also closed.|Avenida Collins de la calle 44 a la 47. Las X rojas marcan los carriles cerrados hacia el norte. Ambas flechas están del lado de los carriles hacia el sur. El estacionamiento P71 y el tramo del Beachwalk también están cerrados.
 Your Miami Beach resident guide|Su guía para residentes de Miami Beach
@@ -494,6 +511,100 @@ Mayor & Commission|Alcaldía y Comisión
 City Hall directory|Directorio del Ayuntamiento
 Parks & recreation|Parques y recreación
 Arts & culture|Arte y cultura
+Events|Eventos
+Events & meetings|Eventos y reuniones
+City calendar|Calendario de la Ciudad
+City meetings|Reuniones de la Ciudad
+Community cleanup|Limpieza comunitaria
+Community cleanup · December 19|Limpieza comunitaria · 19 de diciembre
+Filter events|Filtrar eventos
+Dismiss|Descartar
+Right now|Ahora mismo
+City Hall · Commission record|Ayuntamiento · Registro de la comisión
+items passed|puntos aprobados
+split votes|votaciones divididas
+Split votes only|Solo votaciones divididas
+Consent|Consentimiento
+Decisions|Decisiones
+Read the official title|Leer el título oficial
+Split vote|Votación dividida
+Unanimous|Unánime
+Tally not recorded|Conteo no registrado
+What happened|Qué pasó
+Changed during the meeting|Cambios durante la reunión
+Sponsors|Patrocinadores
+Read the extracted minutes|Leer el acta extraída
+Watch the meeting|Ver la reunión
+Back to list|Volver a la lista
+Commission Chamber|Cámara de la Comisión
+Search the site|Buscar en el sitio
+Search votes, agenda items, projects, services…|Buscar votaciones, agenda, proyectos, servicios…
+Search|Buscar
+Try|Pruebe
+Votes|Votaciones
+Agendas|Agenda
+Services|Servicios
+Officials|Funcionarios
+Videos|Videos
+Pages|Páginas
+News|Noticias
+Law change|Cambio de ley
+Zoning change|Cambio de zonificación
+Contract|Contrato
+Bid request|Solicitud de ofertas
+Sent to committee|Enviado a comité
+Item|Punto
+Official title|Título oficial
+How to speak at a meeting|Cómo hablar en una reunión
+Watch on MBTV|Ver en MBTV
+Happening now|En curso ahora
+Watch live|Ver en vivo
+Agenda on the City’s site|Agenda en el sitio de la Ciudad
+Now|Ahora
+Meetings, votes and neighborhood projects, in plain English.|Reuniones, votaciones y proyectos en su vecindario, en lenguaje sencillo.
+David: Yes|David: sí
+David: No|David: no
+Next City Commission meeting|Próxima reunión de la Comisión
+Latest commission votes|Votaciones recientes de la comisión
+All votes|Todas las votaciones
+Full map|Mapa completo
+Calendar|Calendario
+Original videos|Videos originales
+From the City|De la Ciudad
+Resident guide|Guía para residentes
+Get things done|Resuelva sus trámites
+Report an issue|Reportar un problema
+Flooding, potholes, streetlights and code|Inundaciones, baches, alumbrado y código
+What’s up for a vote next|Lo próximo que se vota
+Speak at City Hall|Hable en el Ayuntamiento
+Public comment in person or online|Comentario público en persona o en línea
+3D Info Map|Mapa informativo 3D
+Flood, zoning and building data|Datos de inundación, zonificación y edificios
+Meetings, votes, neighborhood projects and plain-English updates from Commissioner David Suarez, in one place.|Reuniones, votaciones, proyectos en su vecindario y novedades en lenguaje sencillo del comisionado David Suarez, en un solo lugar.
+In session today|En sesión hoy
+Agenda not posted yet|La agenda aún no se ha publicado
+Meeting details|Detalles de la reunión
+View agenda|Ver la agenda
+Checking the City calendar…|Consultando el calendario de la Ciudad…
+Loading recent votes…|Cargando votaciones recientes…
+Loading events…|Cargando eventos…
+days|días
+hours|horas
+sec|seg
+David voted Yes|David votó sí
+David voted No|David votó no
+Dec 10–16|10–16 de dic.
+Hide these updates|Ocultar estos avisos
+Upcoming|Próximos
+Show past events|Mostrar eventos pasados
+Hide past events|Ocultar eventos pasados
+Add to calendar|Agregar al calendario
+Updates from David on what’s happening in Miami Beach.|Novedades de David sobre lo que pasa en Miami Beach.
+An independent resident hub. Official City records remain authoritative.|Un portal independiente para residentes. Los documentos oficiales de la Ciudad prevalecen.
+City listings come from the official City calendar and are not necessarily hosted by David. Listings refresh periodically and may not include every meeting. If a refresh fails, the last validated listings remain available. Check each event’s source for changes.|Los eventos de la Ciudad provienen del calendario oficial y no necesariamente los organiza David. La lista se actualiza periódicamente y puede no incluir todas las reuniones. Si una actualización falla, se mantiene la última lista validada. Consulte la fuente de cada evento por si hay cambios.
+Today|Hoy
+This week|Esta semana
+Later|Más adelante
 `.trim().split('\n').map(line => line.split('|')));
 
 Object.assign(spanish, Object.fromEntries(`
@@ -650,6 +761,206 @@ Commissioner|Comisionado
 Mayor|Alcalde
 Vice Mayor|Vicealcalde
 Next commission meeting|Próxima reunión de la comisión
+My block|Mi cuadra
+Voting record|Historial de votos
+Look up your block|Busque su cuadra
+What’s happening on your block?|¿Qué pasa en su cuadra?
+Flood zone, street height, street work and projects near your address.|Zona de inundación, altura de la calle, obras y proyectos cerca de su dirección.
+Your Miami Beach address|Su dirección en Miami Beach
+Look it up|Buscar
+Type your address. You’ll see how high your street sits, your flood and evacuation zones, and what’s being built nearby.|Escriba su dirección. Verá a qué altura está su calle, sus zonas de inundación y evacuación, y qué se construye cerca.
+For example,|Por ejemplo,
+Street height|Altura de la calle
+Evacuation zone|Zona de evacuación
+New buildings|Edificios nuevos
+See the full example →|Ver el ejemplo completo →
+Every address, by street height|Cada dirección, según la altura de la calle
+Each dot is an address. Pick one to open its block. Heights are above sea level.|Cada punto es una dirección. Elija uno para abrir su cuadra. Las alturas son sobre el nivel del mar.
+City projects nearby|Proyectos cercanos
+New buildings nearby|Edificios nuevos cerca
+Show only streets|Mostrar solo calles
+at any height|a cualquier altura
+6 ft+|6 pies o más
+1 ft|1 pie
+Open this block|Abrir esta cuadra
+No height on file|Sin altura registrada
+Back to the city map|Volver al mapa de la ciudad
+Matching addresses|Direcciones que coinciden
+The lookup runs in your browser. We don’t receive or keep your address.|La búsqueda se hace en su navegador. No recibimos ni guardamos su dirección.
+This lookup needs JavaScript.|Esta búsqueda necesita JavaScript.
+Type a house number and street, like 1205 Meridian Ave.|Escriba el número y la calle, por ejemplo 1205 Meridian Ave.
+Start with the house number, like 1205 Meridian Ave.|Empiece con el número, por ejemplo 1205 Meridian Ave.
+No match in Miami Beach. Check the number and street name.|No hay coincidencias en Miami Beach. Revise el número y el nombre de la calle.
+The address list didn’t load. Check your connection and try again.|La lista de direcciones no cargó. Revise su conexión e inténtelo de nuevo.
+Remember on this device|Recordar en este dispositivo
+Forget this address|Olvidar esta dirección
+Street height and today’s tide|Altura de la calle y marea de hoy
+Checking the tide gauge…|Consultando el mareógrafo…
+street height above sea level*|altura de la calle sobre el nivel del mar*
+Street height and tide data aren’t available right now.|Los datos de altura y marea no están disponibles en este momento.
+We don’t have a reliable street height for this address.|No tenemos una altura confiable de la calle para esta dirección.
+The tide gauge isn’t answering. Try again later.|El mareógrafo no responde. Inténtelo más tarde.
+Heavy rain, storms and water pushing up through drains can flood a street that sits above the tide.|La lluvia fuerte, las tormentas y el agua que sube por los desagües pueden inundar una calle que está por encima de la marea.
+*Feet above NAVD88, the zero line surveyors use.|*Pies sobre NAVD88, el nivel cero que usan los topógrafos.
+Tides from|Mareas de
+NOAA, Virginia Key|NOAA, Virginia Key
+Map of the area|Mapa de la zona
+Your block|Su cuadra
+Street work|Obras en la calle
+City project|Proyecto municipal
+New building|Edificio nuevo
+What applies here|Qué se aplica aquí
+Flood zone|Zona de inundación
+High risk|Riesgo alto
+Moderate risk|Riesgo moderado
+Lower risk|Riesgo menor
+Hurricane evacuation|Evacuación por huracán
+Confirm your zone with the County ↗|Confirme su zona con el Condado ↗
+Zoning|Zonificación
+Historic district|Distrito histórico
+The Historic Preservation Board reviews demolition and most changes you can see from outside.|La Junta de Preservación Histórica revisa las demoliciones y la mayoría de los cambios visibles desde afuera.
+Outside FEMA’s high-risk area, but inside the 1-in-500-year flood area. Flooding can still happen.|Fuera de la zona de alto riesgo de FEMA, pero dentro de la zona de inundación de 1 en 500 años. Aun así puede haber inundaciones.
+FEMA maps this as an area of minimal flood hazard. Flooding can still happen.|FEMA clasifica esta zona como de riesgo mínimo de inundación. Aun así puede haber inundaciones.
+FEMA maps this area as flooding in a 1-in-100-year flood.|Según el mapa de FEMA, esta zona se inunda en una inundación de 1 en 100 años.
+Federally backed mortgages require flood insurance for buildings in this zone.|Las hipotecas con respaldo federal exigen seguro contra inundaciones para los edificios en esta zona.
+Federal rules don’t require flood insurance here, but a lender or Citizens may.|Las normas federales no exigen seguro contra inundaciones aquí, pero un prestamista o Citizens puede exigirlo.
+Single-family residential|Residencial unifamiliar
+Townhome residential|Residencial de casas adosadas
+Residential multifamily, low intensity|Residencial multifamiliar, baja intensidad
+Residential multifamily, medium intensity|Residencial multifamiliar, intensidad media
+Residential multifamily, high intensity|Residencial multifamiliar, alta intensidad
+Multifamily, planned residential|Multifamiliar, desarrollo residencial planificado
+Residential mixed use|Residencial de uso mixto
+Residential, medium-low density|Residencial, densidad media-baja
+Residential, medium density|Residencial, densidad media
+Residential, medium-high density|Residencial, densidad media-alta
+Residential, high density|Residencial, densidad alta
+Commercial, limited mixed use|Comercial, uso mixto limitado
+Commercial, general mixed use|Comercial, uso mixto general
+Commercial, intensive mixed use|Comercial, uso mixto intensivo
+Commercial, intensive phased bayside|Comercial intensivo por fases, frente a la bahía
+Residential office|Residencial y oficinas
+Commercial, low intensity|Comercial, baja intensidad
+Commercial, medium intensity|Comercial, intensidad media
+Commercial, high intensity|Comercial, alta intensidad
+North Beach Town Center core|Núcleo del centro de North Beach
+North Beach Town Center mixed use|Uso mixto del centro de North Beach
+North Beach Town Center|Centro de North Beach
+Mixed use entertainment|Uso mixto y entretenimiento
+Civic and government use|Uso cívico y gubernamental
+Convention Center|Centro de Convenciones
+Hospital|Hospital
+Urban light industrial|Industria ligera urbana
+Golf course|Campo de golf
+Waterway|Canal
+Marine recreational|Recreación marina
+Special public facilities, educational|Instalaciones públicas especiales, educación
+Recreation and open space|Recreación y espacios abiertos
+Public facility|Instalación pública
+Parking|Estacionamiento
+Within a quarter mile|A menos de un cuarto de milla
+The short-term rental count didn’t load.|La cantidad de alquileres a corto plazo no cargó.
+This list didn’t load. Refresh the page to try again.|Esta lista no cargó. Actualice la página para intentarlo de nuevo.
+City Hall records didn’t load. Refresh the page to try again.|Los registros municipales no cargaron. Actualice la página para intentarlo de nuevo.
+We don’t have that exact address. Did you mean one of these?|No tenemos esa dirección exacta. ¿Quiso decir una de estas?
+More than one address fits. Pick yours.|Hay más de una dirección que coincide. Elija la suya.
+That looks like an address outside Miami Beach. This page only covers Miami Beach.|Parece una dirección fuera de Miami Beach. Esta página solo cubre Miami Beach.
+The map pictures come from OpenStreetMap, which can see the area you’re looking at but not the address you typed. “Remember on this device” saves the address in this browser only.|Las imágenes del mapa vienen de OpenStreetMap, que puede ver la zona que usted mira, pero no la dirección que escribió. «Recordar en este dispositivo» guarda la dirección solo en este navegador.
+Sponsored, all 2026 items|Patrocinados, todos los asuntos de 2026
+Absent, recused or abstained|Ausente, recusado o abstenido
+Abstained|Abstenido
+Sponsored items are counted across everything on the 2026 agendas, including consent items.|Los asuntos patrocinados se cuentan en todas las agendas de 2026, incluidas las de consentimiento.
+Swipe the table sideways to see everyone.|Deslice la tabla hacia los lados para ver a todos.
+Looking around your block…|Buscando alrededor de su cuadra…
+Street work permits|Permisos de obras en la calle
+New and bigger buildings|Edificios nuevos y ampliados
+No current street or lane permits nearby.|No hay permisos vigentes de calles o carriles cerca.
+No City projects mapped nearby.|No hay proyectos municipales en el mapa cerca.
+No major building applications nearby.|No hay solicitudes de edificios grandes cerca.
+Underground Utilities|Servicios subterráneos
+Local Street Closure|Cierre de calle local
+Crane Set-up in ROW|Grúa en la vía pública
+No end date listed|Sin fecha de finalización
+Live Local Act|Ley Live Local
+On your block|En su cuadra
+Free trolley|Trolley gratis
+See it all on the 3D map →|Verlo todo en el mapa 3D →
+On record at City Hall|En los registros del gobierno municipal
+Search all decisions →|Buscar todas las decisiones →
+Something wrong on your block?|¿Algún problema en su cuadra?
+Report it to the City first so there’s a record. Then tell David.|Repórtelo primero a la Ciudad para que quede constancia. Luego avísele a David.
+Report it to the City →|Reportarlo a la Ciudad →
+Email David|Escribir a David
+The map didn’t load. The lists still work.|El mapa no cargó. Las listas siguen funcionando.
+City Hall · Mayor & commission|Gobierno municipal · Alcalde y comisión
+Seven people decide. See who they are and how each one voted this year.|Siete personas deciden. Vea quiénes son y cómo votó cada una este año.
+How they voted|Cómo votaron
+Loading the voting record…|Cargando el historial de votos…
+All decisions →|Todas las decisiones →
+How this is counted|Cómo se cuenta
+City profile ↗|Perfil oficial ↗
+Show everyone|Mostrar a todos
+Voted yes|Votó sí
+Voted no|Votó no
+Only no vote|Único voto en contra
+How often they voted the same way when the vote was split|Con qué frecuencia votaron igual cuando el voto fue dividido
+Absent|Ausente
+Recused|Recusado
+Not recorded|Sin registro
+Votes that were not unanimous|Votos que no fueron unánimes
+A vote shows a position on one motion. It doesn’t show the reasons, so open the item to read the full record.|Un voto muestra una posición sobre una moción. No muestra las razones, así que abra el asunto para leer el registro completo.
+City Clerk meeting records|Registros de reuniones de la Secretaría Municipal
+The next date isn’t on the City calendar yet.|La próxima fecha aún no está en el calendario de la Ciudad.
+See that agenda|Ver esa agenda
+Rip Current Statement|Aviso de corrientes de resaca
+Coastal Flood Statement|Aviso de inundación costera
+Coastal Flood Advisory|Advertencia de inundación costera
+Coastal Flood Warning|Alerta de inundación costera
+Flood Watch|Vigilancia de inundación
+Flood Advisory|Advertencia de inundación
+Flood Warning|Alerta de inundación
+Flash Flood Warning|Alerta de inundación repentina
+Wind Advisory|Advertencia de viento
+Heat Advisory|Advertencia de calor
+Tropical Storm Watch|Vigilancia de tormenta tropical
+Tropical Storm Warning|Alerta de tormenta tropical
+Hurricane Watch|Vigilancia de huracán
+Hurricane Warning|Alerta de huracán
+Severe Thunderstorm Warning|Alerta de tormenta severa
+Tornado Warning|Alerta de tornado
+Tornado Watch|Vigilancia de tornado
+404 · Page not found|404 · Página no encontrada
+Search for it, pick a section below, or go back to the|Búsquela, elija una sección abajo o vuelva a la
+See recorded votes →|Ver votos registrados →
+Explore all projects →|Ver todos los proyectos →
+Open the 3D Info Map →|Abrir el mapa 3D →
+Watch video →|Ver video →
+Resident hub · Search|Centro de residentes · Búsqueda
+Votes, agenda items, projects, services, events, videos and news in one place.|Votos, puntos de agenda, proyectos, servicios, eventos, videos y noticias en un solo lugar.
+Try a street, neighborhood or topic|Pruebe una calle, un vecindario o un tema
+Or browse|O explore
+City Hall · Commission agenda|Ayuntamiento · Agenda de la comisión
+agenda items|puntos de la agenda
+David’s items|puntos de David
+public hearings|audiencias públicas
+sections|secciones
+The commission meets today.|La comisión se reúne hoy.
+Its agenda isn’t in this reader yet, so you’re seeing the last meeting.|Su agenda aún no está en este lector, así que ve la última reunión.
+You’re seeing the last meeting.|Está viendo la última reunión.
+Meeting notice ↗|Aviso de la reunión ↗
+Items|Puntos
+On the agenda|En la agenda
+Scheduled for the commission to consider. Nothing has been decided yet.|Programado para que la comisión lo considere. Aún no se ha decidido nada.
+This item was on the agenda. Outcomes appear on Decisions & votes once the minutes are approved.|Este punto estuvo en la agenda. Los resultados aparecen en Decisiones y votos cuando se aprueban las actas.
+Sponsor|Patrocinador
+Official agenda|Agenda oficial
+How to speak or attend|Cómo hablar o asistir
+See the decision|Ver la decisión
+Source details|Detalles de la fuente
+Profile ↗|Perfil ↗
+Agenda summary|Resumen de la agenda
+Commission meeting today|Reunión de la comisión hoy
+The agenda is on the meeting notice.|La agenda está en el aviso de la reunión.
 Read the agenda|Leer la agenda
 Official meeting packet|Expediente oficial de la reunión
 All day|Todo el día
@@ -749,6 +1060,9 @@ Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. I
 Keep me updated about the chapel.|Manténganme al tanto sobre la capilla.
 Thank you! Your letter is saved and will be sent to Church leaders within a day.|¡Gracias! Su carta está guardada y se enviará a los líderes de la Iglesia en el transcurso de un día.
 Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
+One more thing: send this page to friends and family so they can write too.|Una cosa más: envíe esta página a sus amigos y familiares para que ellos también puedan escribir.
+Share this page|Compartir esta página
+I just wrote to Church leaders to save the Miami Beach chapel. It takes a minute.|Acabo de escribir a los líderes de la Iglesia para salvar la capilla de Miami Beach. Toma un minuto.
 Letters about the chapel|Cartas sobre la capilla
 Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
 When you send a letter from the Save the Miami Beach chapel page, we send your name, email address and note to the Church leaders it’s addressed to, through Resend, our email service. Their replies go to you. We keep a record of each letter (your name, email address, note and the date) so we can count them, and so the same person can’t send twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. We only email you about the chapel if you check “Keep me updated about the chapel”, and every email has an unsubscribe link.|Cuando envía una carta desde la página Salvemos la capilla de Miami Beach, enviamos su nombre, correo electrónico y nota a los líderes de la Iglesia a quienes va dirigida, a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos un registro de cada carta (su nombre, correo electrónico, nota y la fecha) para contarlas y para que la misma persona no envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Solo le escribimos sobre la capilla si marca “Manténganme al tanto sobre la capilla”, y cada correo tiene un enlace para darse de baja.

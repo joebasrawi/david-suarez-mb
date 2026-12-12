@@ -1,0 +1,629 @@
+{
+  "generatedAt": "2026-12-12T01:48:38.824Z",
+  "source": {
+    "label": "City of Miami Beach PrimeGov approved minutes",
+    "url": "https://miamibeachfl.primegov.com/public/portal",
+    "note": "Meeting outcomes, motions, roll-call votes, consent status, and amendments are extracted from official approved minutes. Pending meetings remain clearly labeled until minutes are published."
+  },
+  "coverage": {
+    "startDate": "2026-01-01",
+    "throughDate": "2026-11-30",
+    "meetingCount": 16,
+    "publishedMinutesCount": 14,
+    "pendingMinutesCount": 2
+  },
+  "through": "2026-11-16",
+  "separate": 276,
+  "consent": 396,
+  "skipped": 3,
+  "unlisted": 26,
+  "members": {
+    "steven-meiner": {
+      "yes": 272,
+      "no": 4,
+      "absent": 0,
+      "recused": 0,
+      "sponsored": 165,
+      "with": {
+        "tanya-bhatt": [
+          13,
+          22
+        ],
+        "laura-dominguez": [
+          16,
+          22
+        ],
+        "alex-fernandez": [
+          19,
+          22
+        ],
+        "joseph-magazine": [
+          17,
+          22
+        ],
+        "monica-matteo-salinas": [
+          15,
+          22
+        ],
+        "david-suarez": [
+          10,
+          22
+        ]
+      }
+    },
+    "monica-matteo-salinas": {
+      "yes": 271,
+      "no": 5,
+      "absent": 0,
+      "recused": 0,
+      "sponsored": 263,
+      "with": {
+        "steven-meiner": [
+          15,
+          22
+        ],
+        "tanya-bhatt": [
+          18,
+          22
+        ],
+        "laura-dominguez": [
+          17,
+          22
+        ],
+        "alex-fernandez": [
+          14,
+          22
+        ],
+        "joseph-magazine": [
+          16,
+          22
+        ],
+        "david-suarez": [
+          5,
+          22
+        ]
+      }
+    },
+    "laura-dominguez": {
+      "yes": 271,
+      "no": 4,
+      "absent": 0,
+      "recused": 1,
+      "sponsored": 283,
+      "with": {
+        "steven-meiner": [
+          16,
+          22
+        ],
+        "tanya-bhatt": [
+          19,
+          22
+        ],
+        "alex-fernandez": [
+          15,
+          22
+        ],
+        "joseph-magazine": [
+          15,
+          22
+        ],
+        "monica-matteo-salinas": [
+          17,
+          22
+        ],
+        "david-suarez": [
+          6,
+          22
+        ]
+      }
+    },
+    "alex-fernandez": {
+      "yes": 266,
+      "no": 3,
+      "absent": 5,
+      "recused": 2,
+      "sponsored": 426,
+      "with": {
+        "steven-meiner": [
+          19,
+          22
+        ],
+        "tanya-bhatt": [
+          12,
+          22
+        ],
+        "laura-dominguez": [
+          15,
+          22
+        ],
+        "joseph-magazine": [
+          18,
+          22
+        ],
+        "monica-matteo-salinas": [
+          14,
+          22
+        ],
+        "david-suarez": [
+          11,
+          22
+        ]
+      }
+    },
+    "tanya-bhatt": {
+      "yes": 269,
+      "no": 7,
+      "absent": 0,
+      "recused": 0,
+      "sponsored": 350,
+      "with": {
+        "steven-meiner": [
+          13,
+          22
+        ],
+        "laura-dominguez": [
+          19,
+          22
+        ],
+        "alex-fernandez": [
+          12,
+          22
+        ],
+        "joseph-magazine": [
+          14,
+          22
+        ],
+        "monica-matteo-salinas": [
+          18,
+          22
+        ],
+        "david-suarez": [
+          3,
+          22
+        ]
+      }
+    },
+    "david-suarez": {
+      "yes": 259,
+      "no": 12,
+      "absent": 5,
+      "recused": 0,
+      "sponsored": 231,
+      "with": {
+        "steven-meiner": [
+          10,
+          22
+        ],
+        "tanya-bhatt": [
+          3,
+          22
+        ],
+        "laura-dominguez": [
+          6,
+          22
+        ],
+        "alex-fernandez": [
+          11,
+          22
+        ],
+        "joseph-magazine": [
+          9,
+          22
+        ],
+        "monica-matteo-salinas": [
+          5,
+          22
+        ]
+      }
+    },
+    "joseph-magazine": {
+      "yes": 271,
+      "no": 5,
+      "absent": 0,
+      "recused": 0,
+      "sponsored": 194,
+      "with": {
+        "steven-meiner": [
+          17,
+          22
+        ],
+        "tanya-bhatt": [
+          14,
+          22
+        ],
+        "laura-dominguez": [
+          15,
+          22
+        ],
+        "alex-fernandez": [
+          18,
+          22
+        ],
+        "monica-matteo-salinas": [
+          16,
+          22
+        ],
+        "david-suarez": [
+          9,
+          22
+        ]
+      }
+    }
+  },
+  "splits": [
+    {
+      "id": "2026-10-14-r5-a",
+      "date": "2026-10-14",
+      "number": "R5 A",
+      "title": "Grants authority to the City Manager or their designee to implement additional pass-through adjustments to water user rates under certain circumstances and to determine applicable…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-10-14-r5-ai",
+      "date": "2026-10-14",
+      "number": "R5 AI",
+      "title": "RM-3 architectural district - LDR amendment",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-09-10-c7-ap",
+      "date": "2026-09-10",
+      "number": "C7 AP",
+      "title": "Authorizes the City Manager to negotiate an agreement with amplify marketing Inc. allowing the installation of signage and other materials on concession equipment on the…",
+      "outcome": "Passed",
+      "tally": "4-3",
+      "votes": {
+        "steven-meiner": "No",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "No",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-09-10-c7-bj",
+      "date": "2026-09-10",
+      "number": "C7 BJ",
+      "title": "Directs the city to collaborate with the hugul event producers and the national hotel to prepare and transmit a formal request to Art Basel seeking authorization for the proposed…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-09-10-r5-d",
+      "date": "2026-09-10",
+      "number": "R5 D",
+      "title": "Grants authority to the City Manager or their designee to implement additional pass-through adjustments to water user rates under certain circumstances and to determine applicable…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-09-10-r5-e",
+      "date": "2026-09-10",
+      "number": "R5 E",
+      "title": "Alton city center overlay – comprehensive plan amendment",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-09-10-r5-f",
+      "date": "2026-09-10",
+      "number": "R5 F",
+      "title": "Alton city center overlay – LDR amendments",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-07-22-c7-c",
+      "date": "2026-07-22",
+      "number": "C7 C",
+      "title": "Approves an increase to the consultant service order issued pursuant to the professional services agreement between the city and hml public outreach LLC, for additional public…",
+      "outcome": "Passed",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "No",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-07-22-r5-g",
+      "date": "2026-07-22",
+      "number": "R5 G",
+      "title": "Changes the city code on animals",
+      "outcome": "Passed",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "No",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-07-22-r7-b",
+      "date": "2026-07-22",
+      "number": "R7 B",
+      "title": "Calls for a November 3, 2026 City of Miami Beach special election, for the purpose of submitting to the electorate of the City of Miami Beach a question asking whether city shall…",
+      "outcome": "Failed",
+      "tally": "3-4",
+      "votes": {
+        "steven-meiner": "No",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "No",
+        "joseph-magazine": "No",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-07-22-r7-c",
+      "date": "2026-07-22",
+      "number": "R7 C",
+      "title": "Calls for a November 3, 2026 City of Miami Beach special election, for the purpose of submitting to the electorate of the City of Miami Beach a question asking whether city shall…",
+      "outcome": "Failed",
+      "tally": "2-5",
+      "votes": {
+        "steven-meiner": "No",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "No",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "No",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-07-22-r7-h",
+      "date": "2026-07-22",
+      "number": "R7 H",
+      "title": "Approves following second reading, as authorized under section 1.03 of the city charter and section 82-37 of the city code, a first amendment to the agreement of lease dated…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-07-22-r7-i",
+      "date": "2026-07-22",
+      "number": "R7 I",
+      "title": "Calls for a November 3, 2026, special election, for the purpose of submitting to the electorate of the City of Miami Beach a ballot question asking whether the city should amend…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-06-24-c7-ag",
+      "date": "2026-06-24",
+      "number": "C7 AG",
+      "title": "Directs the city to create a public City of Miami Beach employee salary portal to include a five-year salary history for each employee for transparency and good governance",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-06-24-r9-ai",
+      "date": "2026-06-24",
+      "number": "R9 AI",
+      "title": "Elimination of red-light camera citations and notices of violation issued for right turns on red",
+      "outcome": "Other action",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-05-20-c7-ai",
+      "date": "2026-05-20",
+      "number": "C7 AI",
+      "title": "Reintroduces a moratorium on the adoption of any ordinance to increase water, sewer, and stormwater rates; said moratorium to remain in effect until the earliest to occur of the…",
+      "outcome": "Passed",
+      "tally": "4-3",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "No",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-05-20-r5-i",
+      "date": "2026-05-20",
+      "number": "R5 I",
+      "title": "Changes the city code on animals",
+      "outcome": "Passed",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "No",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-05-20-r9-e",
+      "date": "2026-05-20",
+      "number": "R9 E",
+      "title": "City Commission file no. 2025-00001 appeal, filed by onur s. Gunday, of an order of the Miami Beach design review board dated October 22, 2025, for DRB file no. 25-1104, approving…",
+      "outcome": "Other action",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "No",
+        "joseph-magazine": "No",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-04-22-r5-ae",
+      "date": "2026-04-22",
+      "number": "R5 AE",
+      "title": "Distance separation exemption for tobacco and vape uses in North Beach",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "No",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-04-22-r9-e",
+      "date": "2026-04-22",
+      "number": "R9 E",
+      "title": "City Commission file no. 2025-00001 appeal, filed by onur s. Gunday, of an order of the Miami Beach design review board dated October 22, 2025, for DRB file no. 25-1104, approving…",
+      "outcome": "Deferred",
+      "tally": "4-3",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "No",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-03-18-r7-a",
+      "date": "2026-03-18",
+      "number": "R7 A",
+      "title": "Follows a duly noticed public hearing pursuant to chapter 2, article xiii of the resiliency code, approving a certificate of appropriateness for the total demolition of the…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "No",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-02-25-r7-i",
+      "date": "2026-02-25",
+      "number": "R7 I",
+      "title": "Reinstates the grant agreement and all related grant disbursements between the city and oolite arts Inc., formerly known as south Florida art center, Inc., and lifting the pause…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    }
+  ]
+}
