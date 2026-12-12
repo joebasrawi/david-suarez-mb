@@ -108,7 +108,7 @@ areaPickers.forEach(sel => rememberArea(document.querySelector(sel)));
 
 // Site-wide search: a button in the header (and ⌘K / Ctrl+K or "/") opens one box that finds
 // pages, services, officials, agenda items, votes, projects, events, videos and news.
-const SEARCH_KINDS = ['Page', 'Service', 'Official', 'Agenda', 'Vote', 'Project', 'Event', 'Video', 'News'];
+const SEARCH_KINDS = ['Page', 'Service', 'Official', 'Agenda', 'Vote', 'Project', 'Event', 'Email', 'Video', 'News'];
 let searchIndex = null, searchDialog = null;
 const fold = text => String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 async function loadSearch() {

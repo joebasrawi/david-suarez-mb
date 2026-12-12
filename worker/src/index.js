@@ -229,10 +229,44 @@ async function exportLetters(request, env) {
   }});
 }
 
+// Every email already sent from the folder, for the archive at davidsuarezmb.com/emails/. Read-only, and drafts stay out.
+// The daily site refresh calls it with the EMAILS_TOKEN secret.
+async function exportEmails(request, env, fetchImpl) {
+  const given = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+  if (!env.EMAILS_TOKEN || await sha256(given) !== await sha256(env.EMAILS_TOKEN)) return reply(404, {ok: false, error: 'not_found'}, '');
+  const base = `https://app.icontact.com/icp/a/${env.ICONTACT_ACCOUNT_ID}/c/${env.ICONTACT_FOLDER_ID}`;
+  const headers = {'Accept': 'application/json', 'Content-Type': 'application/json', 'API-Version': '2.2', 'API-AppId': env.ICONTACT_APP_ID, 'API-Username': env.ICONTACT_USERNAME, 'API-Password': env.ICONTACT_PASSWORD};
+  const all = async name => {
+    const rows = [];
+    for (let page = 0; page < 20; page++) {
+      const response = await fetchImpl(`${base}/${name}?limit=100&offset=${rows.length}`, {headers});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !Array.isArray(data[name])) throw new Error(`iContact ${name} ${response.status}`);
+      rows.push(...data[name]);
+      if (!data[name].length || rows.length >= Number(data.total)) return rows;
+    }
+    throw new Error(`iContact ${name}: more pages than expected`);
+  };
+  const pick = (row, keys) => Object.fromEntries(keys.map(key => [key, row[key]]));
+  try {
+    const sends = (await all('sends')).filter(send => ['released', 'unknown'].includes(send.status) && Number(send.recipientCount) > 0);
+    const sent = new Set(sends.map(send => String(send.messageId)));
+    const messages = (await all('messages')).filter(message => sent.has(String(message.messageId)));
+    return reply(200, {
+      messages: messages.map(message => pick(message, ['messageId', 'subject', 'htmlBody'])),
+      sends: sends.map(send => pick(send, ['messageId', 'status', 'releasedTime', 'scheduledTime', 'recipientCount', 'includeListIds'])),
+    }, '');
+  } catch (failure) {
+    console.error(failure);
+    return reply(502, {ok: false, error: 'upstream'}, '');
+  }
+}
+
 export async function handle(request, env, fetchImpl = fetch) {
   const origin = allowedOrigin(request, env);
   const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
   if (path === '/letters.csv' && request.method === 'GET') return exportLetters(request, env);
+  if (path === '/emails' && request.method === 'GET') return exportEmails(request, env, fetchImpl);
   if (request.method === 'OPTIONS') {
     if (!origin) console.warn('refused preflight origin', JSON.stringify(request.headers.get('Origin')), path);
     return reply(origin ? 204 : 403, {}, origin);

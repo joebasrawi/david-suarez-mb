@@ -38,6 +38,9 @@ export function translate(value) {
   return value.replace(value.trim(), dated);
 }
 const patterns = [
+  [/^([\d,]+) emails$/, '$1 correos'],
+  [/^Every email David has sent to residents since (.+), in his own words\.$/, (_, when) => `Todos los correos que David ha enviado a los residentes desde ${new Date('1 ' + when).toLocaleDateString('es-US', {month: 'long', year: 'numeric'})}, en sus propias palabras.`],
+  [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})$/, (_, month, day) => `${day} ${({Jan: 'ene', Apr: 'abr', Aug: 'ago', Dec: 'dic'})[month] || month.toLowerCase()}`],
   [/^lower than ([\d.]+) ft$/, 'a menos de $1 pies'],
   [/^([\d,]+) addresses with a measured street height\.$/, '$1 direcciones con altura de la calle medida.'],
   [/^([\d,]+) of ([\d,]+) addresses sit on a street lower than ([\d.]+) ft\.$/, '$1 de $2 direcciones están en una calle a menos de $3 pies.'],
@@ -186,7 +189,8 @@ window.suarezLocale = locale;
 // Carry the choice through links even when browser storage is disabled.
 document.addEventListener('click', event => {
   const anchor = event.target.closest('a[href]');
-  if (!anchor) return;
+  // A link with hreflang picks its own language.
+  if (!anchor || anchor.hreflang) return;
   const url = new URL(anchor.href);
   if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
   url.searchParams.set('lang', language);

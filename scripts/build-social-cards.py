@@ -30,6 +30,7 @@ PAGES = {
     'commission-actions': dict(kicker='City Hall', headline='What the commission *decided*'),
     'commission-agenda': dict(kicker='City Hall', headline='The next commission *agenda*'),
     'commission': dict(kicker='City Hall', headline='Your mayor & *commission*'),
+    'emails': dict(kicker='David Suarez', headline='Emails from *David*'),
     'events': dict(kicker='Miami Beach', headline='Events & *meetings*'),
     'legislation': dict(kicker='City Hall', headline='Ordinances & *resolutions*'),
     'map': dict(kicker='3D map', headline='Miami Beach *info map*'),
@@ -267,6 +268,9 @@ def main():
             else:
                 fallback = re.split(r' [|·] ', title)[0]
                 spec = {'kicker': 'Miami Beach', 'headline': fallback, **PAGES.get(route, {})}
+                if route.startswith('emails/'):
+                    sent = re.search(r'class="mail-date"><time[^>]*>\w+, ([^<]+)', page)
+                    spec.update(kicker='Email from David', date_line=sent.group(1))
                 spec.setdefault('sub', shorten(description, 110))
                 spec.setdefault('alt', plain(spec['headline'].replace('*', '')) + ' · davidsuarezmb.com')
             alt = spec.pop('alt')

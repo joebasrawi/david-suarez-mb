@@ -1,4 +1,4 @@
-import {json,escape as e,date,recordTitle,matches,sourceLink,newsExcerpt,commissionStatus,plainItem,searchSite,SEARCH_GROUPS} from './shared.js?v=403a9a0cde';
+import {json,escape as e,date,recordTitle,matches,sourceLink,newsExcerpt,commissionStatus,plainItem,searchSite,SEARCH_GROUPS} from './shared.js?v=583965785a';
 const page = document.body.dataset.page;
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
