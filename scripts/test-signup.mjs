@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -34,7 +35,7 @@ assert.ok(home.includes("section.querySelector('form').cloneNode(true)"), 'popup
 assert.ok(spanish['Close'], 'Spanish for the close button');
 
 // Every page with the main menu has the Stay informed link, pointing at the homepage section.
-const pages = execFileSync('git', ['ls-files', '*.html'], {cwd: new URL('.', root)}).toString().trim().split('\n');
+const pages = execFileSync('git', ['ls-files', '*.html'], {cwd: new URL('.', root)}).toString().trim().split('\n').filter(page => existsSync(new URL(page, root)));
 for (const page of pages) {
   const text = await read(page);
   if (!text.includes('id="hub-nav"')) continue;

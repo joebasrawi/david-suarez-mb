@@ -216,7 +216,7 @@ def render(blocks):
             pictures.append({'name': name, 'width': w, 'height': h})
             # iContact sets photo rows in narrow columns; here they become a gallery.
             narrow = 0 < p['width'] < 260 and h > 60
-            small = '' if narrow else f' style="max-width:{p["width"]}px"' if 0 < p['width'] < 380 else ''
+            small = '' if narrow else f' style="max-width:min(100%,{p["width"]}px)"' if 0 < p['width'] < 380 else ''
             tag = f'<img src="{{base}}assets/emails/{name}" alt="{html.escape(p["alt"], quote=True)}" width="{w}" height="{h}" loading="lazy" decoding="async"{small}>'
             figure = '<figure>' + ((p['link'] or (f'<a href="{{base}}assets/emails/{name}">' if narrow else '')) + tag + ('</a>' if p['link'] or narrow else '')) + '</figure>'
             out.append(('gallery', figure) if narrow else figure)
@@ -229,7 +229,7 @@ def render(blocks):
         if not is_row:
             parts += run
         elif len(run) == 1:
-            parts.append(run[0][1].replace('<img ', '<img style="max-width:420px" '))
+            parts.append(run[0][1].replace('<img ', '<img style="max-width:min(100%,420px)" '))
         else:
             parts.append('<div class="mail-gallery">' + ''.join(figure for _, figure in run) + '</div>')
     return '\n'.join(parts), pictures
