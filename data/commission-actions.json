@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:21:08.282Z",
+  "generatedAt": "2026-12-12T01:48:38.633Z",
   "timezone": "America/New_York",
   "coverage": {
     "startDate": "2026-01-01",
@@ -10,7 +10,7 @@
   },
   "source": {
     "label": "City of Miami Beach PrimeGov approved minutes",
-    "url": "https://miamibeachfl.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026",
+    "url": "https://miamibeachfl.primegov.com/public/portal",
     "note": "Meeting outcomes, motions, roll-call votes, consent status, and amendments are extracted from official approved minutes. Pending meetings remain clearly labeled until minutes are published."
   },
   "meetings": [
@@ -754,7 +754,7 @@
       "title": "REFERRAL TO THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE TO DISCUSS THE FEASIBILITY, FINANCIAL IMPLICATIONS, AND EXPECTED OUTCOMES REGARDING THE POTENTIAL ESTABLISHMENT OF A MOUNTED (HORSE) POLICE PATROL.",
       "outcome": "Referred",
       "action": "The Item was dually referred to the Finance and Economic Resiliency Committee and the Public Safety and Neighborhood Quality of Life Committee. The Item was separated from the Consent Agenda by Commissioner Fernandez. The Item was dually referred by acclamation to the Finance and Economic Resiliency Committee and the Public Safety and Neighborhood Quality of Life Committee. Jason Greene and Mark Taxis to place on the respective Committee Agendas Pending List. Chief Wayne Jones to handle.",
-      "voteSummary": "",
+      "voteSummary": "7-0",
       "voteType": "Separate vote",
       "consentPlacement": "Listed on consent agenda",
       "voteBasis": "Item-specific vote extracted from the minutes.",
@@ -10688,7 +10688,7 @@
       "title": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, RECOGNIZING AND COMMENDING SUNSET PADEL FOR ITS GENEROUS CONTRIBUTIONS AND COMMUNITY LEADERSHIP IN HOSTING A FUNDRAISING EVENT IN HONOR OF MIAMI BEACH POLICE DEPARTMENT SERGEANT DAVID CAJUSO; AND DIRECTING THE CITY CLERK TO TRANSMIT A CERTIFIED COPY OF THIS RESOLUTION TO REPRESENTATIVES OF SUNSET PADEL.",
       "outcome": "Passed",
       "action": "Resolution 2026-34156 was adopted by acclamation. Chief Wayne Jones to handle.",
-      "voteSummary": "",
+      "voteSummary": "7-0",
       "voteType": "Separate vote",
       "consentPlacement": "Regular agenda",
       "voteBasis": "Item-specific vote extracted from the minutes.",
@@ -15813,6 +15813,14 @@
         {
           "member": "Commissioner Joseph Magazine",
           "vote": "Yes"
+        },
+        {
+          "member": "Vice-Mayor Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Yes"
         }
       ],
       "voteBlockCount": 1,
@@ -18477,6 +18485,26 @@
         },
         {
           "member": "Commissioner Tanya K. Bhatt",
+          "vote": "Yes"
+        },
+        {
+          "member": "Vice-Mayor Laura Dominguez",
+          "vote": "Recused"
+        },
+        {
+          "member": "Commissioner Alex Fernandez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
           "vote": "Yes"
         }
       ],
@@ -24282,13 +24310,42 @@
       "itemNumber": "C4 T",
       "title": "REFERRAL TO THE FINANCE AND ECONOMIC RESILIENCY COMMITTEE TO DISCUSS FUNDING CRITICAL RESILIENCY AND NEIGHBORHOOD INFRASTRUCTURE THROUGH DEDICATED CAPITAL MILLAGE AND REDUCING RELIANCE ON WATER AND SEWER RATE INCREASES.",
       "outcome": "Referred",
-      "action": "The Item was referred to the Finance and Economic Resiliency Committee. The Item was heard with C7 AI. See the action and comments with C7 AI. The Addendum Item was approved by the Mayor for inclusion on the agenda. Commissioner Suarez moved to refer the Item to the Finance and Economic Resiliency Committee; seconded by Commissioner Fernandez. Vote: 7-0. C4 T VOTES:",
+      "action": "The Item was referred to the Finance and Economic Resiliency Committee. The Item was heard with C7 AI. See the action and comments with C7 AI. The Addendum Item was approved by the Mayor for inclusion on the agenda. Commissioner Suarez moved to refer the Item to the Finance and Economic Resiliency Committee; seconded by Commissioner Fernandez. Vote: 7-0.",
       "voteSummary": "7-0",
       "voteType": "Separate vote",
       "consentPlacement": "Listed on consent agenda",
       "voteBasis": "Item-specific vote extracted from the minutes.",
-      "rollCall": [],
-      "voteBlockCount": 0,
+      "rollCall": [
+        {
+          "member": "Mayor Steven Meiner",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Tanya K. Bhatt",
+          "vote": "Yes"
+        },
+        {
+          "member": "Vice-Mayor Laura Dominguez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Alex Fernandez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Yes"
+        }
+      ],
+      "voteBlockCount": 1,
       "sourcePage": 18,
       "recordExcerpt": "ACTION: The Item was referred to the Finance and Economic Resiliency Committee. The Item\nwas heard with C7 AI. See the action and comments with C7 AI. The Addendum Item was approved\nby the Mayor for inclusion on the agenda. Commissioner Suarez moved to refer the Item to the\nFinance and Economic Resiliency Committee; seconded by Commissioner Fernandez. Vote: 7-0.\nC4 T VOTES:\nMayor Steven Meiner: Yes\nCommissioner Tanya K. Bhatt: Yes\nVice-Mayor Laura Dominguez: Yes\nCommissioner Alex Fernandez: Yes\nCommissioner Joseph Magazine: Yes\nCommissioner Monica Matteo-Salinas: Yes\nCommissioner David Suarez: Yes\nJason Greene to place on the Committee Agenda Pending List. John Norris and Jason Greene\nto handle.\nSee the action and comments with C7 AI.\nPursuant to Ordinance 2015-3954, Sec. 2-12(3), Addendum Agenda Item C4 T was approved by\nMayor Meiner for inclusion on the agenda.\nHandouts and Reference Materials:\n1. ADDENDUM MATERIAL 5 - Handout on the Dais: C4 T*Ref: FERC - Fund Resiliency/Neigh\nInfrastructure-Dedicated Capital Millage. (DS)\nCommission Committee Reports - C6",
       "motion": "",
@@ -25105,12 +25162,41 @@
       "title": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, REINTRODUCING A MORATORIUM ON THE ADOPTION OF ANY ORDINANCE TO INCREASE WATER, SEWER, AND STORMWATER RATES; SAID MORATORIUM TO REMAIN IN EFFECT UNTIL THE EARLIEST TO OCCUR OF THE FOLLOWING: (A) RESCISSION OF THIS RESOLUTION BY A FIVE-SEVENTHS (5/7TH) VOTE OF THE CITY COMMISSION, (B) THE OCCURRENCE OF A PUBLIC SAFETY EMERGENCY DUE TO THE FAILURE OF WATER, SEWER, OR STORMWATER INFRASTRUCTURE, OR (C) THE ISSUANCE OF AN ORDER BY AN AUTHORITY HAVING JURISDICTION REQUIRING THE CITY TO MAKE UNBUDGETED REPAIRS TO ITS WATER, SEWER, OR STORMWATER INFRASTRUCTURE.",
       "outcome": "Passed",
       "action": "Resolution 2026-34276 was adopted. The Item was heard with related Item C4 T. The Item was separated from the Consent Agenda by Commissioners Bhatt and Matteo-Salinas.",
-      "voteSummary": "",
-      "voteType": "Not recorded",
+      "voteSummary": "4-3",
+      "voteType": "Separate vote",
       "consentPlacement": "Listed on consent agenda",
-      "voteBasis": "No separate vote identified. A vote has not been inferred.",
-      "rollCall": [],
-      "voteBlockCount": 0,
+      "voteBasis": "Item-specific vote extracted from the minutes.",
+      "rollCall": [
+        {
+          "member": "Mayor Steven Meiner",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Tanya K. Bhatt",
+          "vote": "No"
+        },
+        {
+          "member": "Vice-Mayor Laura Dominguez",
+          "vote": "No"
+        },
+        {
+          "member": "Commissioner Alex Fernandez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "No"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Yes"
+        }
+      ],
+      "voteBlockCount": 1,
       "sourcePage": 31,
       "recordExcerpt": "ACTION: Resolution 2026-34276 was adopted. The Item was heard with related Item C4 T. The\nItem was separated from the Consent Agenda by Commissioners Bhatt and Matteo-Salinas.\nCommissioner David Suarez moved both Items C7 AI and C4 T, and Commissioner Alex Fernandez\nseconded the motion. See votes:\nC7 AI VOTES:\nMayor Steven Meiner: Yes\nCommissioner Tanya K. Bhatt: No\nVice-Mayor Laura Dominguez: No\nCommissioner Alex Fernandez: Yes\nCommissioner Joseph Magazine: Yes\nCommissioner Monica Matteo-Salinas: No\nCommissioner David Suarez: Yes\nC4 T VOTES:\nMayor Steven Meiner: Yes\nCommissioner Tanya K. Bhatt: Yes\nVice-Mayor Laura Dominguez: Yes\nCommissioner Alex Fernandez: Yes\nCommissioner Joseph Magazine: Yes\nCommissioner Monica Matteo-Salinas: Yes\nCommissioner David Suarez: Yes\nJohn Norris to handle\nCommissioner Tanya K. Bhatt separated the Item from the Consent Agenda and explained that\nadopting a moratorium before the Commission’s full discussion of the underlying funding issues would\nset a dangerous precedent. She noted the complexity of funding critical infrastructure and indicated\nher concern about precluding deliberation before the discussion occurs.\nCommissioner Fernandez clarified that the Item does not prohibit discussions. The title refers to the\nadoption of Ordinances, and this Body is very much able to engage in discussions, whether at\nCommittee, at the Budget Retreat, or in the robust discussions at the dais, as recently as the last\nmeeting. This recognizes the fact that it is very expensive to live in Miami Beach right now. Today’s\neconomy is working against many of the very residents who will also be affected by water, sewer,\nand stormwater rate increases. Residents who live on fixed incomes and Social Security checks,\ncondominium owners who bought in the City under a completely different framework of State\nregulations and are now facing increasing insurance costs and assessments they have to meet, and\nsingle-family homeowners who are facing the increased cost of insurance and have seen their tax\nbills go up over time, even though the City is not raising the millage rate, but end up paying more in\ntaxes. There is a lot working against residents, but that does not prevent this Body from having\ndiscussions. They are very capable of having those discussions and also identifying other means to\ndeliver critical infrastructure, including how to move millage within the tax bill, as Commissioner\nSuarez has proposed, so that when they tax residents, they use and prioritize those dollars on\ninfrastructure and do not go back and bill them again for something that could end up costing residents\nover a thousand dollars a year in increases by 2037. This is concerning because, year after year, it\nbecomes more difficult for our long-term residents to live in the City. They love to speak about the\nwealth, the moves to the City, the billionaires, celebrities, high-end restaurants, and the financial firms\ncoming to Miami Beach, but they also serve elderly individuals, as reported this morning in the Miami\nToday article about the cost of living. Nationally, gas prices jumped 28.4% over the past year, with\nSouth Florida hit harder, exceeding the national increase at 34.2% on the CPI for gas prices,\nsignificantly higher than the national average. Housing costs continued to outpace those in the rest\nof the nation. Food costs increased significantly locally and nationally. The cost of medical care went\nup significantly. The cost of transportation went up significantly. This was reported this morning in\nMiami Today about the impact CPI is having on the cost of living for people in South Florida. There\nare things that local government cannot control. They cannot control private insurance companies,\nassessments, the price of gasoline, or the price of milk, bread, and eggs at the grocery store, but they\ncan most certainly control how they currently use the revenues they get now to meet their critical\ninfrastructure needs, and they can certainly control whether they pass along the burdens of an aging\ninfrastructure system through utility rate increases to the residents and taxpayers, whom he feels a\ngreat deal of responsibility to protect from further financial burden. That does not prevent them from\nengaging in discussions, as they always need to think innovatively over time. He has been speaking\nwith the Office of the City Attorney about the possibilities. Is there a way that special taxing districts\nand neighborhoods want to move forward with it? Is there a way, as Commissioner Suarez proposed,\nwhere they move the millage they are already taxing residents a certain amount, and how about if\nthey move the same millage less from the General Fund and shift it over to Capital so that they can\nmeet the critical needs of the community without going back and dipping further into the pockets of\ntheir financially strained families who are going through a tough moment in this economy.\nCommissioner Suarez agrees 100% that raising water rates is a regressive tax. If someone is on a\nfixed income, they pay more than they normally would at any other time. What he is proposing is\nbased on millage and property taxes and is progressive (C4 T). It will speak to how much a property\nis worth and how much more they can pay. But if they are on a fixed income and live in Rebecca\nTowers, for example, and now they have to pay double what they used to pay for water bills and do\nnot really see it, that is not fair. They have West Avenue Phase III, First Street, and North Shore and\nNormandy Isle. These are projects that are not just pipes on the ground; they also include landscaping\nand are going to make the area substantially better and uphold value, which is great, but it should\ncome from a property tax, not a tax across the whole City where they double the rates in four or five\nyears. He fully understands that it is very easy to say no, which is why he proposed an alternative to\nfunding these projects. He thinks this is the most equitable way to fund the projects as opposed to\ntaxing everyone with a regressive tax, as in a shotgun approach. He appreciates Commissioner\nFernandez cosponsoring with him. To Commissioner Bhatt’s point, this will be fleshed out at\ncommittee, but he is offering a path.\n5:21:38 p.m.\nThe Mayor called related Item C4 T, a referral to the Finance and Economic Resiliency Committee\nsponsored by Commissioner David Suarez and co-sponsored by Commissioner Alex Fernandez.\nCommissioner Suarez explained that the City has a millage for Capital infrastructure and a separate\namount for general operating funds. He is proposing reducing the millage from one to another, and\nthey need about $11 million annually for eight years to fund these projects. He is proposing $15 million\nso they can still lower their taxes. They may not be able to do the rollback rate, but there will still be\ncuts from one department to fund another. That will be fleshed out in discussion, but he proposes a\npath for them to fund these projects in a fairer and more equitable way, and they can do that over the\nnext couple of months.\nCommissioner Fernandez is cosponsoring Item C4 T because they already tax residents on a one-\nbillion-dollar budget, and what Commissioner Suarez is proposing makes sense. Within those dollars,\nadjusting the millage and shifting priorities is about allocating them. The bare essentials are public\nsafety, cleanliness, and critical infrastructure. Those are among the essential functions of municipal\ngovernment, and they have to ensure that the taxes they collect are dedicated to those priorities.\nOnce they meet that, they can continue to build on the other services they provide, but they first need\nto prioritize the core functions of the City government without double-dipping residents through rate\nincreases.\nCommissioner Matteo-Salinas separated the Item from the Consent Agenda to ask the City Attorney\nwhether it is feasible to issue a General Obligation (G.O.) Bond to increase water and sewer rates\nand fund future projects.\nRicardo J. Dopico, City Attorney, explained that it is feasible but requires a referendum.\nCommissioner Joseph Magazine clarified that utility rate-funded projects are typically financed\nthrough revenue bonds tied to enterprise funds, rather than through General Obligation (G.O.) Bonds.\nCommissioner Matteo-Salinas suggested a bond that goes to the electorate, so people will have the\nopportunity to voice whether they want to tax themselves, rather than leaving it to the City\nCommission to pass a tax. If they vote it down, then they vote it down, and if there is support, get it\non the ballot in the fall.\nCommissioner Bhatt is interested in the proposal Commissioner Suarez is bringing, cosponsored by\nCommissioner Fernandez. Her frustration is that they are making draconian moves with this\nmoratorium without first having the conversation about how to secure the needed funds for the critical\nwork, without double-dipping on residents. The City Commission is unified on not wanting to hit\nresidents who can at least afford it. Her concern is that they have not had those conversations yet.\nThe last paragraph states that the moratorium cannot be repealed unless they have rescinded the\nResolution by a 5/7 vote or there is a public safety emergency, which is a catastrophe. Having a\nconsent decree imposed on them by the County, State, and the Federal Government seems\ndraconian to her. She understands where Commissioner Fernandez is coming from, but as a body,\nthey had the full presentation from John Norris, Public Works Director; Eric Carpenter, City Manager;\nand Jason Greene, Chief Financial Officer, about how to do this effectively in an open conversation,\ntaking it off the table. She loves that something is going to the Finance and Economic Resiliency\nCommittee, but she thinks putting it out there and voting on it first is putting the cart before the horse,\nand scares her. The City Commission is concerned because the cost of living in Miami Beach is high\nunder the best circumstances. Friends and neighbors on fixed income or unemployed individuals are\nreally stressed. No one is trying to punish anyone, but they cannot afford not to move forward with\nthese projects. She asked John Norris, Public Works Director, to come up and talk about it. She\nrespectfully made a motion to defer the Item until they have more information from the Finance and\nEconomic Resiliency Committee, and if in a few months they talk about having a General Obligation\n(G.O.) Bond that goes to referendum and they have not come to a better place, then maybe they talk\nabout a moratorium.\nCommissioner Fernandez appreciates that. They have been having these discussions for a long time.\nThe City Commission has been discussing water and sewer rate increases for several years now, but\nhas not done so because of the impact on residents' lives. He likes the idea of a referendum on a\nbond for residents. That is a tax that will get passed down to the very same people they are trying to\nprotect. What he likes about the idea, as it relates to finance, is prioritizing City dollars that residents\nare already being taxed for. It is not going to ask residents for another tax or millage rate, and it is not\nincreasing the water rate for them. It is about saying they are already collecting money from them,\nbut how do they reprioritize it to the critical functions of their municipal government? A City like Miami\nBeach with a billion-dollar budget should be able to function within that, and it may mean that, for a\ncertain period of time, in order to prioritize the essential basic services of municipal government, they\nmight not be able to fund some extra luxuries for some time, but every budget, even household\nbudgets, does that. They reprioritize their budgets to accommodate that. It is their very basic\nresponsibility, and they should not be charging residents more, whether it be through a new tax or\nthrough a water and sewer rate increase, when they are already collecting a significant amount of\ntaxes from them.\nCommissioner Bhatt believes they are in this situation because previous Commissions did not do this\nfor 30 years, and that is why rates are antiquated. If they had kept up with inflation, they would be in\na much better position. The work has not been done for decades, and it is at the point of critical failure.\nThey are going to lose millions of dollars in grants if they do not figure out how to do this. Again, she\ncomes back to the fact that they need to have the conversation, figure out the ways to do it, and look\nat the Item being referred to the Finance and Economic Resiliency Committee to see what it all costs.\nBut to do this with those three choke points (5/7, critical emergency, or consent decree) seems\ndraconian and a terrible precedent to set. She asked the Administration and staff to explain. This is\ndangerous.\nCommissioner Suarez added that Commissioner Bhatt raised a good point: prior Commissions have\nnot done this, and they have never prioritized their spending, which is the more responsible way to\nfund these projects. Commissioner Fernandez's moratorium is an attempt to force the Administration\nand the Commission to prioritize where to spend the money. He does not like borrowing money to\nspend today; he would not be in favor of a bond because it is just another tax. He would rather focus\non the billion dollars they have each year and prioritize how it is spent. Some luxuries will be cut\ndown, but the core basic government, public safety, sanitation, and infrastructure will remain. They\nare the only City in Florida that has lost residents, yet the budget keeps going up to a billion dollars\nfor 80,000 residents. This is a good position to be in, where they are not only forcing the Administration\nbut also the Commission to take a deep look and say where they want to prioritize their billion dollars\nevery year.\nCommissioner Bhatt believes they can do that without this draconian measure.\nCommissioner Suarez added that there is another Item on the Agenda to allow City staff to add Items\nto the Agenda. If that passes, the Administration can place an Item regarding water and sewer\nincreases, and this moratorium will prevent that, even if that Item passes. This is a failsafe for anything\nthat gets passed today or in the future until they prioritize their spending.\nCommissioner Fernandez stated that, absent adoption of the moratorium, they would end up with an\nOrdinance before the Commission to increase water and sewer rates, and that if the other Ordinance\non the Agenda were to pass, it would give Charter Officers the ability to place an Ordinance on the\nAgenda. He noted that all Commissioners represent elderly residents, individuals working multiple\njobs, and residents feeling the stress of the economy, and that these individuals cannot absorb\nanother increase. He indicated that they have been receiving emails from residents and emphasized\nthat this issue directly affects quality of life. He explained that the Commission takes pride in focusing\non residents’ quality of life and in advancing that quality of life, but for residents who are not wealthy,\nwho are not in multi-income households earning hundreds of thousands of dollars, a rate increase\nwould directly affect their ability to continue living in Miami Beach or to afford rent in the City. He\nadded that using the water and sewer system is not a luxury, that residents cannot choose not to use\nit, and that while people may choose not to go to dinner, buy a new car, or take a vacation, they\ncannot choose not to use the City’s water and sewer system.\nCommissioner Joseph Magazine acknowledged the discussion and indicated that he supports it;\nhowever, he emphasized that the Commission must be clear about the consequences of adopting\nthe moratorium. He explained that the projects are large, multiyear infrastructure projects that require\npredictable revenue streams and cannot be funded by identifying small savings each year. He stated\nthat if this is what residents want and it is the Commission's will, he will vote in favor of the moratorium,\nbut cautioned that the City will not be able to proceed with certain projects without dedicated funding.\nHe asked Public Works Director John Norris to list the projects, their costs, and the ones for which\nfunding is not yet available. He explained that the City cannot rely on the hope of year-over-year\nefficiencies to deliver such projects and that certainty is required before initiating them. He noted that\na project such as West Avenue, which is a multiyear effort costing approximately $100 million, cannot\nbegin without secured funding. He stated that residents have expressed a desire for a pause on utility\nrates, but he stressed that this decision carries consequences. He added that the cost of living\ncontinues to rise, particularly for renters, and described increases in rental prices over the past\ndecade as having displaced families and young professionals. He observed that constraints on\nhousing supply have contributed to these pressures. He noted that while utility costs matter, the\nprimary financial burden driving residents to leave the City is housing costs. He indicated that he\nwould vote for the moratorium and requested collegial discussion regarding whether rescission of the\nmoratorium should require a 4/7 or 5/7 vote. He added that he is prepared to take responsibility for\nthe decision and reiterated the need for transparency regarding what the City will and will not be able\nto accomplish without secured funding for the infrastructure projects.\nCommissioner Matteo-Salinas echoed Commissioner Magazine’s comments and said she wants to\nhear from Public Works Director John Norris. Every time she gets emails about the Commission not\nsupporting the sewer rates, she does not know which neighborhood is going to be taken out of. People\ndo not get that side of it, and she wishes they could better educate them. She also requested a list ",
       "motion": "respectfully made a motion to defer the Item until they have more information from the Finance and Economic Resiliency Committee, and if in a few months they talk about having a General Obligation (G.",
@@ -32593,6 +32679,10 @@
         {
           "member": "Commissioner Monica Matteo-Salinas",
           "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Yes"
         }
       ],
       "voteBlockCount": 1,
@@ -35183,6 +35273,18 @@
         },
         {
           "member": "Commissioner Alex Fernandez",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
           "vote": "Yes"
         }
       ],
@@ -39440,6 +39542,22 @@
         {
           "member": "Vice-Mayor Laura Dominguez",
           "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Alex Fernandez",
+          "vote": "Abstained"
+        },
+        {
+          "member": "Commissioner Joseph Magazine",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner Monica Matteo-Salinas",
+          "vote": "Yes"
+        },
+        {
+          "member": "Commissioner David Suarez",
+          "vote": "Yes"
         }
       ],
       "voteBlockCount": 1,
@@ -39893,7 +40011,7 @@
       "title": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, CALLING FOR A NOVEMBER 3, 2026 CITY OF MIAMI BEACH SPECIAL ELECTION, FOR THE PURPOSE OF SUBMITTING TO THE ELECTORATE OF THE CITY OF MIAMI BEACH A QUESTION ASKING WHETHER CITY SHALL BE AUTHORIZED TO ISSUE GENERAL OBLIGATION BONDS, FROM TIME TO TIME, NOT EXCEEDING $339,965,000 IN AGGREGATE PRINCIPAL AMOUNT, PAYABLE FROM UNLIMITED AD VALOREM TAXES, BEARING INTEREST NOT EXCEEDING THE MAXIMUM LEGAL INTEREST RATE, AND MATURING NO LATER THAN 30 YEARS FROM ISSUANCE DATE, TO IMPROVE THE CITY’S STORMWATER INFRASTRUCTURE INCLUDING NEIGHBORHOOD IMPROVEMENT PROJECTS, CRITICAL INFRASTRUCTURE REPLACEMENTS, RELIABILITY IMPROVEMENTS, UPGRADES, REGULATORY COMPLIANCE PROJECTS, FLOODING MITIGATION, SEAWALLS, AND RESILIENCY INITIATIVES.",
       "outcome": "Failed",
       "action": "Item R7 B was considered together with Items R7 A, R7 C, and R9 D. The Resolution failed. Please refer to R7 A for full Commission discussion. A motion by Commissioner Tanya K. Bhatt, seconded by Commissioner Monica Matteo-Salinas, to adopt the Resolution calling for a November 3, 2026 Special Election (R7 B) failed, 3-4. This Item required 5/7 votes. Opposed: Mayor Steven Meiner, Commissioner Alex Fernandez, Commissioner Joseph Magazine, and Commissioner David Suarez.",
-      "voteSummary": "",
+      "voteSummary": "3-4",
       "voteType": "Separate vote",
       "consentPlacement": "Regular agenda",
       "voteBasis": "Item-specific vote extracted from the minutes.",
@@ -39943,7 +40061,7 @@
       "title": "A RESOLUTION OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, CALLING FOR A NOVEMBER 3, 2026 CITY OF MIAMI BEACH SPECIAL ELECTION, FOR THE PURPOSE OF SUBMITTING TO THE ELECTORATE OF THE CITY OF MIAMI BEACH A QUESTION ASKING WHETHER CITY SHALL BE AUTHORIZED TO ISSUE GENERAL OBLIGATION BONDS, FROM TIME TO TIME, NOT EXCEEDING $789,160,000 IN AGGREGATE PRINCIPAL AMOUNT, PAYABLE FROM UNLIMITED AD VALOREM TAXES, BEARING INTEREST NOT EXCEEDING THE MAXIMUM LEGAL INTEREST RATE, AND MATURING NO LATER THAN 30 YEARS FROM ISSUANCE DATE, TO IMPROVE THE CITY’S STORMWATER, WATER, AND SEWER INFRASTRUCTURE INCLUDING NEIGHBORHOOD IMPROVEMENT PROJECTS, CRITICAL INFRASTRUCTURE REPLACEMENTS, RELIABILITY IMPROVEMENTS, UPGRADES, REGULATORY COMPLIANCE PROJECTS, FLOODING MITIGATION, SEAWALLS, AND RESILIENCY INITIATIVES.",
       "outcome": "Failed",
       "action": "Item R7 C was considered together with Items R7 A, R7 B, and R9 D. The Resolution failed. Please refer to R7 A for the full Commission discussion. A motion by Commissioner David Suarez, seconded by Commissioner Alex Fernandez, to adopt the Resolution calling for the November 3, 2026 Special Election (R7 C) failed, 2-5. This Item required 4/7 votes. Opposed:",
-      "voteSummary": "",
+      "voteSummary": "2-5",
       "voteType": "Separate vote",
       "consentPlacement": "Regular agenda",
       "voteBasis": "Item-specific vote extracted from the minutes.",

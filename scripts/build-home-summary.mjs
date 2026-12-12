@@ -11,6 +11,6 @@ await writeSnapshot('data/home-summary.json',{
  generatedAt:isoNow(),
  youtube:{items:selectHomeVideos(videos.items)},
  agenda:{nextMeeting:agenda.nextMeeting,commissionMeetings},
- news:{items:news.items.slice(0,2)},
- actions:{items:latest.map(({id,itemNumber,title,outcome,meetingDate,voteSummary})=>({id,itemNumber,title,outcome,meetingDate,voteSummary}))}
+ news:{items:news.items.slice(0,3)},
+ actions:{total:actions.items.length,items:latest.map(({id,itemNumber,title,outcome,meetingDate,voteSummary,rollCall=[]})=>({id,itemNumber,title,outcome,meetingDate,voteSummary,rollCall:rollCall.map(({member,vote})=>({member,vote}))}))}
 });

@@ -76,16 +76,37 @@ function itemStart(line) {
   return { itemNumber: `${match[1]} ${match[2]}`, titleStart: match[3] };
 }
 
-function extractRollCall(lines) {
-  const start = lines.findIndex(line => /^VOTES:$/i.test(line));
+// "VOTES:" starts a roll call, sometimes after the item it belongs to ("C7 AI VOTES:") or at the end of a sentence.
+const VOTES_LINE = /(?:^|\s)VOTES:$/i;
+function voteStarts(lines, itemNumber = '') {
+  const starts = lines.flatMap((line, index) => {
+    if (!VOTES_LINE.test(line)) return [];
+    const owner = line.match(/\b((?:C|R)\d+)\s+([A-Z]{1,3})\s+VOTES:$/);
+    return [{ index, owner: owner ? `${owner[1]} ${owner[2]}` : '' }];
+  });
+  // A roll call that names this item settles it; one that names another item never counts here.
+  const own = starts.filter(s => s.owner && s.owner === itemNumber);
+  // The minutes sometimes print the same roll call twice. Two different ones stay two.
+  const same = own.length > 1 && new Set(own.map(s => lines.slice(s.index + 1, s.index + 8).join('|'))).size === 1;
+  return (own.length ? (same ? own.slice(0, 1) : own) : starts.filter(s => !s.owner || !itemNumber)).map(s => s.index);
+}
+
+function extractRollCall(lines, itemNumber) {
+  const start = voteStarts(lines, itemNumber)[0] ?? -1;
   if (start < 0) return [];
-  const votes = [];
-  for (const line of lines.slice(start + 1, start + 12)) {
-    const match = line.match(/^(Mayor|Commissioner|Vice-Mayor)\s+(.+?):\s+(Yes|No|Absent|Abstain|Abstained|Recused|No Vote)$/i);
+  const votes = [], seen = new Set();
+  // Minutes add notes after a vote ("Yes (voted at 2:44 p.m.)", "Recused herself") and a page break can fall
+  // inside the list, so read past a stray line instead of stopping at the first one.
+  let strays = 0;
+  for (const line of lines.slice(start + 1, start + 16)) {
+    const match = line.match(/^(Mayor|Commissioner|Vice-Mayor)\s+([^:]+?):\s+(Yes|No Vote|No|Absent|Abstained|Abstain|Recused)\b/i);
     if (!match) {
-      if (votes.length) break;
+      if (VOTES_LINE.test(line) || /^(ACTION|AMENDMENTS|Handouts?\b)/i.test(line) || (votes.length && ++strays > 2)) break;
       continue;
     }
+    const name = match[2].toLowerCase();
+    if (seen.has(name)) break;
+    seen.add(name);
     votes.push({ member: `${match[1]} ${match[2]}`, vote: match[3] });
   }
   return votes;
@@ -104,8 +125,8 @@ function extractAction(lines) {
   const result = [lines[start].replace(/^ACTION:\s*/i, '')];
   for (const line of lines.slice(start + 1)) {
     if (/^(VOTES:|AMENDMENTS:|Handouts?\b|Reference Materials?:|Commissioner\s|Mayor\s|Vice-Mayor\s|The Public Hearing\b)/i.test(line)) break;
-    result.push(line);
-    if (result.join(' ').length > 1100) break;
+    result.push(line.replace(/\s*(?:(?:C|R)\d+\s+[A-Z]{1,3}\s+)?VOTES:$/, ''));
+    if (VOTES_LINE.test(line) || result.join(' ').length > 1100) break;
   }
   return cleanLine(result.join(' '));
 }
@@ -183,14 +204,16 @@ function parseMeeting(lines, meeting, minutesDocument) {
     const action = extractAction(block);
     if (!action) return;
     const outcome = outcomeFor(action);
-    const rollCall = extractRollCall(block);
+    const rollCall = extractRollCall(block, start.itemNumber);
     const explicitVote = extractVoteSummary(block);
-    const voteBlockCount = block.filter(line => /^VOTES:$/i.test(line)).length;
+    const voteBlockCount = voteStarts(block, start.itemNumber).length;
     const consentItem = /^C\d+/.test(start.itemNumber) && consent.recorded
       && !consent.excluded.has(start.itemNumber)
       && !/separated from (?:the )?Consent Agenda|Addendum|Item moved from|individual vote/i.test(block.join(' '))
       && ['Passed','Referred'].includes(outcome) && !rollCall.length && !explicitVote;
-    const voteSummary = voteBlockCount > 1 ? '' : explicitVote || (consentItem ? consent.vote : '');
+    // With names but no printed total, the total is the count of the names.
+    const counted = ['Yes', 'No'].map(side => rollCall.filter(v => v.vote.toLowerCase() === side.toLowerCase()).length).join('-');
+    const voteSummary = voteBlockCount > 1 ? '' : explicitVote || (consentItem ? consent.vote : rollCall.length ? counted : '');
     const amendments = extractAmendments(block, action);
     const page = lines.pages?.[start.index];
     const sourceUrl = `${PRIMEGOV}/Public/CompiledDocument?meetingTemplateId=${minutesDocument.templateId}&compileOutputType=${minutesDocument.compileOutputType}${page ? `#page=${page}` : ''}`;
@@ -275,7 +298,7 @@ await writeSnapshot('data/commission-actions.json', {
   },
   source: {
     label: 'City of Miami Beach PrimeGov approved minutes',
-    url: ARCHIVE_URL,
+    url: `${PRIMEGOV}/public/portal`,
     note: 'Meeting outcomes, motions, roll-call votes, consent status, and amendments are extracted from official approved minutes. Pending meetings remain clearly labeled until minutes are published.'
   },
   meetings: meetingResults.map(({ items: meetingItems, ...meeting }) => ({ ...meeting, itemCount: meetingItems.length })),

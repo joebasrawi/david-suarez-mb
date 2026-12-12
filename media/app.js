@@ -1,4 +1,4 @@
-import {json,escape as e,date,matches,thumbnailFallback} from '../shared.js?v=f6b5f20337';
+import {json,escape as e,date,matches,thumbnailFallback} from '../shared.js?v=403a9a0cde';
 const $=s=>document.querySelector(s),params=new URLSearchParams(location.search);
 const state={items:[],series:params.get('series')||'all',query:params.get('q')||'',selected:params.get('video')};
 const descriptions={'Suarez Sound Off':'Interviews hosted by David.','Miami Beach Civics':'How Miami Beach city government works.','Ride Along':'David joins City crews on the job.','Accountability':'David’s accountability reports.','City Issues':'David’s updates on local issues.'};
@@ -18,7 +18,7 @@ function render(){
  const shelves=state.series==='all'&&!state.query.trim();
  $('#media-grid').classList.toggle('has-shelves',shelves);
  $('#media-grid').innerHTML=!items.length?'<div class="media-empty"><strong>No videos match.</strong><p>Try another series or search term.</p></div>':shelves?available.slice(1).filter(series=>items.some(i=>i.series===series)).map((series,index)=>'<section class="video-shelf" aria-labelledby="shelf-title-'+index+'"><div class="shelf-heading"><div><h2 id="shelf-title-'+index+'">'+e(series)+'</h2><p>'+e(descriptions[series])+'</p></div><div class="shelf-actions"><button type="button" data-shelf-step="-1" aria-label="Previous '+e(series)+' videos" aria-controls="shelf-'+index+'">←</button><button type="button" data-shelf-step="1" aria-label="Next '+e(series)+' videos" aria-controls="shelf-'+index+'">→</button></div></div><div class="shelf-track" id="shelf-'+index+'" tabindex="0" role="region" aria-label="'+e(series)+' videos">'+items.filter(i=>i.series===series).map(card).join('')+'</div></section>').join(''):items.map(card).join('');
- thumbnailFallback($('#media-grid'));syncUrl();
+ thumbnailFallback($('#media-grid'));syncUrl();fitShelves();
 }
 $('#play-video').addEventListener('click',()=>{
  const item=state.items.find(i=>i.id===state.selected);if(!item)return;
@@ -29,3 +29,7 @@ $('#media-search').value=state.query;$('#media-search').addEventListener('input'
 $('#media-grid').addEventListener('click',event=>{const button=event.target.closest('[data-video-select]');if(button)select(button.dataset.videoSelect,true);});
 $('#media-grid').addEventListener('click',event=>{const button=event.target.closest('[data-shelf-step]');if(!button)return;const track=document.getElementById(button.getAttribute('aria-controls'));track.scrollBy({left:Number(button.dataset.shelfStep)*track.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 json('youtube').then(data=>{state.items=data.items;const first=data.items.find(i=>i.id===state.selected)||data.items.find(i=>state.series!=='all'&&i.series===state.series)||data.items[0];select(first.id);render();}).catch(error=>{$('#player-art').innerHTML='<p>The video archive could not be loaded. <a href="https://www.youtube.com/@CommissionerDavidSuarez">Open the official channel</a>.</p>';$('#play-video').hidden=true;console.error(error);}).finally(()=>document.dispatchEvent(new Event('page:ready')));
+
+// Hide a shelf's arrows when all of its videos already fit on screen.
+function fitShelves(){document.querySelectorAll('.video-shelf').forEach(shelf=>{const track=shelf.querySelector('.shelf-track');if(track)shelf.classList.toggle('fits',track.scrollWidth<=track.clientWidth+4);});}
+addEventListener('resize',()=>{clearTimeout(fitShelves.t);fitShelves.t=setTimeout(fitShelves,150);});

@@ -28,7 +28,7 @@ const fixture=context.parseMeeting(lines,{id:1,date:'February 5, 2026'},{templat
 assert.equal(fixture[0].voteType,'Consent agenda');assert.equal(fixture[1].voteSummary,'');assert.equal(fixture[1].rollCall.length,0);
 const multi=['R7 A A RESOLUTION OF THE MAYOR AND CITY COMMISSION TO APPROVE A PROJECT.','ACTION: Resolution adopted. Vote: 6-1.','VOTES:','Mayor Test: Yes','Another motion. Vote: 7-0.','VOTES:','Mayor Test: Yes'];
 assert.equal(context.parseMeeting(multi,{id:1,date:'February 5, 2026'},{templateId:1,compileOutputType:1})[0].voteSummary,'');
-const routes=['','resident-guide','search','meetings','news','about','commission','legislation','commission-agenda','commission-actions','active-projects','media'];
+const routes=['','resident-guide','search','meetings','news','about','commission','legislation','commission-agenda','commission-actions','active-projects','media','my-block'];
 let checked=0;
 for(const route of routes){
  const file=new URL(`${route?route+'/':''}index.html`,root),html=await readFile(file,'utf8');
@@ -44,8 +44,8 @@ for(const route of routes){
  assert.ok(html.includes('calm.css'),route+': simplified layout stylesheet');
  assert.equal((html.match(/<script[^>]+src="[^"]*experience\.js/g)||[]).length,1,route+': one shared motion controller');
  assert.ok(html.includes('experience.css'),route+': shared motion and skeleton styling');
- assert.equal((html.match(/data-load-region=/g)||[]).length,loadingRegions[route].length,route+': all asynchronous sections have loading shells');
- if(loadingRegions[route].length)assert.ok(html.includes('role="status">Loading content'),route+': accessible loading announcement');
+ assert.equal((html.match(/data-load-region=/g)||[]).length,(loadingRegions[route]||[]).length,route+': all asynchronous sections have loading shells');
+ if((loadingRegions[route]||[]).length)assert.ok(html.includes('role="status">Loading content'),route+': accessible loading announcement');
  assert.ok(html.includes('theme.js')&&html.includes('coastal.css'),route+': shared appearance');
  assert.ok(!html.includes('class="hub-search"'),route+': no global search control');
  if(route!=='resident-guide')assert.equal(addLoadingShells(html,route),html,route+': skeleton assembly is idempotent');
@@ -68,3 +68,10 @@ assert.ok(motion.includes('animation.cancel()'),'Active entrances cancel when re
 assert.ok(!/addEventListener\(['"]scroll/.test(motion),'No high-frequency scroll handlers');
 assert.ok(!/setTimeout/.test(motion),'No artificial minimum skeleton delay');
 console.log(`Passed parser regressions, data integrity checks and ${checked} local links/assets across ${routes.length} routes.`);
+
+// Every script parses on its own. A bad merge once left a duplicate declaration that only a browser noticed.
+const {spawnSync}=await import('node:child_process');
+for(const file of ['home.js','pages.js','my-block.js','block-lookup.js','shared.js','language.js','experience.js','media/app.js','active-projects/explorer.js','city-map.js','home-videos.js','plain-title.js']){
+ const run=spawnSync(process.execPath,['--input-type=module','--check'],{input:await read(file),encoding:'utf8'});
+ assert.equal(run.status,0,`${file} parses: ${run.stderr}`);
+}

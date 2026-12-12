@@ -11,9 +11,18 @@ export function selectHomeVideos(items) {
   return [...new Map(selected.map(item => [item.id, item])).values()];
 }
 
-export const homeVideoTitle = item => item.series === 'Suarez Sound Off'
+const PROPER = ['Miami Beach', 'Miami', 'Florida', 'City Hall', 'David', 'Suarez', 'North Beach', 'South Beach', 'Mid-Beach', 'FDOT', 'FPL', 'I'];
+// All-caps upload titles read as shouting; show them in sentence case and keep place names capitalized.
+const calmCaps = title => {
+  const letters = title.replace(/[^A-Za-z]/g, '');
+  if (letters.length < 8 || letters !== letters.toUpperCase()) return title;
+  let out = title.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/^([^A-Za-z]*)([a-z])/, (m, p, c) => p + c.toUpperCase());
+  for (const word of PROPER) out = out.replace(new RegExp(`\\b${word.toLowerCase()}\\b`, 'g'), word);
+  return out;
+};
+export const homeVideoTitle = item => calmCaps(item.series === 'Suarez Sound Off'
   ? item.title.replace(/^Suarez Sound Off\s*Ep\.\s*\d+\s*[—-]\s*/i, '').replace(/\s*\|.*$/, '')
-  : item.title;
+  : item.title);
 export const homeVideoDate = item => new Date(item.publishedAt).toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York'
 });

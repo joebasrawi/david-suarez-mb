@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:24:36.366Z",
+  "generatedAt": "2026-12-12T01:28:58.421Z",
   "youtube": {
     "items": [
       {
@@ -80,10 +80,19 @@
         "publishedAt": "2026-12-01T08:03:00",
         "url": "https://www.miamibeachfl.gov/miami-beach-sister-cities-committee-presents-the-art-of-diplomacy/",
         "label": "Official city news"
+      },
+      {
+        "id": "411664",
+        "title": "Celebrate the Holidays in Miami Beach",
+        "summary": "Experience a full range of family-friendly events",
+        "publishedAt": "2026-11-25T10:26:00",
+        "url": "https://www.miamibeachfl.gov/celebrate-the-holidays-in-miami-beach/",
+        "label": "Official city news"
       }
     ]
   },
   "actions": {
+    "total": 1599,
     "items": [
       {
         "id": "2026-10-14-r5-a",
@@ -91,7 +100,37 @@
         "title": "AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING CHAPTER 110 OF THE CODE OF THE CITY OF MIAMI BEACH, ENTITLED “UTILITIES,” BY AMENDING ARTICLE IV, ENTITLED “FEES, CHARGES, RATES AND BILLING PROCEDURE,” SECTION 110-166 THEREOF, ENTITLED “SCHEDULE OF MONTHLY WATER USER RATES AND TAPPING CHARGES,” TO GRANT AUTHORITY TO THE CITY MANAGER OR THEIR DESIGNEE TO IMPLEMENT ADDITIONAL PASS-THROUGH ADJUSTMENTS TO WATER USER RATES UNDER CERTAIN CIRCUMSTANCES AND TO DETERMINE APPLICABLE WATER USER RATES; BY AMENDING SECTION 110-168 THEREOF, ENTITLED “SCHEDULE OF MONTHLY SANITARY SEWER USER RATES,” TO GRANT AUTHORITY TO THE CITY MANAGER OR THEIR DESIGNEE TO IMPLEMENT ADDITIONAL PASS-THROUGH ADJUSTMENTS TO SANITARY SEWER USER RATES UNDER CERTAIN CIRCUMSTANCES AND TO DETERMINE APPLICABLE SANITARY SEWER USER RATES; AND FURTHER, BY AMENDING APPENDIX A TO THE CITY CODE, ENTITLED “FEE SCHEDULE,” TO INCREASE WATER RATES, SANITARY SEWER SERVICE CHARGES, AND STORMWATER FEES TO FUND THE CITY’S REVISED CAPITAL IMPROVEMENT PLAN FOR WATER, SEWER, AND STORMWATER PROJECTS PREPARED PURSUANT TO RESOLUTION NO. 2026-34383; AND PROVIDING FOR CODIFICATION, REPEALER, SEVERABILITY, AND AN EFFECTIVE DATE.",
         "outcome": "Passed",
         "meetingDate": "2026-10-14",
-        "voteSummary": "6-1"
+        "voteSummary": "6-1",
+        "rollCall": [
+          {
+            "member": "Mayor Steven Meiner",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Tanya K. Bhatt",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Laura Dominguez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Vice-Mayor Alex Fernandez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Joseph Magazine",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Monica Matteo-Salinas",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner David Suarez",
+            "vote": "No"
+          }
+        ]
       },
       {
         "id": "2026-10-14-r5-d",
@@ -99,7 +138,37 @@
         "title": "AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING CHAPTER 18 OF THE CODE OF THE CITY OF MIAMI BEACH, FLORIDA, ENTITLED \"BUSINESS,\" BY AMENDING ARTICLE XV, ENTITLED \"STREET PERFORMERS AND ART VENDORS,\" BY AMENDING SECTION 18-903, ENTITLED “ARTIST VENDOR CERTIFICATE REQUIREMENTS AND RULES,” BY AMENDING SUBSECTION (5) THEREOF, TO ADDITIONALLY ALLOW THE ISSUANCE OF ARTIST VENDOR CERTIFICATES FOR NON- EXPRESSIVE PRODUCTS TO ENUMERATED NONRESIDENTS WHO HELD A PAST VALID ARTIST VENDOR CERTIFICATE; AND PROVIDING FOR REPEALER, SEVERABILITY, CODIFICATION, AND AN EFFECTIVE DATE.",
         "outcome": "Passed",
         "meetingDate": "2026-10-14",
-        "voteSummary": "5-2"
+        "voteSummary": "5-2",
+        "rollCall": [
+          {
+            "member": "Mayor Steven Meiner",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Tanya K. Bhatt",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Laura Dominguez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Vice-Mayor Alex Fernandez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Joseph Magazine",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Monica Matteo-Salinas",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner David Suarez",
+            "vote": "Yes"
+          }
+        ]
       },
       {
         "id": "2026-10-14-r5-e",
@@ -107,7 +176,37 @@
         "title": "WOLFSONIAN ARTS DISTRICT AMENDMENTS AN ORDINANCE OF THE MAYOR AND CITY COMMISSION OF THE CITY OF MIAMI BEACH, FLORIDA, AMENDING THE MIAMI BEACH RESILIENCY CODE, BY AMENDING CHAPTER 5, ENTITLED “OFF-STREET PARKING,” ARTICLE II, ENTITLED “VEHICLE PARKING, BICYCLE PARKING AND OFF-STREET LOADING REQUIREMENTS,” SECTION 5.2.4, ENTITLED “VEHICLE OFF-STREET PARKING REQUIREMENTS,” SECTION 5.2.4.1 THEREOF, ENTITLED “PARKING TIER 1,” TO REMOVE THE PARKING REQUIREMENT FOR MUSEUMS AND ART GALLERIES LOCATED WITHIN THE WOLFSONIAN ARTS DISTRICT; BY AMENDING CHAPTER 7, ENTITLED “ZONING DISTRICTS AND REGULATIONS,” ARTICLE V, ENTITLED “SUPPLEMENTARY DISTRICT REGULATIONS,” SECTION 7.5.2, ENTITLED “HEIGHT REGULATIONS EXCEPTIONS (SUPPLEMENTARY DISTRICT REGULATIONS),” SECTION 7.5.2.1 THEREOF, ENTITLED “HEIGHT REGULATION EXCEPTIONS AND ROOFTOP ADDITIONS,” TO PERMIT MULTI-STORY ROOFTOP ADDITIONS ON CERTAIN PROPERTIES LOCATED WITHIN THE WOLFSONIAN ARTS DISTRICT; AND PROVIDING FOR REPEALER, SEVERABILITY, CODIFICATION, AND AN EFFECTIVE DATE.",
         "outcome": "Passed",
         "meetingDate": "2026-10-14",
-        "voteSummary": "7-0"
+        "voteSummary": "7-0",
+        "rollCall": [
+          {
+            "member": "Mayor Steven Meiner",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Tanya K. Bhatt",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Laura Dominguez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Vice-Mayor Alex Fernandez",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Joseph Magazine",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner Monica Matteo-Salinas",
+            "vote": "Yes"
+          },
+          {
+            "member": "Commissioner David Suarez",
+            "vote": "Yes"
+          }
+        ]
       }
     ]
   }

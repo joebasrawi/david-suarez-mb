@@ -1,5 +1,5 @@
 import {isoNow,writeSnapshot} from './lib.mjs';
-const jobs=['youtube','calendar','agendas','actions','news','projects','neighborhoods','records','live-local','development','flood','around','str'];
+const jobs=['youtube','calendar','agendas','actions','news','projects','neighborhoods','records','live-local','development','flood','around','str','addresses'];
 const items=[];
 for(const name of jobs){
  try { await import(`./sync-${name}.mjs`);items.push({name,status:'success',checkedAt:isoNow()}); }
@@ -7,5 +7,8 @@ for(const name of jobs){
 }
 await import('./validate-data.mjs');
 await import('./build-home-summary.mjs');
+await import('./build-voting-record.mjs');
+// The site search reads this file, so it has to follow every data refresh, not only a site build.
+await import('./build-search-index.mjs');
 await writeSnapshot('data/sync-status.json',{generatedAt:isoNow(),source:{label:'Public data publishing workflow',url:'https://github.com/joebasrawi/david-suarez-mb/actions/workflows/sync-public-data.yml'},items});
 if(items.some(i=>i.status==='failed'))process.exitCode=1;
