@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:24:36.367Z",
+  "generatedAt": "2026-12-12T03:44:27.588Z",
   "source": {
     "label": "Public data publishing workflow",
     "url": "https://github.com/joebasrawi/david-suarez-mb/actions/workflows/sync-public-data.yml"
@@ -8,67 +8,72 @@
     {
       "name": "youtube",
       "status": "success",
-      "checkedAt": "2026-12-11T15:20:52.035Z"
+      "checkedAt": "2026-12-12T03:42:17.750Z"
     },
     {
       "name": "calendar",
       "status": "success",
-      "checkedAt": "2026-12-11T15:20:53.143Z"
+      "checkedAt": "2026-12-12T03:42:18.057Z"
     },
     {
       "name": "agendas",
       "status": "success",
-      "checkedAt": "2026-12-11T15:20:55.040Z"
+      "checkedAt": "2026-12-12T03:42:19.203Z"
     },
     {
       "name": "actions",
       "status": "success",
-      "checkedAt": "2026-12-11T15:21:08.387Z"
+      "checkedAt": "2026-12-12T03:42:29.783Z"
     },
     {
       "name": "news",
       "status": "success",
-      "checkedAt": "2026-12-11T15:21:09.833Z"
+      "checkedAt": "2026-12-12T03:42:30.503Z"
     },
     {
       "name": "projects",
       "status": "success",
-      "checkedAt": "2026-12-11T15:21:29.276Z"
+      "checkedAt": "2026-12-12T03:42:50.470Z"
     },
     {
       "name": "neighborhoods",
       "status": "success",
-      "checkedAt": "2026-12-11T15:21:33.434Z"
+      "checkedAt": "2026-12-12T03:42:55.330Z"
     },
     {
       "name": "records",
       "status": "success",
-      "checkedAt": "2026-12-11T15:21:34.885Z"
+      "checkedAt": "2026-12-12T03:42:55.442Z"
     },
     {
       "name": "live-local",
       "status": "success",
-      "checkedAt": "2026-12-11T15:22:04.504Z"
+      "checkedAt": "2026-12-12T03:43:20.202Z"
     },
     {
       "name": "development",
       "status": "success",
-      "checkedAt": "2026-12-11T15:23:43.712Z"
+      "checkedAt": "2026-12-12T03:43:59.640Z"
     },
     {
       "name": "flood",
       "status": "success",
-      "checkedAt": "2026-12-11T15:23:45.134Z"
+      "checkedAt": "2026-12-12T03:43:59.975Z"
     },
     {
       "name": "around",
       "status": "success",
-      "checkedAt": "2026-12-11T15:23:48.497Z"
+      "checkedAt": "2026-12-12T03:44:01.302Z"
     },
     {
       "name": "str",
       "status": "success",
-      "checkedAt": "2026-12-11T15:24:36.266Z"
+      "checkedAt": "2026-12-12T03:44:27.326Z"
+    },
+    {
+      "name": "addresses",
+      "status": "success",
+      "checkedAt": "2026-12-12T03:44:27.330Z"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:01:59.524Z",
+  "generatedAt": "2026-12-12T03:42:19.199Z",
   "timezone": "America/New_York",
   "source": {
     "label": "Miami Beach Agenda navigator",
@@ -708,7 +708,7 @@
       ],
       "officialSponsors": [],
       "davidInvolved": false,
-      "isNew": true,
+      "isNew": false,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AG"
     },
     {
@@ -738,7 +738,7 @@
         "tanya-bhatt"
       ],
       "davidInvolved": false,
-      "isNew": true,
+      "isNew": false,
       "url": "https://miamibeachagenda.com/agenda/12/09/2026/C7AH"
     },
     {

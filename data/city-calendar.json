@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-11T15:20:53.142Z",
+  "generatedAt": "2026-12-12T03:42:18.056Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-11&end_date=2027-02-09&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-11&end_date=2027-02-10&per_page=50&page=2"
   },
   "items": [
     {
@@ -96,6 +96,17 @@
       "note": ""
     },
     {
+      "id": "399923",
+      "title": "Special City Commission – Live Local Act*",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
+      "startLocal": "2026-12-16T17:00:00",
+      "endLocal": "2026-12-16T19:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/special-city-commission-live-local-act/",
+      "note": ""
+    },
+    {
       "id": "399721",
       "title": "Special Magistrate Hearings",
       "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
@@ -148,6 +159,17 @@
       "location": "City Manager’s Large Conference Room, 1700 Convention Center Drive, Miami Beach",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/general-obligation-bond-oversight-committee/",
+      "note": ""
+    },
+    {
+      "id": "399926",
+      "title": "Transportation, Parking and Bicycle-Pedestrian Facilities Committee",
+      "description": "Hybrid Meeting https://bit.ly/3SUNUsj Meeting ID: 285434409450# Passcode: MDVo4c 1.786.636.1480 Phone Conference ID: 915395453# Miami Beach City Hall 1755 Meridian Avenue, 2 nd Floor Parking Department Conference Room",
+      "startLocal": "2026-12-21T15:30:00",
+      "endLocal": "2026-12-21T17:30:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/transportation-parking-and-bicycle-pedestrian-facilities-committee-4/",
       "note": ""
     }
   ]

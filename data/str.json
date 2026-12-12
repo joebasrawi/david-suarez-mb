@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:24:36.263Z",
+  "generatedAt": "2026-12-12T03:44:27.323Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -9,10 +9,10 @@
     ]
   },
   "counts": {
-    "cases": 589,
+    "cases": 591,
     "licensed": 315,
-    "pending": 119,
-    "buildings": 65,
+    "pending": 121,
+    "buildings": 66,
     "unmapped": 2
   },
   "buildings": [
@@ -25,9 +25,9 @@
         25.790333
       ],
       "licensed": 34,
-      "pending": 7,
+      "pending": 8,
       "closed": 11,
-      "latest": "2026-11-17"
+      "latest": "2026-12-11"
     },
     {
       "id": "STR-0232110620001",
@@ -732,6 +732,19 @@
       "latest": "2026-08-05"
     },
     {
+      "id": "STR-0232260410001",
+      "folio": "0232260410001",
+      "address": "2615 Collins Ave",
+      "center": [
+        -80.125694,
+        25.802718
+      ],
+      "licensed": 0,
+      "pending": 1,
+      "closed": 1,
+      "latest": "2026-12-11"
+    },
+    {
       "id": "STR-0242033780001",
       "folio": "0242033780001",
       "address": "810 7th St",
@@ -870,7 +883,7 @@
         "properties": {
           "id": "STR-0232340800001",
           "licensed": 34,
-          "pending": 7
+          "pending": 8
         },
         "geometry": {
           "type": "Polygon",
@@ -5263,6 +5276,41 @@
               [
                 -80.13478,
                 25.770255
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "STR-0232260410001",
+          "licensed": 0,
+          "pending": 1
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.125516,
+                25.802751
+              ],
+              [
+                -80.125884,
+                25.802866
+              ],
+              [
+                -80.125961,
+                25.802668
+              ],
+              [
+                -80.125593,
+                25.802553
+              ],
+              [
+                -80.125516,
+                25.802751
               ]
             ]
           ]

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399923@davidsuarezmb.com
+DTSTAMP:20261212T034218Z
+DTSTART:20261216T220000Z
+DTEND:20261217T000000Z
+SUMMARY:Special City Commission – Live Local Act
+LOCATION:City Hall Commission Chamber\, 1700 Convention Center Drive\, Mi
+ ami Beach
+DESCRIPTION:Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671
+  Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City
+  Hall 1700 Convention Center Dr\, 3 rd Floor Commission Chamber\nSource 
+ and updates: https://events.miamibeachfl.gov/event/special-city-commissi
+ on-live-local-act/\nSaved calendar entries are one-time copies. Check th
+ e source before attending.
+URL:https://davidsuarezmb.com/events/city-399923/
+END:VEVENT
+END:VCALENDAR

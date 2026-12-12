@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:20:53.142Z",
+  "updatedAt": "2026-12-12T03:42:18.056Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
@@ -93,6 +93,17 @@
       "allDay": false
     },
     {
+      "id": "city-399923",
+      "title": "Special City Commission \u2013 Live Local Act",
+      "start": "2026-12-16T17:00:00-05:00",
+      "end": "2026-12-16T19:00:00-05:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
+      "source": "https://events.miamibeachfl.gov/event/special-city-commission-live-local-act/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
       "id": "city-399721",
       "title": "Special Magistrate Hearings",
       "start": "2026-12-17T09:00:00-05:00",
@@ -159,6 +170,17 @@
       "allDay": false,
       "flyer": "assets/events/julia-tuttle-cleanup-dec19.jpg",
       "flyerAlt": "Post king tide cleanup flyer: December 19, Julia Tuttle Causeway westbound, 8\u201310 AM. RSVP at cleanmiamibeach.org. Closed-toe shoes required; bring a reusable water bottle. Ages under 16 must attend with a guardian. Community service hours provided."
+    },
+    {
+      "id": "city-399926",
+      "title": "Transportation, Parking and Bicycle-Pedestrian Facilities Committee",
+      "start": "2026-12-21T15:30:00-05:00",
+      "end": "2026-12-21T17:30:00-05:00",
+      "location": "See the official event notice for location and participation details.",
+      "description": "Hybrid Meeting https://bit.ly/3SUNUsj Meeting ID: 285434409450# Passcode: MDVo4c 1.786.636.1480 Phone Conference ID: 915395453# Miami Beach City Hall 1755 Meridian Avenue, 2 nd Floor Parking Department Conference Room",
+      "source": "https://events.miamibeachfl.gov/event/transportation-parking-and-bicycle-pedestrian-facilities-committee-4/",
+      "category": "City calendar",
+      "allDay": false
     }
   ]
 }
