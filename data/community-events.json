@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T21:53:28.990Z",
+  "updatedAt": "2026-12-14T14:26:07.654Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
@@ -12,17 +12,6 @@
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
       "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
       "source": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-2/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399713",
-      "title": "Hispanic Affairs Committee",
-      "start": "2026-12-14T17:00:00-05:00",
-      "end": "2026-12-14T19:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
-      "source": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
       "category": "City calendar",
       "allDay": false
     },
@@ -67,28 +56,6 @@
       "location": "See the official event notice for location and participation details.",
       "description": "Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Attorney\u2019s Large Conference Room",
       "source": "https://events.miamibeachfl.gov/event/animal-welfare-committee-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-10104329",
-      "title": "Finance and Economic Resiliency Committee",
-      "start": "2026-12-16T09:30:00-05:00",
-      "end": "2026-12-16T12:30:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/86360595462 Webinar ID: 86360595462# 1.301.715.8592 or 888.475.4499 \u00a0 Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/finance-and-economic-resiliency-committee-2/2026-12-16/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399923",
-      "title": "Special City Commission \u2013 Live Local Act",
-      "start": "2026-12-16T17:00:00-05:00",
-      "end": "2026-12-16T19:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/special-city-commission-live-local-act/",
       "category": "City calendar",
       "allDay": false
     },
@@ -159,6 +126,17 @@
       "allDay": false,
       "flyer": "assets/events/julia-tuttle-cleanup-dec19.jpg",
       "flyerAlt": "Post king tide cleanup flyer: December 19, Julia Tuttle Causeway westbound, 8\u201310 AM. RSVP at cleanmiamibeach.org. Closed-toe shoes required; bring a reusable water bottle. Ages under 16 must attend with a guardian. Community service hours provided."
+    },
+    {
+      "id": "city-399952",
+      "title": "Miami Beach \u00a1Baila! by Commissioner Magazine",
+      "start": "2026-12-20T17:00:00-05:00",
+      "end": "2026-12-20T19:30:00-05:00",
+      "location": "50 Washington Ave, 50 Washington Avenue, Miami Beach",
+      "description": "Join Commissioner Joe Magazine for Miami Beach \u00a1Baila! \u2014 a free, open\u2011air dance event for residents of all ages. Enjoy an evening of salsa, bachata and merengue. Sunday, December 20 Lesson: 5 PM \u2013 5:30 PM Party: 5:30 PM \u2013 7:30 PM South Pointe Park (by the Obstinate Lighthouse) 50 Washington Avenue For more information, join the WhatsApp group at bit.ly/4cnWlai or text 786.697.9182.",
+      "source": "https://events.miamibeachfl.gov/event/miami-beach-baila-by-commissioner-magazine/",
+      "category": "City calendar",
+      "allDay": false
     },
     {
       "id": "city-399926",

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399952@davidsuarezmb.com
+DTSTAMP:20261214T142607Z
+DTSTART:20261220T220000Z
+DTEND:20261221T003000Z
+SUMMARY:Miami Beach ¡Baila! by Commissioner Magazine
+LOCATION:50 Washington Ave\, 50 Washington Avenue\, Miami Beach
+DESCRIPTION:Join Commissioner Joe Magazine for Miami Beach ¡Baila! — a
+  free\, open‑air dance event for residents of all ages. Enjoy an eveni
+ ng of salsa\, bachata and merengue. Sunday\, December 20 Lesson: 5 PM 
+ – 5:30 PM Party: 5:30 PM – 7:30 PM South Pointe Park (by the Obstina
+ te Lighthouse) 50 Washington Avenue For more information\, join the What
+ sApp group at bit.ly/4cnWlai or text 786.697.9182.\nSource and updates: 
+ https://events.miamibeachfl.gov/event/miami-beach-baila-by-commissioner-
+ magazine/\nSaved calendar entries are one-time copies. Check the source 
+ before attending.
+URL:https://davidsuarezmb.com/events/city-399952/
+END:VEVENT
+END:VCALENDAR
