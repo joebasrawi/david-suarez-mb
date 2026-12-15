@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-14T14:26:07.654Z",
+  "generatedAt": "2026-12-15T14:06:58.385Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-14&end_date=2027-02-12&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-15&end_date=2027-02-13&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "399900",
-      "title": "Special Magistrate Hearings",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "startLocal": "2026-12-14T09:00:00",
-      "endLocal": "2026-12-14T17:00:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-2/",
-      "note": ""
-    },
     {
       "id": "10104233",
       "title": "Historic Preservation Board*",
@@ -52,14 +41,14 @@
       "note": ""
     },
     {
-      "id": "399719",
-      "title": "Animal Welfare Committee",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Attorney’s Large Conference Room",
-      "startLocal": "2026-12-15T17:00:00",
-      "endLocal": "2026-12-15T19:00:00",
+      "id": "399991",
+      "title": "41st Street BID Executive Committee",
+      "description": "Zoom Meeting https://us02web.zoom.us/meeting/register/Oy1zTcXwQS2tn3DF68A4sQ",
+      "startLocal": "2026-12-16T10:30:00",
+      "endLocal": "2026-12-16T11:30:00",
       "location": "",
       "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/animal-welfare-committee-3/",
+      "url": "https://events.miamibeachfl.gov/event/41st-street-bid-executive-committee/",
       "note": ""
     },
     {
@@ -137,6 +126,17 @@
       "location": "",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/transportation-parking-and-bicycle-pedestrian-facilities-committee-4/",
+      "note": ""
+    },
+    {
+      "id": "399956",
+      "title": "Hispanic Affairs Committee",
+      "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
+      "startLocal": "2026-12-21T17:00:00",
+      "endLocal": "2026-12-21T19:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
       "note": ""
     }
   ]

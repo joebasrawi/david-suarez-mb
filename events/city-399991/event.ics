@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-399991@davidsuarezmb.com
+DTSTAMP:20261215T140658Z
+DTSTART:20261216T153000Z
+DTEND:20261216T163000Z
+SUMMARY:41st Street BID Executive Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Zoom Meeting https://us02web.zoom.us/meeting/register/Oy1zTcX
+ wQS2tn3DF68A4sQ\nSource and updates: https://events.miamibeachfl.gov/eve
+ nt/41st-street-bid-executive-committee/\nSaved calendar entries are one-
+ time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-399991/
+END:VEVENT
+END:VCALENDAR
