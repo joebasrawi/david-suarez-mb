@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:10:12.064Z",
+  "generatedAt": "2026-12-16T08:43:17.288Z",
   "youtube": {
     "items": [
       {
@@ -55,13 +55,20 @@
   "agenda": {
     "nextMeeting": {
       "type": "City Commission",
-      "date": "2026-12-16",
+      "date": "2026-12-09",
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach, FL 33139",
-      "itemCount": 1,
-      "url": "https://miamibeachagenda.com/agenda/december/16/2026",
-      "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=999216"
+      "itemCount": 185,
+      "url": "https://miamibeachagenda.com/agenda/december/9/2026",
+      "officialAgendaUrl": "https://miamibeachfl.primegov.com/Portal/Meeting?meetingTemplateId=6294"
     },
-    "commissionMeetings": []
+    "commissionMeetings": [
+      {
+        "title": "City Commission*",
+        "startLocal": "2027-02-03T08:30:00",
+        "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+        "url": "https://events.miamibeachfl.gov/event/city-commission-3/2027-02-03/"
+      }
+    ]
   },
   "news": {
     "items": [

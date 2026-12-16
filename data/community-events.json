@@ -1,42 +1,9 @@
 {
-  "updatedAt": "2026-12-15T14:06:58.385Z",
+  "updatedAt": "2026-12-16T08:40:51.779Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-10104233",
-      "title": "Historic Preservation Board",
-      "start": "2026-12-15T09:00:00-05:00",
-      "end": "2026-12-15T17:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82273941924 Access ID: 82273941924# 1.305.224.1968 or .888.475.4499 \u00a0 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/historic-preservation-board/2026-12-15/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399715",
-      "title": "Lincoln Road Business Improvement District Executive Committee",
-      "start": "2026-12-15T10:00:00-05:00",
-      "end": "2026-12-15T11:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://zoom.us/j/4744547055?pwd=YXo1TmUrR0ZNMmJYNlVLZVVEVjczZz09 Meeting ID: 4744547055# Password: 808879 1.301.715.8592",
-      "source": "https://events.miamibeachfl.gov/event/lincoln-road-business-improvement-district-executive-committee-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399717",
-      "title": "Public Safety and Neighborhood Quality of Life Committee",
-      "start": "2026-12-15T14:00:00-05:00",
-      "end": "2026-12-15T17:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/87833352956 Webinar ID: 87833352956# 1.312.626.6799 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/public-safety-and-neighborhood-quality-of-life-committee-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-399991",
       "title": "41st Street BID Executive Committee",
@@ -146,6 +113,17 @@
       "location": "See the official event notice for location and participation details.",
       "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
       "source": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
+      "id": "city-10107973",
+      "title": "City Commission",
+      "start": "2027-02-03T08:30:00-05:00",
+      "end": "2027-02-03T17:00:00-05:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 888.475.4499 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
+      "source": "https://events.miamibeachfl.gov/event/city-commission-3/2027-02-03/",
       "category": "City calendar",
       "allDay": false
     }
