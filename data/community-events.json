@@ -1,20 +1,9 @@
 {
-  "updatedAt": "2026-12-16T08:40:51.779Z",
+  "updatedAt": "2026-12-17T06:04:20.714Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-399991",
-      "title": "41st Street BID Executive Committee",
-      "start": "2026-12-16T10:30:00-05:00",
-      "end": "2026-12-16T11:30:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://us02web.zoom.us/meeting/register/Oy1zTcXwQS2tn3DF68A4sQ",
-      "source": "https://events.miamibeachfl.gov/event/41st-street-bid-executive-committee/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-399721",
       "title": "Special Magistrate Hearings",

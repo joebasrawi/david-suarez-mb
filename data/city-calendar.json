@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-16T08:40:51.779Z",
+  "generatedAt": "2026-12-17T06:04:20.714Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-16&end_date=2027-02-14&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-17&end_date=2027-02-15&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "399991",
-      "title": "41st Street BID Executive Committee",
-      "description": "Zoom Meeting https://us02web.zoom.us/meeting/register/Oy1zTcXwQS2tn3DF68A4sQ",
-      "startLocal": "2026-12-16T10:30:00",
-      "endLocal": "2026-12-16T11:30:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/41st-street-bid-executive-committee/",
-      "note": ""
-    },
     {
       "id": "399721",
       "title": "Special Magistrate Hearings",

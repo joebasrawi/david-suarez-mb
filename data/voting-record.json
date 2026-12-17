@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T01:48:38.824Z",
+  "generatedAt": "2026-12-17T06:06:36.469Z",
   "source": {
     "label": "City of Miami Beach PrimeGov approved minutes",
     "url": "https://miamibeachfl.primegov.com/public/portal",
@@ -9,248 +9,367 @@
     "startDate": "2026-01-01",
     "throughDate": "2026-11-30",
     "meetingCount": 16,
-    "publishedMinutesCount": 14,
-    "pendingMinutesCount": 2
+    "publishedMinutesCount": 15,
+    "pendingMinutesCount": 1
   },
-  "through": "2026-11-16",
-  "separate": 276,
-  "consent": 396,
+  "through": "2026-11-18",
+  "separate": 322,
+  "consent": 463,
   "skipped": 3,
-  "unlisted": 26,
+  "unlisted": 28,
   "members": {
     "steven-meiner": {
-      "yes": 272,
-      "no": 4,
+      "yes": 317,
+      "no": 5,
       "absent": 0,
       "recused": 0,
-      "sponsored": 165,
+      "sponsored": 188,
       "with": {
         "tanya-bhatt": [
-          13,
-          22
+          19,
+          29
         ],
         "laura-dominguez": [
-          16,
-          22
+          22,
+          29
         ],
         "alex-fernandez": [
-          19,
-          22
+          23,
+          29
         ],
         "joseph-magazine": [
-          17,
-          22
+          23,
+          29
         ],
         "monica-matteo-salinas": [
-          15,
-          22
+          20,
+          29
         ],
         "david-suarez": [
-          10,
-          22
+          13,
+          29
         ]
       }
     },
     "monica-matteo-salinas": {
-      "yes": 271,
-      "no": 5,
+      "yes": 316,
+      "no": 6,
       "absent": 0,
       "recused": 0,
-      "sponsored": 263,
+      "sponsored": 297,
       "with": {
         "steven-meiner": [
-          15,
-          22
+          20,
+          29
         ],
         "tanya-bhatt": [
-          18,
-          22
+          24,
+          29
         ],
         "laura-dominguez": [
-          17,
-          22
+          23,
+          29
         ],
         "alex-fernandez": [
-          14,
-          22
+          18,
+          29
         ],
         "joseph-magazine": [
-          16,
-          22
+          22,
+          29
         ],
         "david-suarez": [
-          5,
-          22
+          6,
+          29
         ]
       }
     },
     "laura-dominguez": {
-      "yes": 271,
+      "yes": 317,
       "no": 4,
       "absent": 0,
       "recused": 1,
-      "sponsored": 283,
+      "sponsored": 317,
       "with": {
         "steven-meiner": [
-          16,
-          22
+          22,
+          29
         ],
         "tanya-bhatt": [
-          19,
-          22
+          26,
+          29
         ],
         "alex-fernandez": [
-          15,
-          22
+          20,
+          29
         ],
         "joseph-magazine": [
-          15,
-          22
+          22,
+          29
         ],
         "monica-matteo-salinas": [
-          17,
-          22
+          23,
+          29
         ],
         "david-suarez": [
-          6,
-          22
+          8,
+          29
         ]
       }
     },
     "alex-fernandez": {
-      "yes": 266,
-      "no": 3,
+      "yes": 310,
+      "no": 5,
       "absent": 5,
       "recused": 2,
-      "sponsored": 426,
+      "sponsored": 473,
       "with": {
         "steven-meiner": [
-          19,
-          22
+          23,
+          29
         ],
         "tanya-bhatt": [
-          12,
-          22
+          17,
+          29
         ],
         "laura-dominguez": [
-          15,
-          22
+          20,
+          29
         ],
         "joseph-magazine": [
-          18,
-          22
+          23,
+          29
         ],
         "monica-matteo-salinas": [
-          14,
-          22
+          18,
+          29
         ],
         "david-suarez": [
-          11,
-          22
+          13,
+          29
         ]
       }
     },
     "tanya-bhatt": {
-      "yes": 269,
+      "yes": 315,
       "no": 7,
       "absent": 0,
       "recused": 0,
-      "sponsored": 350,
+      "sponsored": 396,
       "with": {
         "steven-meiner": [
-          13,
-          22
+          19,
+          29
         ],
         "laura-dominguez": [
-          19,
-          22
+          26,
+          29
         ],
         "alex-fernandez": [
-          12,
-          22
+          17,
+          29
         ],
         "joseph-magazine": [
-          14,
-          22
+          21,
+          29
         ],
         "monica-matteo-salinas": [
-          18,
-          22
+          24,
+          29
         ],
         "david-suarez": [
-          3,
-          22
+          5,
+          29
         ]
       }
     },
     "david-suarez": {
-      "yes": 259,
-      "no": 12,
+      "yes": 300,
+      "no": 17,
       "absent": 5,
       "recused": 0,
-      "sponsored": 231,
+      "sponsored": 267,
       "with": {
         "steven-meiner": [
-          10,
-          22
+          13,
+          29
         ],
         "tanya-bhatt": [
-          3,
-          22
+          5,
+          29
         ],
         "laura-dominguez": [
-          6,
-          22
+          8,
+          29
         ],
         "alex-fernandez": [
-          11,
-          22
+          13,
+          29
         ],
         "joseph-magazine": [
-          9,
-          22
+          11,
+          29
         ],
         "monica-matteo-salinas": [
-          5,
-          22
+          6,
+          29
         ]
       }
     },
     "joseph-magazine": {
-      "yes": 271,
+      "yes": 317,
       "no": 5,
       "absent": 0,
       "recused": 0,
-      "sponsored": 194,
+      "sponsored": 215,
       "with": {
         "steven-meiner": [
-          17,
-          22
+          23,
+          29
         ],
         "tanya-bhatt": [
-          14,
-          22
+          21,
+          29
         ],
         "laura-dominguez": [
-          15,
-          22
+          22,
+          29
         ],
         "alex-fernandez": [
-          18,
-          22
+          23,
+          29
         ],
         "monica-matteo-salinas": [
-          16,
-          22
+          22,
+          29
         ],
         "david-suarez": [
-          9,
-          22
+          11,
+          29
         ]
       }
     }
   },
   "splits": [
+    {
+      "id": "2026-11-18-c2-a",
+      "date": "2026-11-18",
+      "number": "C2 A",
+      "title": "Picks a vendor for 1040 Lincoln Road",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-11-18-c4-i",
+      "date": "2026-11-18",
+      "number": "C4 I",
+      "title": "Consider renaming the pickleball courts at the Miami Beach golf club as the dan gelber pickleball courts",
+      "outcome": "Referred",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-11-18-c7-ai",
+      "date": "2026-11-18",
+      "number": "C7 AI",
+      "title": "Waives the annual zoning cycle on a five-sevenths vote pursuant to section 2.3.2 of the land development regulations, upon a determination that an emergency exists, for the…",
+      "outcome": "Passed",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "No",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-11-18-c7-as",
+      "date": "2026-11-18",
+      "number": "C7 AS",
+      "title": "Appoints Mayor Steven Meiner as the City of Miami Beach’s representative on the governing board of the Miami-Dade transportation planning organization",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-11-18-r5-f",
+      "date": "2026-11-18",
+      "number": "R5 F",
+      "title": "Changes the city code on miscellaneous offenses",
+      "outcome": "Passed",
+      "tally": "5-2",
+      "votes": {
+        "steven-meiner": "No",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "No"
+      }
+    },
+    {
+      "id": "2026-11-18-r7-g",
+      "date": "2026-11-18",
+      "number": "R7 G",
+      "title": "Accepts on a five-sevenths vote, following a duly noticed public hearing held pursuant to chapter 7, article II, section 7.2.16.2.e of the Miami Beach resiliency code, the…",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "No",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "Yes",
+        "david-suarez": "Yes"
+      }
+    },
+    {
+      "id": "2026-11-18-r7-n",
+      "date": "2026-11-18",
+      "number": "R7 N",
+      "title": "Directs the administration to explore options to improve vehicular and pedestrian traffic conditions at the Miami Beach convention center",
+      "outcome": "Passed",
+      "tally": "6-1",
+      "votes": {
+        "steven-meiner": "Yes",
+        "tanya-bhatt": "Yes",
+        "laura-dominguez": "Yes",
+        "alex-fernandez": "Yes",
+        "joseph-magazine": "Yes",
+        "monica-matteo-salinas": "No",
+        "david-suarez": "Yes"
+      }
+    },
     {
       "id": "2026-10-14-r5-a",
       "date": "2026-10-14",
