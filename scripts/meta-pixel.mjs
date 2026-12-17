@@ -1,5 +1,5 @@
 // Public Meta Events Manager dataset ID. An empty value disables the integration.
-export const pixelId = '';
+export const pixelId = '123788220589286';
 
 export const pixelNotice = pixelId ? '<p>We use the Meta Pixel to measure which Facebook and Instagram ads lead to visits. Meta receives the page URL, referring page, IP address and browser information. Meta may use cookies to match visits to your account and personalize ads. You can manage these settings in <a href="https://www.facebook.com/adpreferences/" target="_blank" rel="noreferrer">Meta’s ad preferences</a>.</p>' : '';
 
