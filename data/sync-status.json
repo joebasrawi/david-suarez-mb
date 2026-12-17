@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:27:33.193Z",
+  "generatedAt": "2026-12-17T22:17:37.987Z",
   "source": {
     "label": "Public data publishing workflow",
     "url": "https://github.com/joebasrawi/david-suarez-mb/actions/workflows/sync-public-data.yml"
@@ -8,72 +8,74 @@
     {
       "name": "youtube",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:03.442Z"
+      "checkedAt": "2026-12-17T22:13:41.816Z"
     },
     {
       "name": "calendar",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:03.878Z"
+      "checkedAt": "2026-12-17T22:13:42.578Z"
     },
     {
       "name": "agendas",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:05.778Z"
+      "checkedAt": "2026-12-17T22:13:44.559Z"
     },
     {
       "name": "actions",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:21.183Z"
+      "checkedAt": "2026-12-17T22:13:57.759Z"
     },
     {
       "name": "news",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:22.231Z"
+      "checkedAt": "2026-12-17T22:13:58.689Z"
     },
     {
       "name": "projects",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:40.990Z"
+      "checkedAt": "2026-12-17T22:14:17.340Z"
     },
     {
       "name": "neighborhoods",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:45.136Z"
+      "checkedAt": "2026-12-17T22:14:17.460Z"
     },
     {
       "name": "records",
       "status": "success",
-      "checkedAt": "2026-12-17T13:24:45.848Z"
+      "checkedAt": "2026-12-17T22:14:18.733Z"
     },
     {
       "name": "live-local",
-      "status": "success",
-      "checkedAt": "2026-12-17T13:25:51.662Z"
+      "status": "failed",
+      "checkedAt": "2026-12-17T22:15:21.777Z",
+      "message": "The source could not be refreshed. The last validated snapshot remains available."
     },
     {
       "name": "development",
       "status": "success",
-      "checkedAt": "2026-12-17T13:26:52.713Z"
+      "checkedAt": "2026-12-17T22:16:38.462Z"
     },
     {
       "name": "flood",
       "status": "success",
-      "checkedAt": "2026-12-17T13:26:53.249Z"
+      "checkedAt": "2026-12-17T22:16:38.927Z"
     },
     {
       "name": "around",
-      "status": "success",
-      "checkedAt": "2026-12-17T13:26:55.137Z"
+      "status": "failed",
+      "checkedAt": "2026-12-17T22:16:39.898Z",
+      "message": "The source could not be refreshed. The last validated snapshot remains available."
     },
     {
       "name": "str",
       "status": "success",
-      "checkedAt": "2026-12-17T13:27:32.829Z"
+      "checkedAt": "2026-12-17T22:17:37.588Z"
     },
     {
       "name": "addresses",
       "status": "success",
-      "checkedAt": "2026-12-17T13:27:32.833Z"
+      "checkedAt": "2026-12-17T22:17:37.593Z"
     }
   ]
 }

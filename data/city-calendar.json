@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:24:03.877Z",
+  "generatedAt": "2026-12-17T22:13:42.576Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
@@ -60,6 +60,17 @@
       "location": "City Manager’s Large Conference Room, 1700 Convention Center Drive, Miami Beach",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/general-obligation-bond-oversight-committee/",
+      "note": ""
+    },
+    {
+      "id": "400102",
+      "title": "Site Visit – Parking & Street Markings at Sazon Cubano",
+      "description": "Sazon Cubano 7305 Collins Avenue",
+      "startLocal": "2026-12-18T13:00:00",
+      "endLocal": "2026-12-18T15:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/site-visit-parking-street-markings-at-sazon-cubano/",
       "note": ""
     },
     {
