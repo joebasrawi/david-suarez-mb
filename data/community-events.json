@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T06:04:20.714Z",
+  "updatedAt": "2026-12-17T13:24:03.877Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
@@ -71,17 +71,6 @@
       "allDay": false,
       "flyer": "assets/events/julia-tuttle-cleanup-dec19.jpg",
       "flyerAlt": "Post king tide cleanup flyer: December 19, Julia Tuttle Causeway westbound, 8\u201310 AM. RSVP at cleanmiamibeach.org. Closed-toe shoes required; bring a reusable water bottle. Ages under 16 must attend with a guardian. Community service hours provided."
-    },
-    {
-      "id": "city-399952",
-      "title": "Miami Beach \u00a1Baila! by Commissioner Magazine",
-      "start": "2026-12-20T17:00:00-05:00",
-      "end": "2026-12-20T19:30:00-05:00",
-      "location": "50 Washington Ave, 50 Washington Avenue, Miami Beach",
-      "description": "Join Commissioner Joe Magazine for Miami Beach \u00a1Baila! \u2014 a free, open\u2011air dance event for residents of all ages. Enjoy an evening of salsa, bachata and merengue. Sunday, December 20 Lesson: 5 PM \u2013 5:30 PM Party: 5:30 PM \u2013 7:30 PM South Pointe Park (by the Obstinate Lighthouse) 50 Washington Avenue For more information, join the WhatsApp group at bit.ly/4cnWlai or text 786.697.9182.",
-      "source": "https://events.miamibeachfl.gov/event/miami-beach-baila-by-commissioner-magazine/",
-      "category": "City calendar",
-      "allDay": false
     },
     {
       "id": "city-399926",
