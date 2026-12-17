@@ -92,6 +92,8 @@ You can turn off personalized ads in|Puede desactivar los anuncios personalizado
 Google’s ad settings|la configuración de anuncios de Google
 , and stop Google Analytics with|, y detener Google Analytics con
 Google’s opt-out add-on|el complemento de exclusión de Google
+We use the Meta Pixel to measure which Facebook and Instagram ads lead to visits. Meta receives the page URL, referring page, IP address and browser information. Meta may use cookies to match visits to your account and personalize ads. You can manage these settings in|Usamos el píxel de Meta para medir qué anuncios de Facebook e Instagram generan visitas. Meta recibe la dirección de la página, la página de origen, la dirección IP y datos del navegador. Meta puede usar cookies para asociar las visitas con su cuenta y personalizar los anuncios. Puede ajustar estas opciones en
+Meta’s ad preferences|las preferencias de anuncios de Meta
 How we use it|Cómo la usamos
 We use your email address to send updates from David about Miami Beach. We use your mobile number only if you check the box to get text messages, and only to send those updates.|Usamos su correo electrónico para enviarle actualizaciones de David sobre Miami Beach. Usamos su número de celular solo si marca la casilla para recibir mensajes de texto, y solo para enviar esas actualizaciones.
 Text messages|Mensajes de texto
