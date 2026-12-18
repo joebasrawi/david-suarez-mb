@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "David Suarez · Miami Beach",
+  "short_name": "David Suarez",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "icons": [
+    {"src": "/assets/david-suarez-dark-192.png", "sizes": "192x192", "type": "image/png"}
+  ]
+}

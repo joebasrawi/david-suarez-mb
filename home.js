@@ -1,3 +1,4 @@
+import {initNotifications} from './notifications.js?v=8f33ab66b4';
 import {renderHomeVideos} from './home-videos.js?v=b836323983';
 import {json, escape as e, date, newsExcerpt, commissionStatus, plainItem} from './shared.js?v=583965785a';
 import {phaseColor,legendMarkup,pointInFeature,neighborhoods,installBasemap,boundaryLayer,groupMapPoints} from './city-map.js?v=094b460af6';
@@ -235,7 +236,7 @@ function initSignupPopup(section,endpoint){
  dialog.innerHTML='<button class="signup-close" type="button" aria-label="Close">×</button><h2 id="signup-popup-title">Stay informed</h2><p class="signup-lede">Get updates from David on what’s happening in Miami Beach.</p>';
  const form=section.querySelector('form').cloneNode(true);
  form.querySelector('.signup-status').textContent='';
- dialog.append(form);
+ dialog.append(section.querySelector('.device-updates').cloneNode(true), form);
  document.body.append(dialog);
  const close=()=>{if(dialog.open)dialog.close();};
  dialog.addEventListener('close',()=>{if(!signupMemory().signedUp)remember({dismissedAt:Date.now()});});
@@ -305,6 +306,7 @@ function initSignup(){
  bindSignup(section.querySelector('form'),endpoint);
 }
 initSignup();
+initNotifications();
 // "Right now" strip: each item can carry data-until (YYYY-MM-DD, local). Expired items drop out,
 // the strip disappears when empty, and closing it hides this set of items until the set changes.
 function initNowStrip(){

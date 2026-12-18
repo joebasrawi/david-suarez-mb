@@ -135,6 +135,7 @@
 }
 @media(prefers-reduced-motion:reduce) { .coastal-film { transition:none; } }
 /* Stay informed signup */
+.home-cinematic .home-signup h2, .home-cinematic .signup-popup h2 { color:var(--text); }
 .home-signup[hidden] { display:none; }
 .home-signup { background:var(--panel); color:var(--text); padding:56px 0; }
 .home-signup .signup-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:40px; align-items:start; }
@@ -191,3 +192,14 @@
  .signup-popup h2 { font-size:25px; }
 }
 .signup-popup:focus { outline:none; }
+
+/* Browser notifications are independent of the contact form. */
+.device-updates[hidden] { display:none; }
+.device-updates { display:grid; justify-items:start; gap:6px; padding-top:18px; margin-top:22px; border-top:1px solid var(--rule); font-size:16px; line-height:1.4; }
+.device-updates strong { font-weight:600; }
+.device-updates span { font-size:15px; color:var(--subtle); }
+.device-updates button { min-height:44px; margin-top:6px; padding:8px 18px; font:inherit; font-weight:500; color:var(--text); border:1px solid var(--subtle); border-radius:24px; background:transparent; cursor:pointer; }
+.device-updates button:hover { background:var(--selected); }
+.device-updates button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.device-updates button:disabled { cursor:progress; }
+.signup-popup .device-updates { margin:0 0 20px; padding:0 0 20px; border-top:0; border-bottom:1px solid var(--rule); }
