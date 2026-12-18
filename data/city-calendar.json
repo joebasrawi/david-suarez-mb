@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T05:34:48.204Z",
+  "generatedAt": "2026-12-18T22:08:41.046Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
@@ -38,6 +38,28 @@
       "location": "",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
+      "note": ""
+    },
+    {
+      "id": "400128",
+      "title": "Christmas Day",
+      "description": "City Hall Closed",
+      "startLocal": "2026-12-25T08:00:00",
+      "endLocal": "2026-12-25T17:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/christmas-day/",
+      "note": ""
+    },
+    {
+      "id": "400130",
+      "title": "New Years Day",
+      "description": "City Hall Closed",
+      "startLocal": "2027-01-01T08:00:00",
+      "endLocal": "2027-01-01T17:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/new-years-day/",
       "note": ""
     },
     {

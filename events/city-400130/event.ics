@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400130@davidsuarezmb.com
+DTSTAMP:20261218T220841Z
+DTSTART:20270101T130000Z
+DTEND:20270101T220000Z
+SUMMARY:New Years Day
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:City Hall Closed\nSource and updates: https://events.miamibea
+ chfl.gov/event/new-years-day/\nSaved calendar entries are one-time copie
+ s. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400130/
+END:VEVENT
+END:VCALENDAR

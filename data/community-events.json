@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:34:48.204Z",
+  "updatedAt": "2026-12-18T22:08:41.046Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
@@ -47,6 +47,28 @@
       "location": "See the official event notice for location and participation details.",
       "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
       "source": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
+      "id": "city-400128",
+      "title": "Christmas Day",
+      "start": "2026-12-25T08:00:00-05:00",
+      "end": "2026-12-25T17:00:00-05:00",
+      "location": "See the official event notice for location and participation details.",
+      "description": "City Hall Closed",
+      "source": "https://events.miamibeachfl.gov/event/christmas-day/",
+      "category": "City calendar",
+      "allDay": false
+    },
+    {
+      "id": "city-400130",
+      "title": "New Years Day",
+      "start": "2027-01-01T08:00:00-05:00",
+      "end": "2027-01-01T17:00:00-05:00",
+      "location": "See the official event notice for location and participation details.",
+      "description": "City Hall Closed",
+      "source": "https://events.miamibeachfl.gov/event/new-years-day/",
       "category": "City calendar",
       "allDay": false
     },

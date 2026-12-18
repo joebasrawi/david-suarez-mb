@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400128@davidsuarezmb.com
+DTSTAMP:20261218T220841Z
+DTSTART:20261225T130000Z
+DTEND:20261225T220000Z
+SUMMARY:Christmas Day
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:City Hall Closed\nSource and updates: https://events.miamibea
+ chfl.gov/event/christmas-day/\nSaved calendar entries are one-time copie
+ s. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400128/
+END:VEVENT
+END:VCALENDAR
