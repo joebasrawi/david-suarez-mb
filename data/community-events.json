@@ -1,64 +1,9 @@
 {
-  "updatedAt": "2026-12-17T22:13:42.576Z",
+  "updatedAt": "2026-12-18T05:34:48.204Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-399721",
-      "title": "Special Magistrate Hearings",
-      "start": "2026-12-17T09:00:00-05:00",
-      "end": "2026-12-17T17:00:00-05:00",
-      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
-      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
-      "source": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-9/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-392568",
-      "title": "West Avenue Phase II Neighborhood Improvement Project: Latest Updates & Community Discussion",
-      "start": "2026-12-17T11:00:00-05:00",
-      "end": "2026-12-17T11:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Join Commissioner Alex J. Fernandez for a virtual community meeting to explore progress, upcoming plans and a review of construction site updates for the West Avenue Phase II Neighborhood Improvement Project. Thursday, December 17 11 AM Zoom link: https://us06web.zoom.us/j/82324069554",
-      "source": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project-latest-updates-community-discussion-7/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399723",
-      "title": "West Avenue Phase II Neighborhood Improvement Project",
-      "start": "2026-12-17T11:00:00-05:00",
-      "end": "2026-12-17T12:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Zoom Meeting https://us06web.zoom.us/j/82324069554",
-      "source": "https://events.miamibeachfl.gov/event/west-avenue-phase-ii-neighborhood-improvement-project/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399725",
-      "title": "Special Events Community Reviews",
-      "start": "2026-12-17T14:00:00-05:00",
-      "end": "2026-12-17T15:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Microsoft Teams Meeting http://bit.ly/4xMFeaD Meeting ID: 254413135646867# Passcode: oe74mF7r 1.786.636.1480 Access ID: 695213131#",
-      "source": "https://events.miamibeachfl.gov/event/special-events-community-reviews-3/",
-      "category": "City calendar",
-      "allDay": false
-    },
-    {
-      "id": "city-399727",
-      "title": "General Obligation Bond Oversight Committee",
-      "start": "2026-12-17T16:00:00-05:00",
-      "end": "2026-12-17T18:00:00-05:00",
-      "location": "City Manager\u2019s Large Conference Room, 1700 Convention Center Drive, Miami Beach",
-      "description": "Hybrid Meeting https://us02web.zoom.us/j/7265621380?omn=88619478810 Miami Beach City Hall 1700 Convention Center Drive, 4 th Floor City Manager\u2019s Large Conference Room",
-      "source": "https://events.miamibeachfl.gov/event/general-obligation-bond-oversight-committee/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "city-400102",
       "title": "Site Visit \u2013 Parking & Street Markings at Sazon Cubano",
