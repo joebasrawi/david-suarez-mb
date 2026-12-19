@@ -70,6 +70,25 @@ Watch episode|Ver episodio
 David’s office|Oficina de David
 Contact David’s office|Contactar a la oficina de David
 Stay informed|Manténgase informado
+Website updates on this device|Novedades del sitio en este dispositivo
+No email or phone number needed.|No necesita correo ni teléfono.
+Turn on notifications|Activar notificaciones
+Turn off notifications|Desactivar notificaciones
+Notifications are on.|Las notificaciones están activadas.
+Notifications are still off.|Las notificaciones siguen desactivadas.
+Notifications are blocked. Allow them in your browser or device settings, then come back here.|Las notificaciones están bloqueadas. Permítalas en los ajustes del navegador o del dispositivo y vuelva aquí.
+In Safari, tap Share, then Add to Home Screen. Open the saved site and choose Stay informed.|En Safari, toque Compartir y luego Agregar a inicio. Abra el sitio desde la pantalla de inicio y elija Manténgase informado.
+This browser can’t receive website notifications. You can still sign up by email.|Este navegador no admite notificaciones del sitio. Puede registrarse por correo electrónico.
+Couldn’t check notifications. Check your connection and try again.|No se pudieron verificar las notificaciones. Revise su conexión e inténtelo de nuevo.
+Checking notifications…|Verificando notificaciones…
+Waiting for permission…|Esperando permiso…
+Turning on notifications…|Activando notificaciones…
+Couldn’t turn on notifications. Check your connection and try again.|No se pudieron activar las notificaciones. Revise su conexión e inténtelo de nuevo.
+Turning off notifications…|Desactivando notificaciones…
+Notifications are off. You can also remove permission in your browser settings.|Las notificaciones están desactivadas. También puede revocar el permiso en los ajustes del navegador.
+Couldn’t turn off notifications. Try again or block them in your settings.|No se pudieron desactivar las notificaciones. Inténtelo de nuevo o bloquéelas en los ajustes.
+If you turn on notifications, we store your browser’s delivery address and encryption keys with Cloudflare, separately from email and text sign-ups. We use them only for website updates. Your browser checks the subscription when you return to the homepage.|Si activa las notificaciones, guardamos en Cloudflare la dirección de entrega y las claves de cifrado de su navegador, por separado de los registros de correo y mensajes de texto. Solo las usamos para novedades del sitio. El navegador verifica la suscripción cuando vuelve a la página de inicio.
+Choose “Turn off notifications” under “Stay informed” to remove your subscription. You can also block notifications in your device settings. We delete subscriptions after a year without confirmation.|Elija “Desactivar notificaciones” en “Manténgase informado” para cancelar su suscripción. También puede bloquearlas en los ajustes del dispositivo. Eliminamos las suscripciones después de un año sin confirmación.
 Get updates from David on what’s happening in Miami Beach.|Reciba noticias de David sobre lo que pasa en Miami Beach.
 First name|Nombre
 Last name|Apellido
