@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-18T22:08:41.046Z",
+  "generatedAt": "2026-12-19T05:25:34.263Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-18&end_date=2027-02-16&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-19&end_date=2027-02-17&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "400102",
-      "title": "Site Visit – Parking & Street Markings at Sazon Cubano",
-      "description": "Sazon Cubano 7305 Collins Avenue",
-      "startLocal": "2026-12-18T13:00:00",
-      "endLocal": "2026-12-18T15:00:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/site-visit-parking-street-markings-at-sazon-cubano/",
-      "note": ""
-    },
     {
       "id": "399926",
       "title": "Transportation, Parking and Bicycle-Pedestrian Facilities Committee",

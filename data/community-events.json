@@ -1,20 +1,9 @@
 {
-  "updatedAt": "2026-12-18T22:08:41.046Z",
+  "updatedAt": "2026-12-19T05:25:34.263Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
   "items": [
-    {
-      "id": "city-400102",
-      "title": "Site Visit \u2013 Parking & Street Markings at Sazon Cubano",
-      "start": "2026-12-18T13:00:00-05:00",
-      "end": "2026-12-18T15:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "Sazon Cubano 7305 Collins Avenue",
-      "source": "https://events.miamibeachfl.gov/event/site-visit-parking-street-markings-at-sazon-cubano/",
-      "category": "City calendar",
-      "allDay": false
-    },
     {
       "id": "julia-tuttle-cleanup",
       "title": "Julia Tuttle Causeway Shoreline Cleanup",
