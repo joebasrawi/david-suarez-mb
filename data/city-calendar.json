@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T05:52:00.523Z",
+  "generatedAt": "2026-12-21T15:43:12.217Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
@@ -22,8 +22,8 @@
       "id": "399956",
       "title": "Hispanic Affairs Committee",
       "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
-      "startLocal": "2026-12-21T17:00:00",
-      "endLocal": "2026-12-21T19:00:00",
+      "startLocal": "2026-12-23T17:00:00",
+      "endLocal": "2026-12-23T19:00:00",
       "location": "",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
