@@ -1,35 +1,18 @@
-// Save the church: the page, the letter it shows, and the Worker's /letter route against a fake Resend.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {handle, drainQueue} from '../worker/src/index.js';
 import {validateLetter, buildEmail, sameAddress, LETTER, SUBJECT} from '../worker/src/letter.js';
-import {spanish} from '../locales/es.js';
 const root = new URL('../', import.meta.url);
 const read = file => readFile(new URL(file, root), 'utf8');
 
-// Page: every line of the letter is shown, the form has its fields, and the endpoint is wired.
+// Shared campaign links must no longer offer a form.
 const html = await read('save-the-church/index.html');
-for (const line of LETTER) assert.ok(html.includes(line.replace(/&/g, '&amp;').replace(/'/g, '&#039;')), `page shows "${line.slice(0, 30)}"`);
-assert.ok(/<input name="updates" type="checkbox" value="yes">/.test(html), 'updates is an unchecked box');
-for (const name of ['firstName', 'lastName', 'email', 'note', 'updates', 'website']) assert.ok(html.includes(`name="${name}"`), `field ${name}`);
-assert.ok(html.includes('data-letter-endpoint="'), 'form carries the Worker endpoint');
-assert.ok(html.includes('<a href="../privacy/">Privacy</a>'), 'form links the privacy page');
-assert.ok((await read('sitemap.xml')).includes('https://davidsuarezmb.com/save-the-church/'));
-assert.ok((await read('privacy/index.html')).includes('<h2>Letters about the chapel</h2>'), 'privacy page covers letters');
-const pages = await read('pages.js');
-const copy = [...html.slice(html.indexOf('<form class="letter-form"'), html.indexOf('</form>')).matchAll(/>([^<>]+)</g), ...pages.slice(pages.indexOf('function letterPage')).matchAll(/'([A-Z][^']+[.…!])'/g)]
-  .map(m => m[1].trim()).filter(text => text && text !== 'Website');
-for (const text of copy) assert.ok(spanish[text], `Spanish for "${text}"`);
 
-// After sending: count the letter in Google and ask the sender to pass the page on.
-const letterJs = pages.slice(pages.indexOf('function letterPage'), pages.indexOf("if(page==='save-the-church')"));
-assert.ok(letterJs.includes("suarezTrack?.('letter_sent'"), 'a sent letter is reported to analytics');
-assert.ok(letterJs.includes('navigator.share'), 'senders can share the page from their phone');
-assert.ok(html.includes('class="letter-share"') && html.includes('data-letter-copy'), 'share box with a copy-link button');
-assert.ok(/<div class="letter-share"[^>]*hidden/.test(html), 'share box stays hidden until a letter is sent');
-for (const text of [...html.slice(html.indexOf('<div class="letter-share"')).split('</div>')[0].matchAll(/>([^<>]+)</g)].map(m => m[1].trim()).filter(Boolean)) assert.ok(spanish[text], `Spanish for share text "${text}"`);
-// The chapel photo is the page's largest paint, so the browser fetches it first.
-assert.ok(/<img src="..\/assets\/miami-beach-chapel.jpg"[^>]*fetchpriority="high"/.test(html), 'chapel photo loads first');
+assert.match(html, /http-equiv="refresh" content="0; url=\/"/);
+assert.doesNotMatch(html, /<form|data-letter-endpoint/);
+for (const file of ['index.html', 'sitemap.xml', 'data/search-index.json']) {
+  assert.ok(!(await read(file)).includes('save-the-church/'), file);
+}
 
 // Validation.
 assert.deepEqual(validateLetter({firstName: ' Ana ', lastName: 'Diaz', email: 'ANA@Example.com', note: '  Hi\r\n\r\n\r\n\r\nthere  '}).letter, {firstName: 'Ana', lastName: 'Diaz', email: 'ana@example.com', updates: false, note: 'Hi\n\nthere'});
@@ -145,8 +128,6 @@ for (const [label, body, human, envExtra, status] of [
   assert.equal(res.status, status, label);
   assert.equal(api.calls.length, 0, `${label}: nothing sent`);
 }
-assert.ok(html.includes('class="cf-turnstile') && html.includes('data-action="letter"') && html.includes('challenges.cloudflare.com/turnstile/v0/api.js'), 'page has the Turnstile widget');
-assert.ok(pages.includes('turnstile?.reset('), 'a used token is replaced before the next try');
 
 res = await handle(post(ana), {...baseEnv, LETTERS: fakeKV()}, fakeResend(409).impl);
 assert.equal(res.status, 409, 'Resend idempotency conflict reads as already sent');
@@ -228,6 +209,5 @@ assert.equal((await res.json()).error, 'daily_cap');
 env = {...baseEnv, LETTER_DAILY_CAP: '0', LETTERS: {...fakeKV(), put: async () => { throw new Error('kv down'); }}};
 res = await handle(post(ana), env, fakeResend().impl);
 assert.equal(res.status, 502, 'a letter that could not be saved is not reported as saved');
-assert.ok(pages.includes('result.queued?'), 'the page says when a letter was saved for later');
 
-console.log('Save the church: page, letter, email, Worker /letter route and the queue all check out.');
+console.log('Retired campaign redirect, letter, email, Worker /letter route and the queue all check out.');
