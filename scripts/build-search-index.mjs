@@ -14,7 +14,6 @@ const add = (k, t, u, s = '', d = '', w = '') => rows.push(Object.fromEntries(Ob
 const PAGES = [
   ['My block', 'my-block/', 'Type your address: flood zone, street height, street work and projects nearby'],
   ['How they voted', 'commission/#votes', 'Voting record of the mayor and each commissioner'],
-  ['Save the Miami Beach chapel', 'save-the-church/', 'Write a letter to Church leaders'],
   ['Commission agenda', 'commission-agenda/', 'What the City Commission will vote on next'],
   ['Decisions & votes', 'commission-actions/', 'Every recorded commission vote this year'],
   ['Mayor & commission', 'commission/', 'Your mayor and commissioners'],

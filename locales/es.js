@@ -421,9 +421,6 @@ Read the City Attorney's memo|Leer el memorando del Abogado de la Ciudad
 November 18 agenda|Agenda del 18 de noviembre
 Not the official City website. Official City records remain authoritative.|Este no es el sitio web oficial de la Ciudad. Los documentos oficiales de la Ciudad son la fuente autorizada.
 Take action|Actúa
-Save the Miami Beach chapel from demolition|Salvemos la capilla de Miami Beach de la demolición
-For more than 25 years, the chapel on Indian Creek has been a place of peace for everyone. Ask Church leaders to keep it. It takes a minute.|Por más de 25 años, la capilla de Indian Creek ha sido un lugar de paz para todos. Pida a los líderes de la Iglesia que la conserven. Toma un minuto.
-Write your letter|Escriba su carta
 Under 15? Speak up on e-bike rules|¿Menor de 15? Opina sobre las reglas de bicicletas eléctricas
 See it.|Míralo.
 Snap it.|Tómale foto.
@@ -1076,15 +1073,7 @@ We’ve reached today’s limit. Please try again tomorrow.|Llegamos al límite 
 Letters aren’t connected yet.|Las cartas aún no están conectadas.
 Sending your letter…|Enviando su carta…
 Please complete the check above, then try again.|Complete la verificación de arriba y vuelva a intentarlo.
-Ask Church leaders to preserve the chapel instead of demolishing it. Add your name and the website sends your letter to them.|Pida a los líderes de la Iglesia que conserven la capilla en lugar de demolerla. Agregue su nombre y el sitio les enviará su carta.
-Your letter goes to Church leaders from “Your name via davidsuarezmb.com”. If they reply, it comes straight to your email. We keep a record of each letter.|Su carta llega a los líderes de la Iglesia como “Su nombre via davidsuarezmb.com”. Si responden, la respuesta llega directamente a su correo. Guardamos un registro de cada carta.
-Keep me updated about the chapel.|Manténganme al tanto sobre la capilla.
-Thank you! Your letter is saved and will be sent to Church leaders within a day.|¡Gracias! Su carta está guardada y se enviará a los líderes de la Iglesia en el transcurso de un día.
-Thank you! Your letter is on its way to Church leaders.|¡Gracias! Su carta va en camino a los líderes de la Iglesia.
-One more thing: send this page to friends and family so they can write too.|Una cosa más: envíe esta página a sus amigos y familiares para que ellos también puedan escribir.
 Share this page|Compartir esta página
-I just wrote to Church leaders to save the Miami Beach chapel. It takes a minute.|Acabo de escribir a los líderes de la Iglesia para salvar la capilla de Miami Beach. Toma un minuto.
-Letters about the chapel|Cartas sobre la capilla
-Save the Miami Beach chapel|Salvemos la capilla de Miami Beach
-When you send a letter from the Save the Miami Beach chapel page, we send your name, email address and note to the Church leaders it’s addressed to, through Resend, our email service. Their replies go to you. We keep a record of each letter (your name, email address, note and the date) so we can count them, and so the same person can’t send twice. Cloudflare Turnstile checks that a person, not a program, is sending each letter. We only email you about the chapel if you check “Keep me updated about the chapel”, and every email has an unsubscribe link.|Cuando envía una carta desde la página Salvemos la capilla de Miami Beach, enviamos su nombre, correo electrónico y nota a los líderes de la Iglesia a quienes va dirigida, a través de Resend, nuestro servicio de correo. Sus respuestas le llegan a usted. Guardamos un registro de cada carta (su nombre, correo electrónico, nota y la fecha) para contarlas y para que la misma persona no envíe dos veces. Cloudflare Turnstile comprueba que cada carta la envía una persona y no un programa. Solo le escribimos sobre la capilla si marca “Manténganme al tanto sobre la capilla”, y cada correo tiene un enlace para darse de baja.
+Past letter campaigns|Campañas de cartas anteriores
+For past letter campaigns, we sent your name, email address and note to the recipients through Resend. We keep your name, email address, note and submission date to count letters and prevent duplicates. We only send campaign updates if you opted in. Each email includes an unsubscribe link.|En campañas anteriores, enviamos su nombre, correo electrónico y nota a los destinatarios mediante Resend. Conservamos su nombre, correo electrónico, nota y fecha de envío para contar las cartas y evitar duplicados. Solo enviamos novedades si usted las solicitó. Cada correo incluye un enlace para cancelar la suscripción.
 `.trim().split('\n').map(line => line.split('|'))));
