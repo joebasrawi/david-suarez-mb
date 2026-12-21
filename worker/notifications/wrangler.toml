@@ -1,0 +1,18 @@
+name = "davidsuarezmb-device-updates"
+main = "index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "davidsuarezmb-device-updates"
+database_id = "a84c10f6-55e3-4322-a931-8cc06a9ff331"
+
+[[ratelimits]]
+name = "REQUEST_LIMIT"
+namespace_id = "19203"
+simple = { limit = 20, period = 60 }
+
+[triggers]
+crons = ["30 6 * * *"]
