@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T00:48:31.084Z",
+  "generatedAt": "2026-12-22T23:19:19.040Z",
   "since": "2023-01-01",
   "source": {
     "label": "City of Miami Beach Civic Access (Design Review Board, Historic Preservation Board and Planning Board cases) and City parcel layer",
@@ -9,11 +9,11 @@
     ]
   },
   "counts": {
-    "total": 71,
-    "new": 67,
+    "total": 72,
+    "new": 68,
     "major": 4,
     "rezoning": 0,
-    "review": 19
+    "review": 20
   },
   "projects": [
     {
@@ -1645,6 +1645,52 @@
           },
           "typicalFt": 25,
           "taller": 44
+        }
+      }
+    },
+    {
+      "id": "HPB26-0715",
+      "kind": "new",
+      "stage": "review",
+      "status": "Under Review",
+      "stories": 2,
+      "heightFt": 20,
+      "location": "7905 Crespi Blvd",
+      "folio": "0232020082380",
+      "owner": "WOODLAND HOLDINGS FL LLC",
+      "lotSize": 5750,
+      "existing": {
+        "yearBuilt": 1947,
+        "floors": 1
+      },
+      "summary": "An application has been filed requesting a Certificate of Appropriateness for the total demolition of two existing one-story, non-contributing multi-family buildings and the construction of a new two-story single-family residence, including associated site, landscape and waterfront improvements, on a unified development site.",
+      "filed": "2026-10-01",
+      "updated": "2026-10-01",
+      "boards": [
+        "Historic Preservation Board"
+      ],
+      "cases": [
+        {
+          "number": "HPB26-0715",
+          "board": "Historic Preservation Board",
+          "type": "HPB Approval",
+          "status": "Under Review",
+          "filed": "2026-10-01",
+          "link": "https://energovcss.miamibeachfl.gov/EnerGovProd/SelfService#/plan/7eae0683-e665-4cb8-b55f-886523725dd4?tab=attachments"
+        }
+      ],
+      "center": [
+        -80.126967,
+        25.864389
+      ],
+      "compare": {
+        "quarterMile": {
+          "tallest": {
+            "ft": 118,
+            "address": "7850 BYRON AVE"
+          },
+          "typicalFt": 17,
+          "taller": 151
         }
       }
     },
@@ -7807,6 +7853,42 @@
               [
                 -80.144928,
                 25.791724
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HPB26-0715",
+          "stage": "review",
+          "kind": "new",
+          "stories": 2
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.126818,
+                25.864357
+              ],
+              [
+                -80.127101,
+                25.864545
+              ],
+              [
+                -80.12719,
+                25.864436
+              ],
+              [
+                -80.126907,
+                25.864248
+              ],
+              [
+                -80.126818,
+                25.864357
               ]
             ]
           ]
