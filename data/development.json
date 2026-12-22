@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:42:38.240Z",
+  "generatedAt": "2026-12-22T00:48:31.084Z",
   "since": "2023-01-01",
   "source": {
     "label": "City of Miami Beach Civic Access (Design Review Board, Historic Preservation Board and Planning Board cases) and City parcel layer",
@@ -13,7 +13,7 @@
     "new": 67,
     "major": 4,
     "rezoning": 0,
-    "review": 20
+    "review": 19
   },
   "projects": [
     {
@@ -1797,8 +1797,8 @@
     {
       "id": "HPB23-0574",
       "kind": "new",
-      "stage": "review",
-      "status": "Under Review",
+      "stage": "approved",
+      "status": "Approved",
       "stories": 1,
       "heightFt": 10,
       "location": "1 Lincoln Rd",
@@ -1820,7 +1820,7 @@
           "number": "HPB23-0574",
           "board": "Historic Preservation Board",
           "type": "HPB Approval",
-          "status": "Under Review",
+          "status": "Approved",
           "filed": "2023-03-16",
           "link": "https://energovcss.miamibeachfl.gov/EnerGovProd/SelfService#/plan/1c1f009c-59c0-4da5-a262-d962f9e94030?tab=attachments"
         }
@@ -9730,7 +9730,7 @@
         "type": "Feature",
         "properties": {
           "id": "HPB23-0574",
-          "stage": "review",
+          "stage": "approved",
           "kind": "new",
           "stories": 1
         },
