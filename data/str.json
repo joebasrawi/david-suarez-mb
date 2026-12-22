@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T00:49:09.666Z",
+  "generatedAt": "2026-12-22T14:23:27.891Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -11,7 +11,7 @@
   "counts": {
     "cases": 634,
     "licensed": 320,
-    "pending": 135,
+    "pending": 134,
     "buildings": 62,
     "unmapped": 2
   },
@@ -64,7 +64,7 @@
         25.798738
       ],
       "licensed": 21,
-      "pending": 6,
+      "pending": 7,
       "closed": 5,
       "latest": "2026-11-30"
     },
@@ -116,7 +116,7 @@
         25.79769
       ],
       "licensed": 17,
-      "pending": 10,
+      "pending": 9,
       "closed": 3,
       "latest": "2026-11-25"
     },
@@ -142,8 +142,8 @@
         25.856867
       ],
       "licensed": 10,
-      "pending": 22,
-      "closed": 29,
+      "pending": 21,
+      "closed": 30,
       "latest": "2026-10-27"
     },
     {
@@ -1072,7 +1072,7 @@
         "properties": {
           "id": "STR-0232260430001",
           "licensed": 21,
-          "pending": 6
+          "pending": 7
         },
         "geometry": {
           "type": "Polygon",
@@ -1410,7 +1410,7 @@
         "properties": {
           "id": "STR-0232342180001",
           "licensed": 17,
-          "pending": 10
+          "pending": 9
         },
         "geometry": {
           "type": "Polygon",
@@ -1548,7 +1548,7 @@
         "properties": {
           "id": "STR-0232111010001",
           "licensed": 10,
-          "pending": 22
+          "pending": 21
         },
         "geometry": {
           "type": "Polygon",
