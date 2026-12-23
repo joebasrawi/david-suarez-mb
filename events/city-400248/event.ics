@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400248@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Black Affairs Advisory Committee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://bit.ly/4l5uL6S Meeting ID: 25034968838
+ 71651# Passcode: SG7KP9yr 1.786.636.1480 Access ID: 148555510# Miami Bea
+ ch City Hall 1755 Meridian Avenue\, 5 th Floor Conference Room\nSource a
+ nd updates: https://events.miamibeachfl.gov/event/black-affairs-advisory
+ -committee-2/\nSaved calendar entries are one-time copies. Check the sou
+ rce before attending.
+URL:https://davidsuarezmb.com/events/city-400248/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400246@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270104T170000Z
+DTEND:20270104T190000Z
+SUMMARY:Sister Cities
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://us06web.zoom.us/j/83239944422?pwd=Ok4T
+ hE5GUPloBiET8IPp4w3GuUa8cp.1 Meeting ID: 83239944422# Passcode: 479717 M
+ iami Beach City Hall 1755 Meridian Avenue\, 2 nd Floor Economic Developm
+ ent Conference Room\nSource and updates: https://events.miamibeachfl.gov
+ /event/sister-cities-3/\nSaved calendar entries are one-time copies. Che
+ ck the source before attending.
+URL:https://davidsuarezmb.com/events/city-400246/
+END:VEVENT
+END:VCALENDAR

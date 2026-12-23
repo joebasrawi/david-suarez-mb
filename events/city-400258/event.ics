@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400258@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270108T140000Z
+DTEND:20270108T220000Z
+SUMMARY:Board of Adjustment
+LOCATION:City Hall Commission Chamber\, 1700 Convention Center Drive\, Mi
+ ami Beach
+DESCRIPTION:Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82869615309
+  1.301.715.8592 or 877.853.5257 Access ID: 82869615309# Miami Beach City
+  Hall 1700 Convention Center Dr\, 3 rd Floor Commission Chamber\nSource 
+ and updates: https://events.miamibeachfl.gov/event/board-of-adjustment/\
+ nSaved calendar entries are one-time copies. Check the source before att
+ ending.
+URL:https://davidsuarezmb.com/events/city-400258/
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:13:16.273Z",
+  "generatedAt": "2026-12-23T23:11:27.025Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
@@ -38,6 +38,94 @@
       "location": "",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/new-years-day/",
+      "note": ""
+    },
+    {
+      "id": "400244",
+      "title": "Special Magistrate Hearings",
+      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
+      "startLocal": "2027-01-04T09:00:00",
+      "endLocal": "2027-01-04T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-3/",
+      "note": ""
+    },
+    {
+      "id": "400246",
+      "title": "Sister Cities",
+      "description": "Hybrid Meeting https://us06web.zoom.us/j/83239944422?pwd=Ok4ThE5GUPloBiET8IPp4w3GuUa8cp.1 Meeting ID: 83239944422# Passcode: 479717 Miami Beach City Hall 1755 Meridian Avenue, 2 nd Floor Economic Development Conference Room",
+      "startLocal": "2027-01-04T12:00:00",
+      "endLocal": "2027-01-04T14:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/sister-cities-3/",
+      "note": ""
+    },
+    {
+      "id": "400256",
+      "title": "Planning Board*",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/86143426327 Access ID: 86143426327# 1.929.205.6099 or 877.853.5257 Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
+      "startLocal": "2027-01-05T09:00:00",
+      "endLocal": "2027-01-05T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/planning-board/",
+      "note": ""
+    },
+    {
+      "id": "400248",
+      "title": "Black Affairs Advisory Committee",
+      "description": "Hybrid Meeting https://bit.ly/4l5uL6S Meeting ID: 2503496883871651# Passcode: SG7KP9yr 1.786.636.1480 Access ID: 148555510# Miami Beach City Hall 1755 Meridian Avenue, 5 th Floor Conference Room",
+      "startLocal": "2027-01-05T10:00:00",
+      "endLocal": "2027-01-05T12:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/black-affairs-advisory-committee-2/",
+      "note": ""
+    },
+    {
+      "id": "400250",
+      "title": "Special Magistrate Hearings",
+      "description": "Miami Beach City Hall 1700 Convention Center Drive, 3 rd Floor Commission Chamber",
+      "startLocal": "2027-01-07T09:00:00",
+      "endLocal": "2027-01-07T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/special-magistrate-hearings-4/",
+      "note": ""
+    },
+    {
+      "id": "400252",
+      "title": "Cultural Arts Council",
+      "description": "Hybrid Meeting https://bit.ly/CMB-CAC27 Meeting ID: 2884720242825985# Passcode: yZ3vK6dJ 1.786.636.1480 or 432.680.108 Access ID: 432680108# Miami Beach City Hall 1755 Meridian Avenue, 5 th Floor Conference Room",
+      "startLocal": "2027-01-07T12:00:00",
+      "endLocal": "2027-01-07T14:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/cultural-arts-council-2/",
+      "note": ""
+    },
+    {
+      "id": "400254",
+      "title": "Production Industry Council",
+      "description": "Hybrid Meeting https://bit.ly/4AzIGa7 Meeting ID: 26973059004343# Passcode: 2Wm39pm3 1.786.636.1480 Access ID: 215013063# Miami Beach City Hall 1755 Meridian Avenue, 5 th Floor",
+      "startLocal": "2027-01-07T14:00:00",
+      "endLocal": "2027-01-07T16:00:00",
+      "location": "",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/production-industry-council/",
+      "note": ""
+    },
+    {
+      "id": "400258",
+      "title": "Board of Adjustment*",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/82869615309 1.301.715.8592 or 877.853.5257 Access ID: 82869615309# Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
+      "startLocal": "2027-01-08T09:00:00",
+      "endLocal": "2027-01-08T17:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/board-of-adjustment/",
       "note": ""
     },
     {

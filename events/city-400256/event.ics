@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400256@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270105T140000Z
+DTEND:20270105T220000Z
+SUMMARY:Planning Board
+LOCATION:City Hall Commission Chamber\, 1700 Convention Center Drive\, Mi
+ ami Beach
+DESCRIPTION:Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/86143426327
+  Access ID: 86143426327# 1.929.205.6099 or 877.853.5257 Miami Beach City
+  Hall 1700 Convention Center Drive\, 3 rd Floor Commission Chamber\nSour
+ ce and updates: https://events.miamibeachfl.gov/event/planning-board/\nS
+ aved calendar entries are one-time copies. Check the source before atten
+ ding.
+URL:https://davidsuarezmb.com/events/city-400256/
+END:VEVENT
+END:VCALENDAR

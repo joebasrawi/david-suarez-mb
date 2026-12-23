@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400252@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270107T170000Z
+DTEND:20270107T190000Z
+SUMMARY:Cultural Arts Council
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://bit.ly/CMB-CAC27 Meeting ID: 288472024
+ 2825985# Passcode: yZ3vK6dJ 1.786.636.1480 or 432.680.108 Access ID: 432
+ 680108# Miami Beach City Hall 1755 Meridian Avenue\, 5 th Floor Conferen
+ ce Room\nSource and updates: https://events.miamibeachfl.gov/event/cultu
+ ral-arts-council-2/\nSaved calendar entries are one-time copies. Check t
+ he source before attending.
+URL:https://davidsuarezmb.com/events/city-400252/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400254@davidsuarezmb.com
+DTSTAMP:20261223T231127Z
+DTSTART:20270107T190000Z
+DTEND:20270107T210000Z
+SUMMARY:Production Industry Council
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://bit.ly/4AzIGa7 Meeting ID: 26973059004
+ 343# Passcode: 2Wm39pm3 1.786.636.1480 Access ID: 215013063# Miami Beach
+  City Hall 1755 Meridian Avenue\, 5 th Floor\nSource and updates: https:
+ //events.miamibeachfl.gov/event/production-industry-council/\nSaved cale
+ ndar entries are one-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400254/
+END:VEVENT
+END:VCALENDAR
