@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:23:27.891Z",
+  "generatedAt": "2026-12-24T18:57:51.862Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -10,8 +10,8 @@
   },
   "counts": {
     "cases": 634,
-    "licensed": 320,
-    "pending": 134,
+    "licensed": 321,
+    "pending": 133,
     "buildings": 62,
     "unmapped": 2
   },
@@ -69,6 +69,19 @@
       "latest": "2026-11-30"
     },
     {
+      "id": "STR-0232110920001",
+      "folio": "0232110920001",
+      "address": "6801 Collins Ave",
+      "center": [
+        -80.119666,
+        25.853227
+      ],
+      "licensed": 21,
+      "pending": 0,
+      "closed": 3,
+      "latest": "2026-12-03"
+    },
+    {
       "id": "STR-0232340070300",
       "folio": "0232340070300",
       "address": "1746 Meridian Ave",
@@ -80,19 +93,6 @@
       "pending": 0,
       "closed": 0,
       "latest": "2026-07-03"
-    },
-    {
-      "id": "STR-0232110920001",
-      "folio": "0232110920001",
-      "address": "6801 Collins Ave",
-      "center": [
-        -80.119666,
-        25.853227
-      ],
-      "licensed": 20,
-      "pending": 1,
-      "closed": 3,
-      "latest": "2026-12-03"
     },
     {
       "id": "STR-0232340940001",
@@ -1159,52 +1159,9 @@
       {
         "type": "Feature",
         "properties": {
-          "id": "STR-0232340070300",
+          "id": "STR-0232110920001",
           "licensed": 21,
           "pending": 0
-        },
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -80.136727,
-                25.793097
-              ],
-              [
-                -80.136727,
-                25.793121
-              ],
-              [
-                -80.137189,
-                25.793116
-              ],
-              [
-                -80.137187,
-                25.793084
-              ],
-              [
-                -80.137184,
-                25.792942
-              ],
-              [
-                -80.136722,
-                25.792954
-              ],
-              [
-                -80.136727,
-                25.793097
-              ]
-            ]
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "properties": {
-          "id": "STR-0232110920001",
-          "licensed": 20,
-          "pending": 1
         },
         "geometry": {
           "type": "Polygon",
@@ -1333,6 +1290,49 @@
               [
                 -80.119325,
                 25.853298
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "STR-0232340070300",
+          "licensed": 21,
+          "pending": 0
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.136727,
+                25.793097
+              ],
+              [
+                -80.136727,
+                25.793121
+              ],
+              [
+                -80.137189,
+                25.793116
+              ],
+              [
+                -80.137187,
+                25.793084
+              ],
+              [
+                -80.137184,
+                25.792942
+              ],
+              [
+                -80.136722,
+                25.792954
+              ],
+              [
+                -80.136727,
+                25.793097
               ]
             ]
           ]
