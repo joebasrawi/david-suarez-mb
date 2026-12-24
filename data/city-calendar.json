@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-23T23:11:27.025Z",
+  "generatedAt": "2026-12-24T06:20:32.999Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-23&end_date=2027-02-21&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-24&end_date=2027-02-22&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "399956",
-      "title": "Hispanic Affairs Committee",
-      "description": "Miami Beach 414 71 st Street Cafe Prima Pasta",
-      "startLocal": "2026-12-23T17:00:00",
-      "endLocal": "2026-12-23T19:00:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/hispanic-affairs-committee-5/",
-      "note": ""
-    },
     {
       "id": "400128",
       "title": "Christmas Day",
