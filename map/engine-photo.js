@@ -6,19 +6,22 @@ const CORAL = '#ff6a45', MINT = '#78d6c8', AMBER = '#edbd79', TALLER = '#bfefff'
 const loadScript = src => new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Could not load ' + src)); document.head.appendChild(s); });
 const loadCss = href => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); };
 // Start downloading Cesium as soon as the page knows it will use it, while the map data is still on its way.
-let cesium = null;
-export function preload() {
+let tilesetPromise;
+export function preload(key) {
+  return tilesetPromise ??= loadTileset(key);
+}
+async function loadTileset(key) {
   window.CESIUM_BASE_URL = BASE;
-  cesium ||= (loadCss(BASE + 'Widgets/widgets.css'), loadScript(BASE + 'Cesium.js'));
-  return cesium;
+  loadCss(BASE + 'Widgets/widgets.css');
+  await loadScript(BASE + 'Cesium.js');
+  window.Cesium.GoogleMaps.defaultApiKey = key;
+  return window.Cesium.createGooglePhotorealistic3DTileset(undefined, { showCreditsOnScreen: true });
 }
 const ring = g => (g.type === 'Polygon' ? g.coordinates[0] : g.coordinates[0][0]);
-const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export async function create({ data, apps, byId, cb, key }) {
-  await preload();
+  const tileset = await preload(key);
   const C = window.Cesium;
-  C.GoogleMaps.defaultApiKey = key;
 
   const state = { active: null };
   const container = document.getElementById('map');
@@ -39,7 +42,6 @@ export async function create({ data, apps, byId, cb, key }) {
   scene.screenSpaceCameraController.minimumZoomDistance = 60;
   scene.screenSpaceCameraController.maximumZoomDistance = 40000;
 
-  const tileset = await C.createGooglePhotorealistic3DTileset(undefined, { showCreditsOnScreen: true });
   scene.primitives.add(tileset);
   container.classList.add('is-photo');
 
@@ -50,16 +52,13 @@ export async function create({ data, apps, byId, cb, key }) {
   const feet = ft => ft * 0.3048;
   const projM = a => (a.heightFt ? feet(a.heightFt) : 0);
   const fromRing = r => C.Cartesian3.fromDegreesArray(r.flat());
-  let grow = cb.reduced ? 1 : 0;
 
-  // Parcels: approved = translucent coral volume (grows to height) + draped coral; review = mint drape on the real ground.
-  // Colors and heights are constant so Cesium can batch them; a CallbackProperty would rebuild every polygon on every frame.
-  // Only the volumes' height is animated, during the opening grow, and it is frozen to a number when the grow ends.
+  // Static heights let Cesium batch the polygons from the first frame.
   const color = (css, alpha) => C.Color.fromCssColorString(css).withAlpha(alpha);
   const drapeColor = (a, on) => a.layer === 'dev' ? color(AMBER, on ? .7 : a.stage === 'approved' ? .38 : .26)
     : a.stage === 'approved' ? color(CORAL, on ? .6 : .35) : color(MINT, on ? .7 : .45);
   const volColor = (a, on) => color(a.layer === 'dev' ? AMBER : CORAL, on ? .72 : a.layer === 'dev' ? .42 : .5);
-  const entities = [], volumes = [], byApp = new Map();
+  const entities = [], byApp = new Map();
   const seen = new Set();
   viewer.entities.suspendEvents();
   for (const f of data.parcels.features) {
@@ -71,10 +70,10 @@ export async function create({ data, apps, byId, cb, key }) {
     if (a.stage === 'approved' && projM(a) > 0) {
       const top = ground + Math.max(0.5, projM(a));
       const e = viewer.entities.add({ id: `ll:${a.id}:vol:${entities.length}`, polygon: {
-        hierarchy, height: ground, extrudedHeight: grow >= 1 ? top : new C.CallbackProperty(() => ground + Math.max(0.5, projM(a) * grow), false),
+        hierarchy, height: ground, extrudedHeight: top,
         material: volColor(a, false),
         outline: true, outlineColor: C.Color.fromCssColorString(dev ? '#f8e4bd' : '#ffd2c4'), outlineWidth: 1 }, properties: { app: a.id, stage: a.stage, layer: a.layer } });
-      entities.push(e); volumes.push({ e, top }); mine.push({ e, a, vol: true });
+      entities.push(e); mine.push({ e, a, vol: true });
     }
     const e = viewer.entities.add({ id: `ll:${a.id}:drape:${entities.length}`, polygon: {
       hierarchy, classificationType: C.ClassificationType.CESIUM_3D_TILE, material: drapeColor(a, false) }, properties: { app: a.id, stage: a.stage, layer: a.layer } });
@@ -86,7 +85,7 @@ export async function create({ data, apps, byId, cb, key }) {
   // HTML pins that ride on top of each site.
   const layer = document.createElement('div'); layer.className = 'pin-layer'; container.appendChild(layer);
   const pins = new Map();
-  const pinTop = a => C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + (a.stage === 'approved' ? projM(a) : 0) * grow + 12);
+  const pinTop = a => C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + (a.stage === 'approved' ? projM(a) : 0) + 12);
   for (const a of apps) {
     if (!a.center) continue;
     const el = document.createElement('button');
@@ -100,17 +99,14 @@ export async function create({ data, apps, byId, cb, key }) {
     pins.set(a.id, { el, wrap, a, top: pinTop(a), shown: null, x: NaN, y: NaN });
   }
   // Pins follow the camera after each draw (which, in request-render mode, only happens when something moved).
-  // Hidden pins are skipped, the anchor points are computed once (again only while the towers grow), and the DOM is
+  // Hidden pins are skipped, the anchor points are computed once, and the DOM is
   // written only when a pin actually moves or appears.
   const toWindow = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates;
   const scratch = new C.Cartesian2(), toPin = new C.Cartesian3();
-  let pinGrow = grow;
   scene.postRender.addEventListener(() => {
     const cam = scene.camera, camPos = cam.positionWC, w = scene.canvas.clientWidth, h = scene.canvas.clientHeight;
-    const regrow = pinGrow !== grow; pinGrow = grow;
     for (const pin of pins.values()) {
       if (pin.hidden) continue;
-      if (regrow && pin.a.stage === 'approved') pin.top = pinTop(pin.a);
       const p = C.Cartesian3.dot(C.Cartesian3.subtract(pin.top, camPos, toPin), cam.directionWC) > 0 ? toWindow(scene, pin.top, scratch) : null;
       const show = !!p && p.x > -60 && p.y > -20 && p.x < w + 60 && p.y < h + 80;
       if (show !== pin.shown) { pin.shown = show; pin.wrap.style.visibility = show ? '' : 'hidden'; }
@@ -222,23 +218,8 @@ export async function create({ data, apps, byId, cb, key }) {
     if ((a?.id || null) !== lastHover) { lastHover = a?.id || null; cb.hover(lastHover, !!lastHover); }
   }, C.ScreenSpaceEventType.MOUSE_MOVE);
 
-  const freeze = () => { for (const { e, top } of volumes) e.polygon.extrudedHeight = top; kick(); };
-  const animateGrow = (ms = 2200) => {
-    if (cb.reduced || grow >= 1) { grow = 1; freeze(); return; }
-    const t0 = performance.now();
-    (function step(now) {
-      grow = ease(Math.min(1, (now - t0) / ms)); scene.requestRender();
-      if (grow < 1) requestAnimationFrame(step); else freeze();
-    })(t0);
-  };
-
   return {
-    intro() {
-      // Start lower than before (30 km) so the first tiles that load are closer to the ones the home view needs.
-      scene.camera.setView({ destination: C.Cartesian3.fromDegrees(-80.135, 25.80, 18000), orientation: { heading: 0, pitch: H(-89), roll: 0 } });
-      fly(home(), 3.4);
-      setTimeout(animateGrow, cb.reduced ? 0 : 2400);
-    },
+    intro() { scene.camera.setView(home()); },
     hover(id) { pins.forEach(({ el }, k) => el.classList.toggle('is-hover', k === id)); },
     select(a, { fly: go = true } = {}) {
       if (state.active && state.active !== a.id) highlight(state.active, false);
@@ -301,7 +282,7 @@ export async function create({ data, apps, byId, cb, key }) {
       scene.requestRender();
     },
     overlays(on) { for (const name of ['parks', 'beaches', 'str', 'bikeways', 'trolley', 'closures']) { if (on.includes(name) && !ovEntities[name]) buildOverlay(name); for (const e of ovEntities[name] || []) e.show = on.includes(name); } kick(2500); },
-    flood(on) { if (!floodEntities) buildFlood(); for (const e of floodEntities) e.show = on; kick(2500); },
+    flood(on) { if (!on && !floodEntities) return; if (!floodEntities) buildFlood(); for (const e of floodEntities) e.show = on; kick(2500); },
     relabel() { for (const e of ringEntities) if (e.label) e.label.text = ringLabel(e.properties.ring.getValue()); kick(); }
   };
 }

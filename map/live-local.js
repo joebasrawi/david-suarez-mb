@@ -14,7 +14,6 @@ const date = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString(locale(
 const money = n => n ? new Intl.NumberFormat(locale(), { style: 'currency', currency: 'USD', notation: n >= 1e6 ? 'compact' : 'standard', maximumFractionDigits: n >= 1e6 ? 1 : 0 }).format(n) : null;
 const num = n => n ? new Intl.NumberFormat(locale()).format(Math.round(n)) : null;
 const title = s => String(s).replace(/\s+/g, ' ').replace(/\.$/, '').replace(/\b(Rd|Ave|Dr|St|Av)\b\.?/g, m => ({ Rd: 'Rd', Ave: 'Ave', Dr: 'Dr', St: 'St', Av: 'Ave' }[m.replace('.', '')]));
-const ease = t => 1 - Math.pow(1 - t, 3);
 const es = () => locale() === 'es-US';
 const L = (en, sp) => (es() ? sp : en);
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -22,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=10').then(m => { m.preload().catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=11').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
@@ -289,13 +288,14 @@ function detailHtml(a) {
 
 // ---------- Flat engine (MapLibre): stylized 3D city from LiDAR footprints ----------
 async function flatEngine({ data, apps, byId, cb }) {
-  await loadMapLibre();
+  const [mapStyle] = await Promise.all([style(), loadMapLibre()]);
   const map = new maplibregl.Map({
-    container: 'map', style: await style(), center: [-80.1335, 25.808], zoom: 11.7, pitch: 0, bearing: 0,
+    container: 'map', style: mapStyle, center: [-80.1335, 25.808], zoom: 11.7, pitch: 0, bearing: 0,
     maxBounds: [[-80.7, 25.4], [-79.6, 26.25]], attributionControl: { compact: true }, fadeDuration: 300
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
-  await new Promise(r => map.on('load', r));
+  // Sources and layers can be added before the building footprints and base tiles finish.
+  await map.once('style.load');
   if (cb.flood) {
     map.addSource('flood-zones', { type: 'geojson', data: cb.flood.zones });
     map.addSource('flood-tidal', { type: 'geojson', data: cb.flood.tidal });
@@ -321,7 +321,7 @@ async function flatEngine({ data, apps, byId, cb }) {
   map.addLayer({ id: 'll-plate', type: 'fill', source: 'll', paint: { 'fill-color': ['case', ['==', ['get', 'layer'], 'dev'], ['match', ['get', 'stage'], 'approved', COLORS.dev, COLORS.devReview], ['match', ['get', 'stage'], 'approved', COLORS.approved, COLORS.review]], 'fill-opacity': ['match', ['get', 'stage'], 'approved', .25, .32] } });
   map.addLayer({ id: 'll-tower', type: 'fill-extrusion', source: 'll', filter: ['all', ['==', ['get', 'stage'], 'approved'], ['>', ['get', 'h'], 0]], paint: {
     'fill-extrusion-color': ['case', ['boolean', ['feature-state', 'active'], false], ['case', ['==', ['get', 'layer'], 'dev'], '#f6d08f', '#ff8a6b'], ['case', ['==', ['get', 'layer'], 'dev'], COLORS.dev, COLORS.approved]],
-    'fill-extrusion-height': 0, 'fill-extrusion-base': 0, 'fill-extrusion-opacity': .92, 'fill-extrusion-vertical-gradient': true } });
+    'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': .92, 'fill-extrusion-vertical-gradient': true } });
   map.addLayer({ id: 'll-line', type: 'line', source: 'll', paint: { 'line-color': ['case', ['==', ['get', 'layer'], 'dev'], '#f6d9a6', ['match', ['get', 'stage'], 'approved', '#ffb39f', '#c9f3ec']], 'line-width': ['case', ['boolean', ['feature-state', 'active'], false], 3, 1.6] } });
 
   // Quarter-mile and one-mile rings around the selected site
@@ -362,23 +362,12 @@ async function flatEngine({ data, apps, byId, cb }) {
     el.addEventListener('mouseleave', () => cb.hover(a.id, false));
   }
 
-  // Intro: fly in, then grow the approved towers from the ground
   const bounds = apps.filter(a => a.center).reduce((b, a) => b.extend(a.center), new maplibregl.LngLatBounds(apps.find(a => a.center).center, apps.find(a => a.center).center));
   // Desktop: a tilted view of the whole beach beside the panel. Phones: flat, fit into the strip above the sheet.
   const phonePad = () => ({ top: 84, bottom: Math.round(cb.cover()) + 40, left: 28, right: 56 });
   const home = () => phone()
     ? { ...(map.cameraForBounds(bounds, { padding: phonePad() }) || { center: bounds.getCenter(), zoom: 10.45 }), padding: { top: 0, bottom: 0, left: 0, right: 0 }, bearing: 0, pitch: 0 }
     : { center: [-80.1335, 25.8135], zoom: 12.55, padding: { top: 60, bottom: 20, left: document.querySelector('.panel').offsetWidth + 40, right: 20 }, bearing: -20, pitch: 52 };
-
-  const grow = (to = 1, ms = 1800) => {
-    if (reduced) return map.setPaintProperty('ll-tower', 'fill-extrusion-height', ['*', ['get', 'h'], to]);
-    const t0 = performance.now();
-    (function step(now) {
-      const k = ease(Math.min(1, (now - t0) / ms)) * to;
-      map.setPaintProperty('ll-tower', 'fill-extrusion-height', ['*', ['get', 'h'], k]);
-      if (k < to) requestAnimationFrame(step);
-    })(t0);
-  };
 
   // Pulse the under-review footprints
   if (!reduced) {
@@ -404,7 +393,7 @@ async function flatEngine({ data, apps, byId, cb }) {
   }
 
   return {
-    intro() { const intro = home(); if (reduced) map.jumpTo(intro); else map.flyTo({ ...intro, duration: 3200, curve: 1.3, essential: true }); setTimeout(() => grow(), reduced ? 0 : 1500); },
+    intro() { map.jumpTo(home()); },
     hover(id) { markers.forEach(({ el }, key) => el.classList.toggle('is-hover', key === id)); },
     select(a, { fly, detailWidth }) {
       fc.features.forEach(f => map.setFeatureState({ source: 'll', id: f.id }, { active: f.properties.id === a.id }));
@@ -442,8 +431,7 @@ async function flatEngine({ data, apps, byId, cb }) {
 }
 
 async function main() {
-  const v = Date.now().toString().slice(0, -5);
-  const get = (f, fallback) => fetch(`../data/${f}?v=${v}`).then(r => r.json()).catch(() => fallback);
+  const get = (f, fallback) => fetch(`../data/${f}`).then(r => r.json()).catch(() => fallback);
   const [data, dev, flood, cityRaw, around, strData] = await Promise.all([
     get('live-local.json', { applications: [], parcels: { features: [] }, generatedAt: new Date().toISOString() }),
     get('development.json', { projects: [], parcels: { features: [] } }),
@@ -464,7 +452,12 @@ async function main() {
   const parks = (around?.parks.features || []).map((f, i) => ({ ...f.properties, layer: 'park', id: 'PARK-' + i, location: f.properties.name, stage: 'park', sites: [] })).sort((a, b) => (b.acres || 0) - (a.acres || 0));
   const rentals = (strData?.buildings || []).map(b => ({ ...b, layer: 'str', location: b.address, stage: 'str', sites: [] }));
   const apps = [...ll, ...devApps, ...city, ...roads, ...parks, ...rentals];
-  for (const a of apps) { a.flood = floodFor(a, flood); SEARCH.set(a.id, searchText(a)); }
+  for (const a of apps) SEARCH.set(a.id, searchText(a));
+  // Only the flood view and individual detail panels need spatial lookups.
+  function risk(a) {
+    if (a.flood === undefined) a.flood = floodFor(a, flood);
+    return a.flood;
+  }
   data.parcels = { type: 'FeatureCollection', features: [
     ...data.parcels.features.map(f => ({ ...f, properties: { ...f.properties, layer: 'll' } })),
     ...dev.parcels.features.map(f => ({ ...f, properties: { ...f.properties, layer: 'dev', stories: f.properties.stage === 'approved' ? f.properties.stories : null } }))
@@ -476,7 +469,7 @@ async function main() {
   const devApproved = devApps.filter(a => a.stage === 'approved');
   const tallestLL = Math.max(0, ...llApproved.map(a => a.stories || 0));
   const tallestDev = Math.max(0, ...devApproved.map(a => a.stories || 0));
-  const nearFrequent = apps.filter(a => a.layer !== 'city' && a.flood?.spot?.freq === 'Frequently').length;
+  const nearFrequent = () => apps.filter(a => a.layer !== 'city' && risk(a)?.spot?.freq === 'Frequently').length;
   const tidal = flood?.tidal.features || [];
   const freqCount = q => tidal.filter(f => f.properties.freq === q).length;
   const byPhase = ph => city.filter(a => a.stage === ph).length;
@@ -529,7 +522,7 @@ async function main() {
       layers: ['ll', 'dev'], flood: true,
       head: () => `<h1>${L('Where Miami Beach floods.', 'Dónde se inunda Miami Beach.')} <span class="accent-tide">${L("And what's going up there.", 'Y qué se construye allí.')}</span></h1>
         <p class="lead">${L("FEMA flood zones and the City's own map of tidal flooding spots, with every development project on top. Open any project to see its flood zone and the nearest flooding spot.", 'Las zonas de inundación de FEMA y el mapa de la Ciudad de puntos de inundación por marea, con cada proyecto de desarrollo encima. Abre cualquier proyecto para ver su zona y el punto de inundación más cercano.')}</p>
-        <dl class="stats">${stat(L('Flood often', 'Se inundan a menudo'), freqCount('Frequently'))}${stat(L('Sometimes', 'A veces'), freqCount('Occasionally'))}${stat(L('Projects near frequent flooding', 'Proyectos cerca de inundación frecuente'), nearFrequent)}</dl>`
+        <dl class="stats">${stat(L('Flood often', 'Se inundan a menudo'), freqCount('Frequently'))}${stat(L('Sometimes', 'A veces'), freqCount('Occasionally'))}${stat(L('Projects near frequent flooding', 'Proyectos cerca de inundación frecuente'), nearFrequent())}</dl>`
     }
   };
   const LEGEND = {
@@ -563,7 +556,6 @@ async function main() {
     if (f.layers.includes('str') && vis(rentals).length) parts.push(head('str', L('Buildings', 'Edificios'), L('Most licensed units first', 'Más unidades con licencia primero')), ...vis(rentals).map(card));
     if (!parts.length && state.q) parts.push(`<li class="empty"><p>${esc(L(`Nothing in this view matches “${state.query.trim()}”.`, `Nada en esta vista coincide con “${state.query.trim()}”.`))}</p><button type="button" class="chip" data-clear-search>${esc(L('Clear search', 'Borrar búsqueda'))}</button></li>`);
     listEl.innerHTML = parts.join('');
-    listEl.querySelectorAll('.card').forEach((el, i) => (el.style.transitionDelay = `${Math.min(.9, i * 0.03)}s`));
     if (active) listEl.querySelector(`.card[data-id="${CSS.escape(active)}"]`)?.classList.add('is-active');
   }
   const viewHead = document.querySelector('.view-head');
@@ -703,6 +695,7 @@ async function main() {
     if (!matches(a, { layers: state.layers, review: false })) applyView({ city: 'city', ll: 'livelocal', dev: 'development', road: 'around', park: 'parks', str: 'str' }[a.layer]);
     active = id;
     listEl.querySelectorAll('.card').forEach(el => el.classList.toggle('is-active', el.dataset.id === id));
+    risk(a);
     detailBody.innerHTML = detailHtml(a);
     detail.hidden = false; requestAnimationFrame(() => detail.classList.add('is-open'));
     detail.scrollTop = 0;
@@ -809,7 +802,7 @@ async function main() {
   });
 
   const start = decodeURIComponent(location.hash.slice(1));
-  if (byId.has(start)) setTimeout(() => select(start), reduced ? 0 : 3300);
+  if (byId.has(start)) select(start);
 }
 
 main().catch(error => {
