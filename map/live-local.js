@@ -21,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=11').then(m => { m.preload(KEY).catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=12').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
