@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:22:39.119Z",
+  "updatedAt": "2026-12-26T06:09:58.081Z",
   "timezone": "America/New_York",
   "source": "https://events.miamibeachfl.gov/City%20Meetings/",
   "coverage": "Official City calendar snapshot plus manually managed community events. Not an exhaustive list.",
@@ -16,17 +16,6 @@
       "allDay": false,
       "flyer": "assets/events/julia-tuttle-cleanup-dec19.jpg",
       "flyerAlt": "Post king tide cleanup flyer: December 19, Julia Tuttle Causeway westbound, 8\u201310 AM. RSVP at cleanmiamibeach.org. Closed-toe shoes required; bring a reusable water bottle. Ages under 16 must attend with a guardian. Community service hours provided."
-    },
-    {
-      "id": "city-400128",
-      "title": "Christmas Day",
-      "start": "2026-12-25T08:00:00-05:00",
-      "end": "2026-12-25T17:00:00-05:00",
-      "location": "See the official event notice for location and participation details.",
-      "description": "City Hall Closed",
-      "source": "https://events.miamibeachfl.gov/event/christmas-day/",
-      "category": "City calendar",
-      "allDay": false
     },
     {
       "id": "city-400130",

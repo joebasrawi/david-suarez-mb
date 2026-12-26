@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2026-12-25T06:22:39.119Z",
+  "generatedAt": "2026-12-26T06:09:58.081Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-25&end_date=2027-02-23&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2026-12-26&end_date=2027-02-24&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "400128",
-      "title": "Christmas Day",
-      "description": "City Hall Closed",
-      "startLocal": "2026-12-25T08:00:00",
-      "endLocal": "2026-12-25T17:00:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/christmas-day/",
-      "note": ""
-    },
     {
       "id": "400130",
       "title": "New Years Day",
