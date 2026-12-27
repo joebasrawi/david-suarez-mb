@@ -15,7 +15,11 @@ async function loadTileset(key) {
   loadCss(BASE + 'Widgets/widgets.css');
   await loadScript(BASE + 'Cesium.js');
   window.Cesium.GoogleMaps.defaultApiKey = key;
-  return window.Cesium.createGooglePhotorealistic3DTileset(undefined, { showCreditsOnScreen: true });
+  return window.Cesium.createGooglePhotorealistic3DTileset(undefined, {
+    showCreditsOnScreen: true,
+    // Keep coarse coverage while jumping over intermediate meshes to the same final detail.
+    skipLevelOfDetail: true
+  });
 }
 const ring = g => (g.type === 'Polygon' ? g.coordinates[0] : g.coordinates[0][0]);
 
