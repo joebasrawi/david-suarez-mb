@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:57:51.862Z",
+  "generatedAt": "2026-12-28T22:43:16.108Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -10,8 +10,8 @@
   },
   "counts": {
     "cases": 634,
-    "licensed": 321,
-    "pending": 133,
+    "licensed": 324,
+    "pending": 130,
     "buildings": 62,
     "unmapped": 2
   },
@@ -24,8 +24,8 @@
         -80.128922,
         25.790333
       ],
-      "licensed": 34,
-      "pending": 8,
+      "licensed": 35,
+      "pending": 7,
       "closed": 12,
       "latest": "2026-12-16"
     },
@@ -238,6 +238,19 @@
       "latest": "2026-11-19"
     },
     {
+      "id": "STR-0232340080870",
+      "folio": "0232340080870",
+      "address": "1435 Washington Ave",
+      "center": [
+        -80.131354,
+        25.78652
+      ],
+      "licensed": 5,
+      "pending": 3,
+      "closed": 0,
+      "latest": "2026-10-09"
+    },
+    {
       "id": "STR-0232330790001",
       "folio": "0232330790001",
       "address": "1500 Bay Rd",
@@ -275,19 +288,6 @@
       "pending": 0,
       "closed": 1,
       "latest": "2026-05-19"
-    },
-    {
-      "id": "STR-0232340080870",
-      "folio": "0232340080870",
-      "address": "1435 Washington Ave",
-      "center": [
-        -80.131354,
-        25.78652
-      ],
-      "licensed": 3,
-      "pending": 5,
-      "closed": 0,
-      "latest": "2026-10-09"
     },
     {
       "id": "STR-0232341530001",
@@ -830,8 +830,8 @@
         "type": "Feature",
         "properties": {
           "id": "STR-0232340800001",
-          "licensed": 34,
-          "pending": 8
+          "licensed": 35,
+          "pending": 7
         },
         "geometry": {
           "type": "Polygon",
@@ -2338,6 +2338,49 @@
       {
         "type": "Feature",
         "properties": {
+          "id": "STR-0232340080870",
+          "licensed": 5,
+          "pending": 3
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.131234,
+                25.786441
+              ],
+              [
+                -80.131201,
+                25.786656
+              ],
+              [
+                -80.131594,
+                25.78664
+              ],
+              [
+                -80.131616,
+                25.786505
+              ],
+              [
+                -80.131294,
+                25.786513
+              ],
+              [
+                -80.131304,
+                25.786447
+              ],
+              [
+                -80.131234,
+                25.786441
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
           "id": "STR-0232330790001",
           "licensed": 5,
           "pending": 1
@@ -2619,49 +2662,6 @@
               [
                 -80.144335,
                 25.789621
-              ]
-            ]
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "properties": {
-          "id": "STR-0232340080870",
-          "licensed": 3,
-          "pending": 5
-        },
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -80.131234,
-                25.786441
-              ],
-              [
-                -80.131201,
-                25.786656
-              ],
-              [
-                -80.131594,
-                25.78664
-              ],
-              [
-                -80.131616,
-                25.786505
-              ],
-              [
-                -80.131294,
-                25.786513
-              ],
-              [
-                -80.131304,
-                25.786447
-              ],
-              [
-                -80.131234,
-                25.786441
               ]
             ]
           ]
