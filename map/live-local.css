@@ -208,7 +208,7 @@ h1 .accent { color: var(--coral) }
 .pin-abs .pin { pointer-events: auto }
 .tip-float { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none }
 html[data-engine="photo"] .detail { max-height: calc(100% - 10.6rem) }
-html[data-engine="flat"] .detail { right: calc(clamp(1rem,2.4vw,2rem) + 52px) }
+html[data-engine="flat"] .detail { right: calc(clamp(1rem,2.4vw,2rem) + 52px); max-height: calc(100% - 8rem) }
 html[data-engine="photo"] .legend { bottom: 3.4rem }
 html[data-engine="photo"] .map-veil { background:
   linear-gradient(90deg, rgba(7,26,34,.55) 0, rgba(7,26,34,.15) calc(var(--panel-w) + 6rem), transparent calc(var(--panel-w) + 14rem)),
@@ -369,8 +369,8 @@ h1 .accent-gold { color: #f5b963 }
 .app[data-view="businesses"] .stats dd { font-size: 1.55rem }
 .biz-filters { flex: 1 1 100%; display: grid; gap: .34rem; margin-top: .05rem }
 .biz-filters[hidden] { display: none }
-.biz-row { display: flex; flex-wrap: wrap; gap: .28rem }
-.biz-filters .chip { flex: none; min-height: 29px; padding: .18rem .56rem; font-size: .72rem; white-space: nowrap }
+.biz-row { display: flex; flex-wrap: wrap; gap: .24rem }
+.biz-filters .chip { flex: none; min-height: 28px; padding: .16rem .5rem; font-size: .71rem; white-space: nowrap }
 .biz-filters .chip[data-biz-filter="new"].is-on { background: var(--mint); border-color: var(--mint); color: var(--ink) }
 .biz-filters .chip[data-biz-filter="staple"].is-on { background: #f5b963; border-color: #f5b963; color: var(--ink) }
 .biz-filters .chip[data-biz-filter="featured"].is-on { background: var(--coral); border-color: var(--coral); color: #fff }
@@ -382,7 +382,7 @@ h1 .accent-gold { color: #f5b963 }
 .biz-cta a:hover { transform: translateY(-1px) }
 .coloc { margin: 0 0 1rem; padding: .75rem .85rem; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line) }
 .coloc h3 { margin: 0 0 .5rem; font: 700 .72rem var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted) }
-.coloc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem }
+.coloc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; max-height: 11.5rem; overflow-y: auto; scrollbar-width: thin }
 .coloc-list button { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; padding: .5rem .65rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: #eef4f1; font: 700 .8rem var(--sans); text-align: left; cursor: pointer; transition: background .2s, border-color .2s }
 .coloc-list button:hover { background: rgba(255,255,255,.08); border-color: var(--line-2) }
 .coloc-list button small { color: var(--muted); font-weight: 600; font-size: .72rem; white-space: nowrap }

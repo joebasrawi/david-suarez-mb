@@ -42,10 +42,16 @@ const VALID_MB_ZIPS = new Set(['33139', '33140', '33141', '33154']);
 const SINGLE_FAMILY_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH']);
 const RESIDENTIAL_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH', 'RM-1', 'RM-2', 'RM-3', 'RM-PRD', 'RM-PRD-2', 'RPS-1', 'RPS-2', 'RPS-3', 'RPS-4', 'RMPS-1', 'RO']);
 
-const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC)\b/i;
+const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|MASTER\s+ASSOC|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC)\b|\bASSOC\.?\s*$/i;
 const JUNK_NAME = /^(N\/?A|NONE|TEST|CAFE|FRAGRANCE|HOTEL|RESTAURANT|RETAIL|SHOP|STORE|BAR|SALON|SPA)$/i;
-const CITY_TYPE_EXCLUDE_ENRICH = /\b(SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|LAUNDRY \(EACH MACHINE\)|OFFICE)\b/i;
+const CITY_TYPE_EXCLUDE_ENRICH = /(SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|LAUNDRY \(EACH MACHINE\)|OFFICE)/i;
 const HOTEL_ONLY_NAME = /\b(HAMPTON INN|MARRIOTT|HILTON|HYATT|SHERATON|HOLIDAY INN|RESIDENCE INN|COURTYARD BY|FAIRFIELD INN|HOMEWOOD SUITES|KIMPTON|LOEWS MIAMI BEACH HOTEL|EDEN ROC|FONTAINEBLEAU MIAMI BEACH|FAENA HOTEL|SETAI HOTEL|DELANO MIAMI BEACH|MONDRIAN SOUTH BEACH|HOTEL FAIRWIND|CL MERIDIAN HOTEL|MIAMI BEACH RESORT)\b/i;
+// Verified ground-floor commercial restaurants whose County record uses "APT" in a mixed-use building
+const APT_COMMERCIAL_ALLOW = /\b(KOSUSHI|LA PISCINE)\b/i;
+// Individual therapist/stylist licenses inside hotel spas (not standalone storefronts)
+const PRACTITIONER_SUFFIX = /\b(LMT|L\.M\.T\.|R\.?N\.?|M\.?D\.?|D\.?O\.?|PA-C|ESTHETICIAN|COSMETOLOGIST|MASSAGE THERAPIST)\b/i;
+const HOTEL_SPA_ADDRS = new Set(['40 ISLAND AVE', '4441 COLLINS AVE', '6801 COLLINS AVE']);
+const STOREFRONT_BIZ_WORD = /\b(SPA|SALON|BARBER|HAIR|NAIL|NAILS|STUDIO|BEAUTY|MASSAGE|WELLNESS|CLINIC|FITNESS|GYM|PILATES|YOGA|STANDARD|CARILLON|FONTAINEBLEAU|LAPIS|TIERRA|SHOP|BAR|CAFE|RESTAURANT|LOUNGE|CLUB|BOUTIQUE|STORE|MARKET|THE|LLC|INC|CORP|GROUP|CO|MIAMI|BEACH|LASH|BROW|SKIN|MED|AESTHETIC)\b/i;
 
 const ACRONYMS = new Set([
   'CVS', 'BBQ', 'VIP', 'NYC', 'SOBE', 'MB', 'FL', 'US', 'USA', 'TV', 'DJ', 'MD', 'DDS', 'CPA', 'IV', 'II', 'III',
@@ -55,14 +61,17 @@ const SMALL_WORDS = new Set(['and', 'of', 'the', 'at', 'by', 'for', 'in', 'on', 
 
 function smartTitle(raw) {
   let cleaned = cleanText(raw || '')
+    .replace(/\bCAF\?\b/gi, 'CAFÉ')
+    .replace(/\bM\?KAH\b/gi, 'MEKAH')
     .replace(/\s+C\/O\b.*$/i, '')
     .replace(/^.*?(?:\bD\/?B\/?A\.?|\/DBA)\s+/i, '')
     .replace(/\s+\bD\/?B\/?A\.?\s*$/i, '')
-    .replace(/\s*\(STORE\s*#?\d+\)\s*$/i, '')
-    .replace(/\s+#\d{3,}\s*$/, '')
-    .replace(/\b(PUBLIX SUPERMARKETS?|CVS PHARMACY|WALGREENS|SUBWAY|BURGER KING|DOMINOS PIZZA|ADVANCE AUTO PARTS|7-ELEVEN)\s+\d{3,}\b/gi, '$1')
-    .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|PA|P\.A\.|CO\.?)\s+THE\s*$/i, '')
-    .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|PA|P\.A\.|CO\.?)\s*$/i, '')
+    .replace(/\s+#\d+\s+[A-Z][A-Za-z]+\s+[A-Z][A-Za-z]+\s+(?:PRESIDENT|VP|MGR|MANAGER|OWNER)\b.*$/i, '')
+    .replace(/\s*\(STORE\s*#?\d+[A-Z]?\)\s*$/i, '')
+    .replace(/\s*#\d{3,}[A-Z]?\s*$/i, '')
+    .replace(/\b(PUBLIX SUPERMARKETS?|CVS PHARMACY|WALGREENS|SUBWAY|BURGER KING|DOMINOS PIZZA|ADVANCE[D]? AUTO PARTS|7[- ]ELEVEN)\s*#?\d{3,}[A-Z]?\b/gi, '$1')
+    .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|L\s+P|PA|P\.A\.|CO\.?)\s+THE\s*$/i, '')
+    .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|L\s+P|PA|P\.A\.|CO\.?)\s*$/i, '')
     .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|CO\.?)\s*$/i, '')
     .replace(/\s+(?:&|AND)\s*$/i, '')
     .trim();
@@ -146,7 +155,9 @@ function classifySubtype(occ, cat, cityType, name) {
 }
 
 const normStreetBase = s => cleanText(s || '').toUpperCase()
-  .replace(/\b(STE|SUITE|UNIT|APT|APARTMENT|PH|FL|FLOOR|RM|ROOM|CU|LBBY|LOBBY|BLDG|PMB|#)\b.*$/i, '')
+  .replace(/#.*$/, '')
+  .replace(/\b(STE|SUITE|UNIT|APT|APARTMENT|PH|FL|FLOOR|RM|ROOM|CU|LBBY|LOBBY|BLDG|PMB)\b.*$/i, '')
+  .replace(/\b(\d+)(?:ST|ND|RD|TH)\b/g, '$1')
   .replace(/\bAVENUE\b/g, 'AVE').replace(/\bSTREET\b/g, 'ST').replace(/\bROAD\b/g, 'RD')
   .replace(/\bDRIVE\b/g, 'DR').replace(/\bBOULEVARD\b/g, 'BLVD').replace(/\bCOURT\b/g, 'CT')
   .replace(/\bTERRACE\b/g, 'TER').replace(/\bPLACE\b/g, 'PL').replace(/\bLANE\b/g, 'LN')
@@ -154,14 +165,14 @@ const normStreetBase = s => cleanText(s || '').toUpperCase()
   .replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 const extractSuite = s => {
-  const m = cleanText(s || '').toUpperCase().match(/\b(?:STE|SUITE|UNIT|APT|APARTMENT|CU|PH|RM|ROOM|#)\s*([A-Z0-9-]+)\b/);
-  return m ? m[1].replace(/^0+(?=\d)/, '') : '';
+  const m = cleanText(s || '').toUpperCase().match(/\b(?:STE|SUITE|UNIT|APT|APARTMENT|CU|PH|RM|ROOM|#)\s*[-]?\s*([A-Z0-9-]+)\b/);
+  return m ? m[1].replace(/^CU-?/i, 'CU').replace(/-/g, '').replace(/^0+(?=\d)/, '') : '';
 };
 
 const normName = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
 const nameTokens = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
   .replace(/[^A-Z0-9 ]+/g, ' ').split(/\s+/)
-  .filter(w => w.length >= 2 && !/^(THE|AND|OF|AT|IN|ON|MIAMI|BEACH|SOUTH|NORTH|LLC|INC|CORP|GROUP|CO)$/.test(w));
+  .filter(w => w.length >= 2 && !/^(THE|AND|OF|AT|IN|ON|MIAMI|BEACH|SOUTH|NORTH|LLC|INC|CORP|GROUP|CO|STANDARD|SPA|HOTEL|RESORT|SALON|RESTAURANT|CAFE|BAR|SHOP|STORE|MARKET|BEAUTY|STUDIO|LOUNGE|GRILL|KITCHEN|CLUB)$/.test(w));
 
 const inPoly = (pt, geom) => {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
@@ -318,14 +329,17 @@ function matchCity(addrKey, suite, busName) {
   let best = null, bestScore = 0;
   for (const row of list) {
     if (row.btr && usedBtrs.has(row.btr)) continue;
-    if (suite && row.suite && suite !== row.suite) continue; // incompatible suites
     const c = normName(row.company);
     const d = normName(row.dba);
+    const exactName = (d && d === target) || (c && c === target);
+    // Require compatible suite when either source specifies one, unless exact business name matches
+    if (!exactName && (suite || row.suite) && suite !== row.suite) continue;
+    if (suite && row.suite && suite !== row.suite) continue;
     let score = 0;
     if (d && d === target) score = 100;
     else if (c && c === target) score = 95;
-    else if (d && d.length >= 5 && (d.includes(target) || target.includes(d))) score = 85;
-    else if (c && c.length >= 5 && (c.includes(target) || target.includes(c))) score = 75;
+    else if (d && d.length >= 6 && (d.includes(target) || target.includes(d))) score = 85;
+    else if (c && c.length >= 6 && (c.includes(target) || target.includes(c))) score = 75;
     else if (targetToks.length) {
       const rowToks = new Set([...nameTokens(row.dba), ...nameTokens(row.company)]);
       const hits = targetToks.filter(t => rowToks.has(t)).length;
@@ -380,16 +394,28 @@ for (const a of rawCounty) {
   const zoning = parcel?.zoning || '';
   if (SINGLE_FAMILY_ZONING.has(zoning)) { excludedResidential++; continue; }
 
+  // Exclude explicit residential apartment units (including TH/townhouse units in mixed-use buildings), keeping verified allowlisted restaurants
   const hasApt = /\b(APT|APARTMENT)\b/i.test(rawAddr);
-  const aptNum = (rawAddr.match(/\b(?:APT|APARTMENT)\s*#?\s*([A-Z0-9-]+)/i) || [])[1] || '';
-  if (hasApt && (RESIDENTIAL_ZONING.has(zoning) || /^\d{3,}$/.test(aptNum) || cat === 'service' || !zoning)) {
+  if (hasApt && !APT_COMMERCIAL_ALLOW.test(rawName)) {
     excludedResidential++;
     continue;
   }
 
+  // Exclude individual practitioner/therapist licenses (personal names at hotel spas or LMT/esthetician licenses)
+  if (cat === 'care' && (PRACTITIONER_SUFFIX.test(rawName) || /@\s*THE STANDARD/i.test(rawName) || (HOTEL_SPA_ADDRS.has(addrKey) && !STOREFRONT_BIZ_WORD.test(rawName)))) {
+    excludedNonStorefront++;
+    continue;
+  }
+
+  // Exclude hotel-guest-only venues explicitly flagged in County OCCDESC
+  if (/HOTEL GUESTS ONLY/i.test(cleanText(a.OCCDESC || ''))) {
+    excludedNonStorefront++;
+    continue;
+  }
+
   const startMs = Number(a.BUSSDATE);
-  const validStart = Number.isFinite(startMs) && startMs >= minValidDate && startMs <= nowMs + 86400 * 1000 * 90;
-  const since = validStart ? new Date(startMs).toISOString().slice(0, 10) : null;
+  const validPastStart = Number.isFinite(startMs) && startMs >= minValidDate && startMs <= nowMs;
+  const since = validPastStart ? new Date(startMs).toISOString().slice(0, 10) : null;
   const zip = (parcel?.zip && VALID_MB_ZIPS.has(parcel.zip)) ? parcel.zip : (VALID_MB_ZIPS.has(rawZip) ? rawZip : null);
 
   // If this County business account already has an entry, merge earliest start date and continue without minting a duplicate.

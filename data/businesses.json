@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:20:30.348Z",
+  "generatedAt": "2026-12-29T19:45:10.633Z",
   "asOf": "2026-12-29",
   "source": {
     "label": "Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory",
@@ -9,17 +9,17 @@
     ]
   },
   "counts": {
-    "total": 1582,
-    "newOpenings": 49,
-    "staples": 732,
+    "total": 1499,
+    "newOpenings": 45,
+    "staples": 686,
     "featured": 0,
-    "cityEnriched": 732,
+    "cityEnriched": 686,
     "byCategory": {
-      "food": 730,
-      "retail": 528,
-      "care": 237,
-      "culture": 35,
-      "service": 52
+      "food": 693,
+      "retail": 518,
+      "care": 209,
+      "culture": 32,
+      "service": 47
     }
   },
   "businesses": [
@@ -98,7 +98,7 @@
     },
     {
       "id": "BIZ-7432884",
-      "name": "Royale",
+      "name": "Royale Pizzeria",
       "address": "1680 Meridian Ave Ste 102",
       "zip": "33139",
       "category": "food",
@@ -106,30 +106,10 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-11-09",
-      "btr": "BTR018522-08-2026",
       "receipt": "7732724",
       "center": [
         -80.13691,
         25.79177
-      ],
-      "years": 0,
-      "isNew": true
-    },
-    {
-      "id": "BIZ-7431424",
-      "name": "Ciao Nonna",
-      "address": "1745 James Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2026-10-14",
-      "btr": "BTR018377-07-2026",
-      "receipt": "7731100",
-      "center": [
-        -80.1306,
-        25.7931
       ],
       "years": 0,
       "isNew": true
@@ -333,6 +313,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2026-07-24",
+      "btr": "BTR017223-09-2025",
       "receipt": "7725693",
       "center": [
         -80.1208,
@@ -433,25 +414,6 @@
       "isNew": true
     },
     {
-      "id": "BIZ-7423014",
-      "name": "Vilebrequin",
-      "address": "1685 Washington Ave",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2026-05-13",
-      "btr": "BTR018154-05-2026",
-      "receipt": "7721912",
-      "center": [
-        -80.13153,
-        25.79195
-      ],
-      "years": 0,
-      "isNew": true
-    },
-    {
       "id": "BIZ-7423054",
       "name": "Enjoy Kava Bar",
       "address": "749 Washington Ave",
@@ -471,7 +433,7 @@
     },
     {
       "id": "BIZ-7422902",
-      "name": "M?kah",
+      "name": "Mekah",
       "address": "1130 Normandy Dr",
       "zip": "33141",
       "category": "food",
@@ -654,7 +616,7 @@
     },
     {
       "id": "BIZ-7421486",
-      "name": "Unframed / Vilebrequin la Plage",
+      "name": "Vilebrequin",
       "address": "1685 Washington Ave",
       "zip": "33139",
       "category": "food",
@@ -662,7 +624,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-04-01",
-      "btr": "BTR017929-03-2026",
+      "btr": "BTR018154-05-2026",
       "receipt": "7720262",
       "center": [
         -80.13153,
@@ -728,7 +690,7 @@
     },
     {
       "id": "BIZ-7419430",
-      "name": "Harrys Cigar Mart",
+      "name": "Harry's Cigar Mart",
       "address": "40 S Pointe Dr # 106-107",
       "zip": "33139",
       "category": "retail",
@@ -736,6 +698,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2026-03-05",
+      "btr": "BTR017942-03-2026",
       "receipt": "7718100",
       "center": [
         -80.13259,
@@ -758,24 +721,6 @@
       "center": [
         -80.12935,
         25.79598
-      ],
-      "years": 0,
-      "isNew": true
-    },
-    {
-      "id": "BIZ-7419031",
-      "name": "Elizabeth Yvonne Langford",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2026-02-26",
-      "receipt": "7717675",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 0,
       "isNew": true
@@ -837,25 +782,6 @@
       "isNew": true
     },
     {
-      "id": "BIZ-7418194",
-      "name": "Hotel Trouvail Miami Beach/ Vecinos",
-      "address": "3101 Indian Creek Dr",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2026-02-09",
-      "btr": "BTR017109-08-2025",
-      "receipt": "7716776",
-      "center": [
-        -80.1249,
-        25.80696
-      ],
-      "years": 0,
-      "isNew": true
-    },
-    {
       "id": "BIZ-7431282",
       "name": "Pura Vida Collins Loews",
       "address": "1601 Collins Ave",
@@ -865,7 +791,6 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-02-09",
-      "btr": "BTR016381-01-2025",
       "receipt": "7730950",
       "center": [
         -80.12933,
@@ -913,7 +838,7 @@
     },
     {
       "id": "BIZ-7416477",
-      "name": "Popeye's Lousiana Kitchen",
+      "name": "Popeye's Louisiana Kitchen",
       "address": "1427 Washington Ave",
       "zip": "33139",
       "category": "food",
@@ -921,7 +846,6 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-01-07",
-      "btr": "BTR017719-01-2026",
       "receipt": "7714912",
       "center": [
         -80.13156,
@@ -974,27 +898,11 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2025-12-16",
+      "btr": "BTR017647-12-2025",
       "receipt": "7714334",
       "center": [
         -80.12399,
         25.85699
-      ],
-      "years": 1
-    },
-    {
-      "id": "BIZ-7414816",
-      "name": "Cotoletta Sofi",
-      "address": "840 1st St",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2025-11-21",
-      "receipt": "7713078",
-      "center": [
-        -80.13679,
-        25.76976
       ],
       "years": 1
     },
@@ -1013,6 +921,24 @@
       "center": [
         -80.134,
         25.79094
+      ],
+      "years": 1
+    },
+    {
+      "id": "BIZ-7414816",
+      "name": "San Marco",
+      "address": "840 1st St",
+      "zip": "33139",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "South of Fifth",
+      "area": "South Beach",
+      "since": "2025-11-21",
+      "btr": "BTR017593-11-2025",
+      "receipt": "7713078",
+      "center": [
+        -80.13679,
+        25.76976
       ],
       "years": 1
     },
@@ -1476,11 +1402,10 @@
       "address": "7403 Collins Ave Ste 119",
       "zip": "33141",
       "category": "care",
-      "subtype": "spa",
+      "subtype": "salon",
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2025-07-16",
-      "btr": "BTR015277-03-2024",
       "receipt": "7704758",
       "center": [
         -80.1208,
@@ -1831,7 +1756,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2025-04-01",
-      "btr": "BTR017713-01-2026",
       "receipt": "7712794",
       "center": [
         -80.13208,
@@ -1849,6 +1773,7 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2025-04-01",
+      "btr": "BTR018038-04-2026",
       "receipt": "7725028",
       "center": [
         -80.14431,
@@ -1963,7 +1888,7 @@
     },
     {
       "id": "BIZ-7402270",
-      "name": "Market Point - Unit: 103",
+      "name": "Market Point",
       "address": "40 S Pointe Dr Ste 103",
       "zip": "33139",
       "category": "retail",
@@ -1971,7 +1896,6 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2025-02-01",
-      "btr": "BTR015266-03-2024",
       "receipt": "7699460",
       "center": [
         -80.13259,
@@ -2259,24 +2183,6 @@
       "years": 2
     },
     {
-      "id": "BIZ-7391162",
-      "name": "The Daydrift",
-      "address": "2216 Park Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Collins Park",
-      "area": "Mid-Beach",
-      "since": "2024-11-25",
-      "btr": "BTR016030-09-2024",
-      "receipt": "7687813",
-      "center": [
-        -80.13053,
-        25.79873
-      ],
-      "years": 2
-    },
-    {
       "id": "BIZ-7390757",
       "name": "Pilar Latin Food",
       "address": "828 Washington Ave",
@@ -2311,23 +2217,6 @@
       "years": 2
     },
     {
-      "id": "BIZ-7390278",
-      "name": "Ismylov",
-      "address": "400 Alton Rd Apt Th2a",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2024-11-05",
-      "receipt": "7686860",
-      "center": [
-        -80.14052,
-        25.7729
-      ],
-      "years": 2
-    },
-    {
       "id": "BIZ-7390226",
       "name": "One Love Jamaica",
       "address": "723 N Lincoln Ln Unit 106",
@@ -2341,59 +2230,6 @@
       "center": [
         -80.13611,
         25.79139
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7390186",
-      "name": "Franco Yanet Almaguer",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-11-02",
-      "btr": "BTR012776-10-2022",
-      "receipt": "7686756",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7390168",
-      "name": "Cherilus Meggie",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-11-01",
-      "receipt": "7686736",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7390113",
-      "name": "Saudon Nina Lmt",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-10-31",
-      "btr": "BTR016154-10-2024",
-      "receipt": "7711640",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 2
     },
@@ -2546,6 +2382,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2024-10-08",
+      "btr": "BTR016117-10-2024",
       "receipt": "7685366",
       "center": [
         -80.13431,
@@ -2581,6 +2418,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2024-10-02",
+      "btr": "BTR013754-04-2023",
       "receipt": "7684933",
       "center": [
         -80.12548,
@@ -3027,6 +2865,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR015124-02-2024",
       "receipt": "7697150",
       "center": [
         -80.12066,
@@ -3044,6 +2883,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR016077-10-2024",
       "receipt": "7682178",
       "center": [
         -80.13169,
@@ -3112,6 +2952,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2024-10-01",
+      "btr": "BTR014822-11-2023",
       "receipt": "7684774",
       "center": [
         -80.1369,
@@ -3319,6 +3160,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR014319-08-2023",
       "receipt": "7698444",
       "center": [
         -80.12076,
@@ -3374,24 +3216,6 @@
       "center": [
         -80.13222,
         25.77672
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7387570",
-      "name": "Setai Hotel Japon",
-      "address": "2001 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2024-09-17",
-      "btr": "RL-10007896",
-      "receipt": "7464999",
-      "center": [
-        -80.12877,
-        25.79589
       ],
       "years": 2
     },
@@ -3718,6 +3542,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2024-05-14",
+      "btr": "BTR015502-05-2024",
       "receipt": "7677936",
       "center": [
         -80.13163,
@@ -3735,6 +3560,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2024-05-10",
+      "btr": "BTR013825-04-2023",
       "receipt": "7678027",
       "center": [
         -80.13832,
@@ -3760,23 +3586,6 @@
       "years": 2
     },
     {
-      "id": "BIZ-7381434",
-      "name": "Andorno Andreina",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-04-26",
-      "receipt": "7677202",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 2
-    },
-    {
       "id": "BIZ-7381422",
       "name": "Catch",
       "address": "200 S Pointe Dr",
@@ -3791,24 +3600,6 @@
       "center": [
         -80.13355,
         25.76808
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7381397",
-      "name": "Steinbach Marcia @ the Standard SPA",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-04-25",
-      "btr": "BTR012784-10-2022",
-      "receipt": "7677161",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 2
     },
@@ -3861,23 +3652,6 @@
       "center": [
         -80.13692,
         25.79198
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7381023",
-      "name": "Zaytinya @ Ritz Carlton",
-      "address": "1 Lincoln Rd",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2024-04-17",
-      "receipt": "7676761",
-      "center": [
-        -80.12917,
-        25.79091
       ],
       "years": 2
     },
@@ -3943,28 +3717,11 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2024-04-10",
+      "btr": "BTR015800-07-2024",
       "receipt": "7676322",
       "center": [
         -80.13216,
         25.7748
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7380559",
-      "name": "Circa 39 Hotel",
-      "address": "3900 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2024-04-09",
-      "btr": "BTR017924-03-2026",
-      "receipt": "7676248",
-      "center": [
-        -80.12346,
-        25.812
       ],
       "years": 2
     },
@@ -3983,24 +3740,6 @@
       "center": [
         -80.14052,
         25.7729
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7380477",
-      "name": "Vieira, Andrea J",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-04-06",
-      "btr": "BTR016046-09-2024",
-      "receipt": "7676155",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 2
     },
@@ -4069,24 +3808,6 @@
       "center": [
         -80.13692,
         25.79198
-      ],
-      "years": 2
-    },
-    {
-      "id": "BIZ-7379543",
-      "name": "Zaginaylova Arina Lmt",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-03-18",
-      "btr": "BTR015271-03-2024",
-      "receipt": "7706765",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 2
     },
@@ -4178,23 +3899,6 @@
       "years": 2
     },
     {
-      "id": "BIZ-7378970",
-      "name": "Berns Brook L Lmt",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2024-03-05",
-      "receipt": "7674576",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 2
-    },
-    {
       "id": "BIZ-7379195",
       "name": "Corallo",
       "address": "1228 Collins Ave",
@@ -4240,6 +3944,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2024-03-01",
+      "btr": "BTR014626-10-2023",
       "receipt": "7674477",
       "center": [
         -80.13669,
@@ -4317,25 +4022,8 @@
       "years": 2
     },
     {
-      "id": "BIZ-7395254",
-      "name": "Rachel Stone",
-      "address": "6801 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2024-02-12",
-      "receipt": "7692238",
-      "center": [
-        -80.12007,
-        25.85289
-      ],
-      "years": 2
-    },
-    {
       "id": "BIZ-7377970",
-      "name": "Massage & SPA",
+      "name": "Massage and SPA",
       "address": "1300 Collins Ave Ste A1",
       "zip": "33139",
       "category": "care",
@@ -4343,7 +4031,6 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2024-02-11",
-      "btr": "BTR015347-04-2024",
       "receipt": "7673510",
       "center": [
         -80.13127,
@@ -4724,11 +4411,10 @@
       "address": "1059 Collins Ave Ste 103",
       "zip": "33139",
       "category": "care",
-      "subtype": "barber",
+      "subtype": "salon",
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2023-11-30",
-      "btr": "BTR016390-01-2025",
       "receipt": "7670394",
       "center": [
         -80.13126,
@@ -4856,24 +4542,6 @@
       "center": [
         -80.14405,
         25.78784
-      ],
-      "years": 3
-    },
-    {
-      "id": "BIZ-7373317",
-      "name": "Leslie Hotel",
-      "address": "1244 Ocean Dr",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "2023-10-07",
-      "btr": "RL-10007119",
-      "receipt": "7668464",
-      "center": [
-        -80.1303,
-        25.78357
       ],
       "years": 3
     },
@@ -5009,6 +4677,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2023-10-01",
+      "btr": "BTR014158-07-2023",
       "receipt": "7676239",
       "center": [
         -80.12801,
@@ -5200,7 +4869,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2023-08-10",
-      "btr": "BTR014363-09-2023",
       "receipt": "7663375",
       "center": [
         -80.13512,
@@ -5672,6 +5340,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2023-02-10",
+      "btr": "BTR013360-01-2023",
       "receipt": "7647545",
       "center": [
         -80.12015,
@@ -5961,7 +5630,7 @@
     },
     {
       "id": "BIZ-7350009",
-      "name": "Burlington Coat Factory",
+      "name": "Burlington",
       "address": "1045 5th St Ste 115",
       "zip": "33139",
       "category": "retail",
@@ -5969,6 +5638,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2022-11-18",
+      "btr": "BTR013109-11-2022",
       "receipt": "7643677",
       "center": [
         -80.13923,
@@ -6137,24 +5807,6 @@
       "years": 4
     },
     {
-      "id": "BIZ-7350131",
-      "name": "Eva Perez",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2022-11-01",
-      "btr": "BTR012926-10-2022",
-      "receipt": "7643808",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 4
-    },
-    {
       "id": "BIZ-7350524",
       "name": "Montana's",
       "address": "736 Ocean Dr",
@@ -6203,42 +5855,6 @@
       "center": [
         -80.12863,
         25.79885
-      ],
-      "years": 4
-    },
-    {
-      "id": "BIZ-7349586",
-      "name": "Aline Dantas Oliveira Soria",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2022-10-19",
-      "btr": "BTR012793-10-2022",
-      "receipt": "7643212",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 4
-    },
-    {
-      "id": "BIZ-7349891",
-      "name": "Phaebl Sky",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2022-10-19",
-      "btr": "BTR012852-10-2022",
-      "receipt": "7643546",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 4
     },
@@ -6415,23 +6031,6 @@
       "center": [
         -80.13611,
         25.79139
-      ],
-      "years": 4
-    },
-    {
-      "id": "BIZ-7345759",
-      "name": "Carrazana Evette",
-      "address": "4441 Collins Ave",
-      "zip": "33140",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2022-07-26",
-      "receipt": "7638733",
-      "center": [
-        -80.12212,
-        25.81857
       ],
       "years": 4
     },
@@ -6644,7 +6243,7 @@
     },
     {
       "id": "BIZ-7344002",
-      "name": "The March Hotel-Orilla Bar & Grill",
+      "name": "Urbanica Euclid Hotel Orilla Bar & Grill",
       "address": "426 Euclid Ave",
       "zip": "33139",
       "category": "food",
@@ -6652,28 +6251,10 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2022-06-08",
-      "btr": "BTR006846-06-2019",
       "receipt": "7636783",
       "center": [
         -80.13506,
         25.77423
-      ],
-      "years": 4
-    },
-    {
-      "id": "BIZ-7343917",
-      "name": "Garcia Nathalya",
-      "address": "6801 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2022-06-06",
-      "receipt": "7636683",
-      "center": [
-        -80.12007,
-        25.85289
       ],
       "years": 4
     },
@@ -6739,6 +6320,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2022-05-11",
+      "btr": "BTR012054-05-2022",
       "receipt": "7635371",
       "center": [
         -80.12054,
@@ -7343,6 +6925,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2021-12-14",
+      "btr": "BTR013646-03-2023",
       "receipt": "7625244",
       "center": [
         -80.13856,
@@ -7534,6 +7117,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2021-10-01",
+      "btr": "BTR017140-08-2025",
       "receipt": "7629200",
       "center": [
         -80.12933,
@@ -7643,23 +7227,6 @@
       "center": [
         -80.14224,
         25.79418
-      ],
-      "years": 5
-    },
-    {
-      "id": "BIZ-7336931",
-      "name": "Boost Mobile",
-      "address": "575 W 49th St",
-      "zip": "33140",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "2021-10-01",
-      "receipt": "7629319",
-      "center": [
-        -80.12842,
-        25.82579
       ],
       "years": 5
     },
@@ -8131,22 +7698,6 @@
       "years": 5
     },
     {
-      "id": "BIZ-7338949",
-      "name": "Forever Tress",
-      "address": "746 W 49th St",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "2021-10-01",
-      "receipt": "7631337",
-      "center": [
-        -80.13014,
-        25.82523
-      ],
-      "years": 5
-    },
-    {
       "id": "BIZ-7341402",
       "name": "Freetv",
       "address": "556 Euclid Ave",
@@ -8563,33 +8114,16 @@
       "years": 5
     },
     {
-      "id": "BIZ-7341006",
-      "name": "La Ventana Restaurant",
-      "address": "710 Washington Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo Park",
-      "area": "South Beach",
-      "since": "2021-10-01",
-      "btr": "RL-10008529",
-      "receipt": "7633557",
-      "center": [
-        -80.13372,
-        25.77766
-      ],
-      "years": 5
-    },
-    {
       "id": "BIZ-7359287",
       "name": "Laseraway",
       "address": "1220 17th St",
       "zip": "33139",
       "category": "care",
-      "subtype": "salon",
+      "subtype": "spa",
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR012494-08-2022",
       "receipt": "7653458",
       "center": [
         -80.14181,
@@ -8650,7 +8184,7 @@
     },
     {
       "id": "BIZ-7337958",
-      "name": "Macy's Retail Holdings",
+      "name": "Macy's",
       "address": "1675 Meridian Ave",
       "zip": "33139",
       "category": "retail",
@@ -8658,6 +8192,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR014474-09-2023",
       "receipt": "7630346",
       "center": [
         -80.13612,
@@ -8679,23 +8214,6 @@
       "center": [
         -80.13523,
         25.77573
-      ],
-      "years": 5
-    },
-    {
-      "id": "BIZ-7359432",
-      "name": "Mama's Tacos",
-      "address": "710 Washington Ave Ste 3",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo Park",
-      "area": "South Beach",
-      "since": "2021-10-01",
-      "receipt": "7653603",
-      "center": [
-        -80.13372,
-        25.77766
       ],
       "years": 5
     },
@@ -8749,6 +8267,23 @@
       "center": [
         -80.13165,
         25.7822
+      ],
+      "years": 5
+    },
+    {
+      "id": "BIZ-7341561",
+      "name": "Mauricio Bustamante /Empire Ink",
+      "address": "710 Washington Ave",
+      "zip": "33139",
+      "category": "care",
+      "subtype": "salon",
+      "neighborhood": "Flamingo Park",
+      "area": "South Beach",
+      "since": "2021-10-01",
+      "receipt": "7634112",
+      "center": [
+        -80.13372,
+        25.77766
       ],
       "years": 5
     },
@@ -8918,7 +8453,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2021-10-01",
-      "btr": "BTR017319-10-2025",
+      "btr": "BTR018237-05-2026",
       "receipt": "7633642",
       "center": [
         -80.12056,
@@ -9092,6 +8627,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR002725-07-2017",
       "receipt": "7634153",
       "center": [
         -80.13687,
@@ -9101,15 +8637,14 @@
     },
     {
       "id": "BIZ-7341260",
-      "name": "Primo Minimarket and Liquor",
+      "name": "Primo Minimarket An",
       "address": "3801 Collins Ave",
       "zip": "33140",
       "category": "retail",
-      "subtype": "liquor",
+      "subtype": "grocery",
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2021-10-01",
-      "btr": "RL-10001666",
       "receipt": "7633811",
       "center": [
         -80.12261,
@@ -9266,6 +8801,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR008878-03-2020",
       "receipt": "7633677",
       "center": [
         -80.13454,
@@ -9648,7 +9184,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2021-10-01",
-      "btr": "BTR003348-11-2017",
       "receipt": "7633810",
       "center": [
         -80.13372,
@@ -9859,6 +9394,7 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2021-08-30",
+      "btr": "BTR011780-04-2022",
       "receipt": "7617516",
       "center": [
         -80.14199,
@@ -9880,24 +9416,6 @@
       "center": [
         -80.12394,
         25.80859
-      ],
-      "years": 5
-    },
-    {
-      "id": "BIZ-7326948",
-      "name": "Casa Boutique Hotel/Limoncello",
-      "address": "1334 Washington Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo Park",
-      "area": "South Beach",
-      "since": "2021-08-12",
-      "btr": "BTR001820-12-2016",
-      "receipt": "7618557",
-      "center": [
-        -80.13235,
-        25.78487
       ],
       "years": 5
     },
@@ -9937,7 +9455,7 @@
     },
     {
       "id": "BIZ-7321562",
-      "name": "S R Mini Mart",
+      "name": "S.r. Mini Mart",
       "address": "6345 Collins Ave Ste Cu13",
       "zip": "33141",
       "category": "retail",
@@ -9945,6 +9463,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2021-06-15",
+      "btr": "BTR010139-05-2021",
       "receipt": "7612718",
       "center": [
         -80.11988,
@@ -10000,24 +9519,6 @@
       "center": [
         -80.13174,
         25.78192
-      ],
-      "years": 5
-    },
-    {
-      "id": "BIZ-7321144",
-      "name": "Lennox Miami",
-      "address": "1900 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2021-06-03",
-      "btr": "BTR004116-05-2018",
-      "receipt": "7612277",
-      "center": [
-        -80.12954,
-        25.79523
       ],
       "years": 5
     },
@@ -10356,24 +9857,6 @@
       "years": 5
     },
     {
-      "id": "BIZ-7315444",
-      "name": "Moxy South Beach/ Mezcalista",
-      "address": "915 Washington Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo / Lummus",
-      "area": "South Beach",
-      "since": "2021-02-12",
-      "btr": "BTR009560-12-2020",
-      "receipt": "7606258",
-      "center": [
-        -80.13274,
-        25.77983
-      ],
-      "years": 5
-    },
-    {
       "id": "BIZ-7315473",
       "name": "Havana 1957 Cuban Coffee",
       "address": "1656 Meridian Ave Unit 2a",
@@ -10488,6 +9971,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2021-01-13",
+      "btr": "BTR010001-04-2021",
       "receipt": "7604781",
       "center": [
         -80.1282,
@@ -10523,6 +10007,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2021-01-07",
+      "btr": "BTR009558-12-2020",
       "receipt": "7604507",
       "center": [
         -80.13141,
@@ -10554,11 +10039,10 @@
       "address": "6901 Collins Ave Unit Cu2",
       "zip": "33141",
       "category": "care",
-      "subtype": "spa",
+      "subtype": "salon",
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2021-01-04",
-      "btr": "BTR017344-10-2025",
       "receipt": "7602667",
       "center": [
         -80.1203,
@@ -10572,32 +10056,15 @@
       "address": "233 11th St Ste 102",
       "zip": "33139",
       "category": "care",
-      "subtype": "salon",
+      "subtype": "spa",
       "neighborhood": "Flamingo / Lummus",
       "area": "South Beach",
       "since": "2021-01-01",
+      "btr": "BTR009699-02-2021",
       "receipt": "7604310",
       "center": [
         -80.13201,
         25.78204
-      ],
-      "years": 5
-    },
-    {
-      "id": "BIZ-7313460",
-      "name": "Kimpton Hotel Palomar South Beach/Osteria Morini",
-      "address": "1750 Alton Rd",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "West Avenue",
-      "area": "South Beach",
-      "since": "2020-12-29",
-      "btr": "BTR007561-09-2019",
-      "receipt": "7604143",
-      "center": [
-        -80.14165,
-        25.7927
       ],
       "years": 5
     },
@@ -10671,22 +10138,6 @@
       "years": 6
     },
     {
-      "id": "BIZ-7311415",
-      "name": "Coast to Coast Wireless",
-      "address": "575 W 49th St",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "2020-11-06",
-      "receipt": "7601948",
-      "center": [
-        -80.12842,
-        25.82579
-      ],
-      "years": 6
-    },
-    {
       "id": "BIZ-7306793",
       "name": "864 Commerce St",
       "address": "864 Commerce St",
@@ -10717,23 +10168,6 @@
       "center": [
         -80.1202,
         25.83555
-      ],
-      "years": 6
-    },
-    {
-      "id": "BIZ-7304371",
-      "name": "Pisano Nasha",
-      "address": "6801 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2020-09-28",
-      "receipt": "7594525",
-      "center": [
-        -80.12007,
-        25.85289
       ],
       "years": 6
     },
@@ -10877,16 +10311,16 @@
       "years": 6
     },
     {
-      "id": "BIZ-7300607",
-      "name": "Mama S Tacos",
-      "address": "710 Washington Ave # Cu3",
+      "id": "BIZ-7359432",
+      "name": "Mama's Tacos",
+      "address": "710 Washington Ave Ste 3",
       "zip": "33139",
       "category": "food",
       "subtype": "restaurant",
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2020-07-01",
-      "receipt": "7590399",
+      "receipt": "7653603",
       "center": [
         -80.13372,
         25.77766
@@ -11275,6 +10709,23 @@
       "years": 6
     },
     {
+      "id": "BIZ-7293580",
+      "name": "Kosushi",
+      "address": "801 S Pointe Dr Apt 105",
+      "zip": "33139",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "South of Fifth",
+      "area": "South Beach",
+      "since": "2019-12-17",
+      "receipt": "7583049",
+      "center": [
+        -80.13655,
+        25.76843
+      ],
+      "years": 7
+    },
+    {
       "id": "BIZ-7292960",
       "name": "D&l Investments",
       "address": "2895a Collins Ave",
@@ -11473,6 +10924,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2019-08-01",
+      "btr": "BTR006299-03-2019",
       "receipt": "7575754",
       "center": [
         -80.13923,
@@ -11611,6 +11063,7 @@
       "neighborhood": "Orchard Park",
       "area": "Mid-Beach",
       "since": "2019-05-13",
+      "btr": "BTR008714-02-2020",
       "receipt": "7572782",
       "center": [
         -80.12862,
@@ -11829,7 +11282,7 @@
     },
     {
       "id": "BIZ-7271824",
-      "name": "1019 Fifth Street Retail",
+      "name": "Pair A Dice",
       "address": "1019 5th St",
       "zip": "33139",
       "category": "retail",
@@ -11837,6 +11290,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2018-12-27",
+      "btr": "BTR005390-11-2018",
       "receipt": "7559670",
       "center": [
         -80.13875,
@@ -11984,23 +11438,6 @@
       "years": 8
     },
     {
-      "id": "BIZ-7266090",
-      "name": "Ileana Aguilera Lmt",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2018-11-08",
-      "receipt": "7717474",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 8
-    },
-    {
       "id": "BIZ-7265582",
       "name": "Havana 1957/Latin on Ocean Drive",
       "address": "940 Ocean Dr",
@@ -12015,24 +11452,6 @@
       "center": [
         -80.13103,
         25.77997
-      ],
-      "years": 8
-    },
-    {
-      "id": "BIZ-7265363",
-      "name": "Essex House Hotel",
-      "address": "1001 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "2018-10-23",
-      "btr": "BTR013074-11-2022",
-      "receipt": "7552994",
-      "center": [
-        -80.13153,
-        25.78064
       ],
       "years": 8
     },
@@ -12299,6 +11718,24 @@
       "years": 8
     },
     {
+      "id": "BIZ-7299892",
+      "name": "Bob's Your Uncle",
+      "address": "928 71st St",
+      "zip": "33141",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "Normandie Sud",
+      "area": "North Beach",
+      "since": "2018-10-01",
+      "btr": "BTR005393-11-2018",
+      "receipt": "7589675",
+      "center": [
+        -80.12834,
+        25.85531
+      ],
+      "years": 8
+    },
+    {
       "id": "BIZ-7300109",
       "name": "Brickhouse Athletics",
       "address": "1919 Purdy Ave",
@@ -12312,24 +11749,6 @@
       "center": [
         -80.14421,
         25.79506
-      ],
-      "years": 8
-    },
-    {
-      "id": "BIZ-7299869",
-      "name": "Broadmoor Miami Beach",
-      "address": "7450 Ocean Ter",
-      "zip": "33141",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Town Center",
-      "area": "North Beach",
-      "since": "2018-10-01",
-      "btr": "BTR000340-05-2016",
-      "receipt": "7589652",
-      "center": [
-        -80.12021,
-        25.86055
       ],
       "years": 8
     },
@@ -12762,23 +12181,6 @@
       "center": [
         -80.13165,
         25.78427
-      ],
-      "years": 8
-    },
-    {
-      "id": "BIZ-7299892",
-      "name": "Lolarossa",
-      "address": "928 71st St",
-      "zip": "33141",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Normandie Sud",
-      "area": "North Beach",
-      "since": "2018-10-01",
-      "receipt": "7589675",
-      "center": [
-        -80.12834,
-        25.85531
       ],
       "years": 8
     },
@@ -13342,6 +12744,24 @@
       "years": 8
     },
     {
+      "id": "BIZ-7299869",
+      "name": "Taquiza",
+      "address": "7450 Ocean Ter",
+      "zip": "33141",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "Town Center",
+      "area": "North Beach",
+      "since": "2018-10-01",
+      "btr": "RL-10007750",
+      "receipt": "7589652",
+      "center": [
+        -80.12021,
+        25.86055
+      ],
+      "years": 8
+    },
+    {
       "id": "BIZ-7310722",
       "name": "Taquiza",
       "address": "1351 Collins Ave",
@@ -13638,7 +13058,7 @@
     },
     {
       "id": "BIZ-7263800",
-      "name": "Generator",
+      "name": "Generator - Pool Bar",
       "address": "3120 Collins Ave",
       "zip": "33140",
       "category": "food",
@@ -13646,7 +13066,6 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2018-09-25",
-      "btr": "BTR004514-07-2018",
       "receipt": "7551092",
       "center": [
         -80.12462,
@@ -13708,7 +13127,7 @@
     },
     {
       "id": "BIZ-7262353",
-      "name": "Musigny",
+      "name": "Silverlake Bistro",
       "address": "1211 71st St",
       "zip": "33141",
       "category": "food",
@@ -13716,6 +13135,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2018-08-27",
+      "btr": "BTR003327-11-2017",
       "receipt": "7549373",
       "center": [
         -80.1318,
@@ -13807,24 +13227,6 @@
       "center": [
         -80.12077,
         25.85628
-      ],
-      "years": 8
-    },
-    {
-      "id": "BIZ-7259402",
-      "name": "Krumroy Kim",
-      "address": "6801 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2018-06-20",
-      "btr": "BTR004343-06-2018",
-      "receipt": "7546035",
-      "center": [
-        -80.12007,
-        25.85289
       ],
       "years": 8
     },
@@ -13975,11 +13377,11 @@
       "address": "1205 9th St",
       "zip": "33139",
       "category": "care",
-      "subtype": "spa",
+      "subtype": "salon",
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2018-04-09",
-      "btr": "BTR016407-01-2025",
+      "btr": "BTR016441-01-2025",
       "receipt": "7530168",
       "center": [
         -80.14101,
@@ -14002,23 +13404,6 @@
       "center": [
         -80.12125,
         25.85597
-      ],
-      "years": 8
-    },
-    {
-      "id": "BIZ-7243515",
-      "name": "Falsa Limonada",
-      "address": "825 Washington Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo / Lummus",
-      "area": "South Beach",
-      "since": "2018-03-23",
-      "receipt": "7529879",
-      "center": [
-        -80.13291,
-        25.7787
       ],
       "years": 8
     },
@@ -14583,7 +13968,7 @@
     },
     {
       "id": "BIZ-7223616",
-      "name": "West Elm",
+      "name": "West Elm 6331",
       "address": "1691 Michigan Ave Ste 115",
       "zip": "33139",
       "category": "retail",
@@ -14591,7 +13976,6 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2017-05-05",
-      "btr": "BTR002418-04-2017",
       "receipt": "7508239",
       "center": [
         -80.13832,
@@ -14734,23 +14118,6 @@
       "center": [
         -80.13029,
         25.85551
-      ],
-      "years": 9
-    },
-    {
-      "id": "BIZ-7222643",
-      "name": "Thompson Kristina Joanne Lmt @the Standard SPA",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2017-03-22",
-      "receipt": "7684804",
-      "center": [
-        -80.1494,
-        25.79237
       ],
       "years": 9
     },
@@ -14900,61 +14267,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7215664",
-      "name": "Karen Dell Rosa",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2016-12-08",
-      "receipt": "7499658",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7215576",
-      "name": "Martinez Alejandra A",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2016-12-07",
-      "receipt": "7499560",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7215604",
-      "name": "Scott Joy Kyana @the Standard SPA",
-      "address": "40 Island Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Belle Isle",
-      "area": "South Beach",
-      "since": "2016-12-05",
-      "btr": "BTR015343-04-2024",
-      "receipt": "7499593",
-      "center": [
-        -80.1494,
-        25.79237
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7215233",
       "name": "The Bikini Outlet",
       "address": "1566 Washington Ave",
@@ -15080,44 +14392,6 @@
       "center": [
         -80.1208,
         25.85974
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7214574",
-      "name": "Lisa M. Zuppa",
-      "address": "4441 Collins Ave",
-      "zip": "33140",
-      "category": "care",
-      "subtype": "spa",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2016-11-14",
-      "btr": "RL-10003568",
-      "receipt": "7498438",
-      "center": [
-        -80.12212,
-        25.81857
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7213011",
-      "name": "Alesia Komarova",
-      "address": "4441 Collins Ave",
-      "zip": "33140",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2016-10-28",
-      "btr": "RL-10008630",
-      "receipt": "7496781",
-      "center": [
-        -80.12212,
-        25.81857
       ],
       "years": 10,
       "isStaple": true
@@ -15262,6 +14536,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2016-10-01",
+      "btr": "BTR001543-11-2016",
       "receipt": "7526103",
       "center": [
         -80.13269,
@@ -15335,7 +14610,7 @@
       "neighborhood": "Flamingo / Lummus",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "BTR016664-04-2025",
+      "btr": "BTR016939-06-2025",
       "receipt": "7526000",
       "center": [
         -80.13173,
@@ -15354,7 +14629,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "RL-10000949",
+      "btr": "BTR015388-04-2024",
       "receipt": "7526096",
       "center": [
         -80.13467,
@@ -15442,11 +14717,11 @@
       "address": "710 Washington Ave Unit Cu4",
       "zip": "33139",
       "category": "care",
-      "subtype": "salon",
+      "subtype": "tattoo",
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "BTR016104-10-2024",
+      "btr": "BTR018035-04-2026",
       "receipt": "7526607",
       "center": [
         -80.13372,
@@ -15673,7 +14948,6 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "BTR014690-10-2023",
       "receipt": "7533371",
       "center": [
         -80.14241,
@@ -15900,6 +15174,24 @@
       "center": [
         -80.13126,
         25.78687
+      ],
+      "years": 10,
+      "isStaple": true
+    },
+    {
+      "id": "BIZ-7239954",
+      "name": "La Piscine",
+      "address": "1500 Bay Rd Apt 106",
+      "zip": "33139",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "West Avenue",
+      "area": "South Beach",
+      "since": "2016-10-01",
+      "receipt": "7526083",
+      "center": [
+        -80.14428,
+        25.78628
       ],
       "years": 10,
       "isStaple": true
@@ -16152,11 +15444,10 @@
       "address": "4777 Collins Ave FL 1",
       "zip": "33140",
       "category": "care",
-      "subtype": "spa",
+      "subtype": "salon",
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2016-10-01",
-      "btr": "BTR000969-06-2016",
       "receipt": "7526570",
       "center": [
         -80.12165,
@@ -16235,24 +15526,6 @@
       "center": [
         -80.13195,
         25.78725
-      ],
-      "years": 10,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7240007",
-      "name": "Pets & Vets Animal Clinic",
-      "address": "1181 71st St",
-      "zip": "33141",
-      "category": "service",
-      "subtype": "vet",
-      "neighborhood": "Normandie Sud",
-      "area": "North Beach",
-      "since": "2016-10-01",
-      "receipt": "7526136",
-      "center": [
-        -80.13105,
-        25.85473
       ],
       "years": 10,
       "isStaple": true
@@ -17322,6 +16595,7 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2015-10-01",
+      "btr": "RL-10004796",
       "receipt": "7492053",
       "center": [
         -80.14393,
@@ -17378,7 +16652,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2015-10-01",
-      "btr": "BTR014016-06-2023",
       "receipt": "7502875",
       "center": [
         -80.13526,
@@ -17629,24 +16902,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7193658",
-      "name": "Nobu Associates South Beach L P",
-      "address": "4525 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2015-10-01",
-      "receipt": "7475676",
-      "center": [
-        -80.12194,
-        25.81957
-      ],
-      "years": 11,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7220739",
       "name": "Oriana Tattoo",
       "address": "219 71st St",
@@ -17656,6 +16911,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2015-10-01",
+      "btr": "BTR007741-10-2019",
       "receipt": "7505126",
       "center": [
         -80.12092,
@@ -17767,6 +17023,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2015-10-01",
+      "btr": "RL-10007494",
       "receipt": "7493806",
       "center": [
         -80.13157,
@@ -18154,6 +17411,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2015-07-17",
+      "btr": "BTR004276-06-2018",
       "receipt": "7469275",
       "center": [
         -80.13593,
@@ -18172,6 +17430,7 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2015-07-14",
+      "btr": "RL-10008648",
       "receipt": "7469094",
       "center": [
         -80.12025,
@@ -18237,44 +17496,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7188492",
-      "name": "Clinton Hotel/ Falsa Limonada",
-      "address": "825 Washington Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Flamingo / Lummus",
-      "area": "South Beach",
-      "since": "2015-05-28",
-      "btr": "BTR002846-08-2017",
-      "receipt": "7469620",
-      "center": [
-        -80.13291,
-        25.7787
-      ],
-      "years": 11,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7185336",
-      "name": "Donatella",
-      "address": "1350 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "2015-05-05",
-      "btr": "BTR016728-04-2025",
-      "receipt": "7693700",
-      "center": [
-        -80.13117,
-        25.78507
-      ],
-      "years": 11,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7185335",
       "name": "Friendz Food Market",
       "address": "901 Washington Ave",
@@ -18307,24 +17528,6 @@
       "center": [
         -80.14122,
         25.77976
-      ],
-      "years": 11,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7184270",
-      "name": "Setai Hotel Acquisition",
-      "address": "2001 Collins Ave",
-      "zip": "33139",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2015-04-14",
-      "receipt": "7464997",
-      "center": [
-        -80.12877,
-        25.79589
       ],
       "years": 11,
       "isStaple": true
@@ -18570,7 +17773,7 @@
     },
     {
       "id": "BIZ-7176048",
-      "name": "Lululemon",
+      "name": "Lululemon Athletica",
       "address": "800 Lincoln Rd Ste 810",
       "zip": "33139",
       "category": "retail",
@@ -18578,7 +17781,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2014-11-28",
-      "btr": "BTR012094-06-2022",
       "receipt": "7455798",
       "center": [
         -80.13672,
@@ -18633,6 +17835,7 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2014-11-19",
+      "btr": "BTR013600-03-2023",
       "receipt": "7458542",
       "center": [
         -80.12425,
@@ -18744,7 +17947,7 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2014-10-01",
-      "btr": "BTR012498-08-2022",
+      "btr": "BTR015976-09-2024",
       "receipt": "7633949",
       "center": [
         -80.12212,
@@ -18997,7 +18200,7 @@
     },
     {
       "id": "BIZ-7168588",
-      "name": "7 Eleven #35268b",
+      "name": "7 Eleven",
       "address": "350 Lincoln Rd Ste 101b",
       "zip": "33139",
       "category": "retail",
@@ -19087,25 +18290,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7164696",
-      "name": "Claridge Hotel / Campo",
-      "address": "3500 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2014-01-03",
-      "btr": "RL-10007109",
-      "receipt": "7442994",
-      "center": [
-        -80.12389,
-        25.80928
-      ],
-      "years": 12,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7164703",
       "name": "Hotel Astor",
       "address": "956 Washington Ave",
@@ -19169,6 +18353,7 @@
       "neighborhood": "North Beach",
       "area": "North Beach",
       "since": "2013-11-20",
+      "btr": "BTR017392-10-2025",
       "receipt": "7441294",
       "center": [
         -80.12718,
@@ -19234,27 +18419,8 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7140593",
-      "name": "Delano Miami Beach/ Gigi Rigolatto/ Rose Bar & Lounge/ Bellini Bar/ the Source/ Cafe Delano",
-      "address": "1685 Collins Ave",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "specialty_retail",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2013-04-30",
-      "btr": "RL-10005920",
-      "receipt": "7728912",
-      "center": [
-        -80.12912,
-        25.79214
-      ],
-      "years": 13,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7141781",
-      "name": "7-Eleven Store #10529b",
+      "name": "7-Eleven Store",
       "address": "1447 Alton Rd",
       "zip": "33139",
       "category": "retail",
@@ -19552,25 +18718,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7079601",
-      "name": "Penguin Hotel Development",
-      "address": "1418 Ocean Dr",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "2012-12-01",
-      "btr": "RL-10002027",
-      "receipt": "7357544",
-      "center": [
-        -80.12994,
-        25.78589
-      ],
-      "years": 14,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-7073349",
       "name": "A/X Armani Exchange",
       "address": "741 Lincoln Rd",
@@ -19637,7 +18784,6 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2012-10-01",
-      "btr": "BTR011395-01-2022",
       "receipt": "7337397",
       "center": [
         -80.12868,
@@ -19648,7 +18794,7 @@
     },
     {
       "id": "BIZ-7055049",
-      "name": "Swatch #284 Frank Furlan President",
+      "name": "Swatch",
       "address": "551 Lincoln Rd",
       "zip": "33139",
       "category": "retail",
@@ -19771,25 +18917,6 @@
       "center": [
         -80.13548,
         25.7706
-      ],
-      "years": 14,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-6986617",
-      "name": "Sls South Beach",
-      "address": "1701 Collins Ave",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "specialty_retail",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2012-05-01",
-      "btr": "RL-10008571",
-      "receipt": "7266794",
-      "center": [
-        -80.12868,
-        25.79262
       ],
       "years": 14,
       "isStaple": true
@@ -19922,25 +19049,6 @@
         25.7907
       ],
       "years": 14,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-6914817",
-      "name": "Naked Taco",
-      "address": "1111 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "2011-12-01",
-      "btr": "RL-10008058",
-      "receipt": "7191042",
-      "center": [
-        -80.1311,
-        25.78194
-      ],
-      "years": 15,
       "isStaple": true
     },
     {
@@ -20220,25 +19328,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-6787833",
-      "name": "Main Kitchen",
-      "address": "4525 Collins Ave",
-      "zip": "33140",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2011-05-01",
-      "btr": "RL-10002515",
-      "receipt": "7061401",
-      "center": [
-        -80.12194,
-        25.81957
-      ],
-      "years": 15,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-6802582",
       "name": "Giotto Maestro Della Pizza",
       "address": "959 West Ave Ste 2",
@@ -20339,6 +19428,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2010-12-01",
+      "btr": "RL-10003916",
       "receipt": "7015779",
       "center": [
         -80.13168,
@@ -20664,7 +19754,7 @@
     },
     {
       "id": "BIZ-6671268",
-      "name": "Stk Miami",
+      "name": "Stk South Beach",
       "address": "2305 Collins Ave",
       "zip": "33139",
       "category": "food",
@@ -20672,7 +19762,6 @@
       "neighborhood": "Collins Park",
       "area": "Mid-Beach",
       "since": "2010-08-01",
-      "btr": "BTR000254-05-2016",
       "receipt": "6943444",
       "center": [
         -80.12754,
@@ -20811,25 +19900,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-6653514",
-      "name": "W South Beach",
-      "address": "2201 Collins Ave",
-      "zip": "33139",
-      "category": "culture",
-      "subtype": "entertainment",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "2010-06-01",
-      "btr": "BTR016218-11-2024",
-      "receipt": "6924543",
-      "center": [
-        -80.12804,
-        25.79769
-      ],
-      "years": 16,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-6652383",
       "name": "Walgreens",
       "address": "501 Collins Ave",
@@ -20849,6 +19919,24 @@
       "isStaple": true
     },
     {
+      "id": "BIZ-6653514",
+      "name": "Wall @ W South Beach",
+      "address": "2201 Collins Ave",
+      "zip": "33139",
+      "category": "culture",
+      "subtype": "entertainment",
+      "neighborhood": "Collins Park",
+      "area": "South Beach",
+      "since": "2010-06-01",
+      "receipt": "6924543",
+      "center": [
+        -80.12804,
+        25.79769
+      ],
+      "years": 16,
+      "isStaple": true
+    },
+    {
       "id": "BIZ-6626775",
       "name": "7 for All Mankind",
       "address": "1008 Lincoln Rd",
@@ -20862,25 +19950,6 @@
       "center": [
         -80.13905,
         25.79035
-      ],
-      "years": 16,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-6620919",
-      "name": "Nadine Iacco",
-      "address": "6801 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2010-05-01",
-      "btr": "RL-10001690",
-      "receipt": "6891544",
-      "center": [
-        -80.12007,
-        25.85289
       ],
       "years": 16,
       "isStaple": true
@@ -21029,25 +20098,6 @@
       "center": [
         -80.12051,
         25.85481
-      ],
-      "years": 16,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-6561287",
-      "name": "Prime Hotel & Prime Lounge",
-      "address": "100 Ocean Dr",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "bar",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2010-01-01",
-      "btr": "RL-10002849",
-      "receipt": "6831896",
-      "center": [
-        -80.13327,
-        25.76978
       ],
       "years": 16,
       "isStaple": true
@@ -21437,7 +20487,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2009-06-01",
-      "btr": "BTR015608-05-2024",
+      "btr": "BTR015667-06-2024",
       "receipt": "7095201",
       "center": [
         -80.12007,
@@ -21503,7 +20553,7 @@
     },
     {
       "id": "BIZ-6440879",
-      "name": "Petco",
+      "name": "Petco 1521",
       "address": "1121 5th St",
       "zip": "33139",
       "category": "retail",
@@ -21511,7 +20561,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2009-05-01",
-      "btr": "RL-10002979",
       "receipt": "6709290",
       "center": [
         -80.14021,
@@ -21639,7 +20688,6 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2008-12-01",
-      "btr": "RL-10000939",
       "receipt": "6606322",
       "center": [
         -80.13269,
@@ -21886,25 +20934,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-6834734",
-      "name": "Sagamore Miami Beach",
-      "address": "1671 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2008-03-01",
-      "btr": "BTR000726-05-2016",
-      "receipt": "7108491",
-      "center": [
-        -80.1291,
-        25.79163
-      ],
-      "years": 18,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-6834726",
       "name": "Sagamore Miami Beach @pool Bar",
       "address": "1671 Collins Ave",
@@ -21951,6 +20980,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2008-02-01",
+      "btr": "RL-10008529",
       "receipt": "6458970",
       "center": [
         -80.13372,
@@ -22175,25 +21205,6 @@
       "center": [
         -80.13543,
         25.81281
-      ],
-      "years": 19,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-6043392",
-      "name": "The National Hotel",
-      "address": "1677 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2007-05-24",
-      "btr": "RL-10000237",
-      "receipt": "1949305",
-      "center": [
-        -80.12919,
-        25.7919
       ],
       "years": 19,
       "isStaple": true
@@ -22689,6 +21700,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2005-11-01",
+      "btr": "RL-10007013",
       "receipt": "5905956",
       "center": [
         -80.1407,
@@ -22824,25 +21836,6 @@
       "center": [
         -80.12521,
         25.80436
-      ],
-      "years": 21,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-5562724",
-      "name": "Fontainebleau Florida Hotel",
-      "address": "4401 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2005-05-19",
-      "btr": "RL-05001342",
-      "receipt": "718990",
-      "center": [
-        -80.12287,
-        25.81642
       ],
       "years": 21,
       "isStaple": true
@@ -23193,7 +22186,7 @@
       "neighborhood": "Belle Isle",
       "area": "South Beach",
       "since": "2004-05-01",
-      "btr": "BTR012907-10-2022",
+      "btr": "BTR012856-10-2022",
       "receipt": "6433163",
       "center": [
         -80.1494,
@@ -23297,7 +22290,7 @@
     },
     {
       "id": "BIZ-5235981",
-      "name": "Shop on Lincoln the",
+      "name": "Retail 660 Lincoln",
       "address": "660 Lincoln Rd",
       "zip": "33139",
       "category": "retail",
@@ -23305,6 +22298,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2004-02-01",
+      "btr": "RL-10005489",
       "receipt": "5471966",
       "center": [
         -80.13505,
@@ -23333,7 +22327,7 @@
     },
     {
       "id": "BIZ-5240296",
-      "name": "The UPS Store",
+      "name": "UPS Store the",
       "address": "1521 Alton Rd",
       "zip": "33139",
       "category": "retail",
@@ -23341,7 +22335,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2004-02-01",
-      "btr": "RL-04002129",
       "receipt": "5476601",
       "center": [
         -80.14071,
@@ -23480,25 +22473,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-5215777",
-      "name": "The Ritz-Carlton, So Bch",
-      "address": "1 Lincoln Rd",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2003-12-01",
-      "btr": "RL-04002460",
-      "receipt": "5461082",
-      "center": [
-        -80.12917,
-        25.79091
-      ],
-      "years": 23,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-5259718",
       "name": "El Rancho Grande 2",
       "address": "314 72nd St",
@@ -23549,25 +22523,6 @@
       "center": [
         -80.14178,
         25.78022
-      ],
-      "years": 23,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-5143342",
-      "name": "Pet House Clinic the",
-      "address": "6800 Collins Ave",
-      "zip": "33141",
-      "category": "service",
-      "subtype": "vet",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "2003-08-01",
-      "btr": "BTR008518-01-2020",
-      "receipt": "5373873",
-      "center": [
-        -80.12079,
-        25.85255
       ],
       "years": 23,
       "isStaple": true
@@ -23660,25 +22615,6 @@
       "center": [
         -80.12111,
         25.8496
-      ],
-      "years": 23,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-5074935",
-      "name": "Continuum on South Beach Master Assoc.",
-      "address": "100 S Pointe Dr Ste 101",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2003-02-01",
-      "btr": "RL-10000249",
-      "receipt": "6370522",
-      "center": [
-        -80.13285,
-        25.76682
       ],
       "years": 23,
       "isStaple": true
@@ -23889,25 +22825,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-4818622",
-      "name": "Royal Palm South Beach Miami/ Compass Rose/Cositas/Paloma Club/Mixed Cpmpany",
-      "address": "1545 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "2002-05-01",
-      "btr": "BTR018544-08-2026",
-      "receipt": "5029707",
-      "center": [
-        -80.12931,
-        25.78851
-      ],
-      "years": 24,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-4853652",
       "name": "A la Folie",
       "address": "516 Espanola Way",
@@ -24028,7 +22945,6 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2002-02-01",
-      "btr": "BTR003292-10-2017",
       "receipt": "4890753",
       "center": [
         -80.14241,
@@ -24058,7 +22974,7 @@
     },
     {
       "id": "BIZ-4701117",
-      "name": "Marlins Food Market & Cafe",
+      "name": "Marlin Food Market and Cafe",
       "address": "1635 Washington Ave",
       "zip": "33139",
       "category": "retail",
@@ -24066,7 +22982,6 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2002-01-01",
-      "btr": "RL-03000674",
       "receipt": "4909371",
       "center": [
         -80.13169,
@@ -24388,43 +23303,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-4416236",
-      "name": "Best Western Atlantic Beach Resort",
-      "address": "4101 Collins Ave",
-      "zip": "33140",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2000-12-28",
-      "receipt": "195990",
-      "center": [
-        -80.12246,
-        25.81328
-      ],
-      "years": 26,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-4416228",
-      "name": "Best Western Plus Atlantic Beach",
-      "address": "4101 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2000-12-28",
-      "btr": "RL-01000790",
-      "receipt": "1984336",
-      "center": [
-        -80.12246,
-        25.81328
-      ],
-      "years": 26,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-5645719",
       "name": "Ace Cash Express",
       "address": "7345 Collins Ave",
@@ -24463,7 +23341,7 @@
     },
     {
       "id": "BIZ-6157135",
-      "name": "Casa Tua",
+      "name": "Casa Tua Hotel & Restaurant Company",
       "address": "1700 James Ave",
       "zip": "33139",
       "category": "food",
@@ -24471,7 +23349,6 @@
       "neighborhood": "Collins Park",
       "area": "South Beach",
       "since": "2000-12-01",
-      "btr": "RL-03001123",
       "receipt": "6420962",
       "center": [
         -80.13109,
@@ -24513,25 +23390,6 @@
       "center": [
         -80.13158,
         25.78772
-      ],
-      "years": 26,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-4381331",
-      "name": "Eden Roc Miami Beach and Nobu Hotel Miami Beach",
-      "address": "4525 Collins Ave",
-      "zip": "33140",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2000-10-25",
-      "btr": "RL-10004440",
-      "receipt": "6561907",
-      "center": [
-        -80.12194,
-        25.81957
       ],
       "years": 26,
       "isStaple": true
@@ -24587,25 +23445,6 @@
       "center": [
         -80.13341,
         25.77911
-      ],
-      "years": 26,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-4357505",
-      "name": "Marriott Stanton South Beach",
-      "address": "161 Ocean Dr",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "specialty_retail",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2000-10-01",
-      "btr": "RL-01000071",
-      "receipt": "4548021",
-      "center": [
-        -80.13228,
-        25.77041
       ],
       "years": 26,
       "isStaple": true
@@ -24668,7 +23507,7 @@
     },
     {
       "id": "BIZ-4275251",
-      "name": "South Florida Boxing",
+      "name": "South Florida Boxing Company",
       "address": "715 Washington Ave",
       "zip": "33139",
       "category": "care",
@@ -24676,7 +23515,6 @@
       "neighborhood": "Flamingo / Lummus",
       "area": "South Beach",
       "since": "2000-04-01",
-      "btr": "RL-98001304",
       "receipt": "4463113",
       "center": [
         -80.13317,
@@ -24790,7 +23628,6 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "1999-08-01",
-      "btr": "RL-99001115",
       "receipt": "4329033",
       "center": [
         -80.13243,
@@ -24949,25 +23786,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-4018784",
-      "name": "Loews MB Hotel (& Rest)",
-      "address": "1601 Collins Ave",
-      "zip": "33139",
-      "category": "service",
-      "subtype": "service",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "1998-12-01",
-      "btr": "RL-99000340",
-      "receipt": "4194312",
-      "center": [
-        -80.12933,
-        25.78927
-      ],
-      "years": 28,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-4018792",
       "name": "Miami Joes Coffee",
       "address": "1601 Collins Ave",
@@ -25000,25 +23818,6 @@
       "center": [
         -80.14103,
         25.85252
-      ],
-      "years": 28,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-5301965",
-      "name": "Red South Beach Hotel",
-      "address": "3010 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "1998-12-01",
-      "btr": "BTR013286-12-2022",
-      "receipt": "5539227",
-      "center": [
-        -80.12469,
-        25.8062
       ],
       "years": 28,
       "isStaple": true
@@ -25134,25 +23933,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-4013769",
-      "name": "President Hotel",
-      "address": "1423 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "1998-10-01",
-      "btr": "RL-99001219",
-      "receipt": "7582699",
-      "center": [
-        -80.13041,
-        25.78599
-      ],
-      "years": 28,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-3969657",
       "name": "Starbucks Coffee Co 8271",
       "address": "1455 Ocean Dr # A",
@@ -25166,25 +23946,6 @@
       "center": [
         -80.12902,
         25.78745
-      ],
-      "years": 28,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-3974228",
-      "name": "Vca Alton Road Animal Hospital",
-      "address": "929 Alton Rd",
-      "zip": "33139",
-      "category": "service",
-      "subtype": "vet",
-      "neighborhood": "Flamingo Park",
-      "area": "South Beach",
-      "since": "1998-10-01",
-      "btr": "BTR014481-09-2023",
-      "receipt": "4147609",
-      "center": [
-        -80.14049,
-        25.77992
       ],
       "years": 28,
       "isStaple": true
@@ -25259,25 +24020,6 @@
       "center": [
         -80.14172,
         25.79439
-      ],
-      "years": 28,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-4699733",
-      "name": "Aloha Fridays",
-      "address": "944 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "1998-02-01",
-      "btr": "BTR016276-12-2024",
-      "receipt": "4293460",
-      "center": [
-        -80.13215,
-        25.78005
       ],
       "years": 28,
       "isStaple": true
@@ -25412,23 +24154,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-3988798",
-      "name": "Burlington Coat Factory",
-      "address": "590 W 49th St",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "1997-10-01",
-      "receipt": "4163051",
-      "center": [
-        -80.12872,
-        25.82527
-      ],
-      "years": 29,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-3792364",
       "name": "Walgreens Store # 03942",
       "address": "4049 Pine Tree Dr",
@@ -25504,7 +24229,7 @@
     },
     {
       "id": "BIZ-3757854",
-      "name": "Pizza Days",
+      "name": "Fresh on Fifth",
       "address": "448 Ocean Dr",
       "zip": "33139",
       "category": "retail",
@@ -25512,7 +24237,6 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "1997-05-01",
-      "btr": "RL-10000871",
       "receipt": "3923316",
       "center": [
         -80.13229,
@@ -25554,25 +24278,6 @@
       "center": [
         -80.12073,
         25.84887
-      ],
-      "years": 29,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-3937266",
-      "name": "Albion Hotel",
-      "address": "1650 James Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "1997-02-01",
-      "btr": "RL-97238031",
-      "receipt": "4110565",
-      "center": [
-        -80.13111,
-        25.79107
       ],
       "years": 29,
       "isStaple": true
@@ -25707,25 +24412,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-3688349",
-      "name": "Riutel Florida Inc (Hotel)",
-      "address": "3101 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "1996-12-01",
-      "btr": "RL-96227668",
-      "receipt": "3853109",
-      "center": [
-        -80.12388,
-        25.80674
-      ],
-      "years": 30,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-3663060",
       "name": "Miami Beach Resort & SPA",
       "address": "4833 Collins Ave",
@@ -25735,7 +24421,6 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "1996-10-25",
-      "btr": "BTR000870-06-2016",
       "receipt": "1949875",
       "center": [
         -80.12152,
@@ -25913,7 +24598,7 @@
     },
     {
       "id": "BIZ-3592012",
-      "name": "Macy's",
+      "name": "Sunglass Hut at Macys 2802",
       "address": "1675 Meridian Ave",
       "zip": "33139",
       "category": "retail",
@@ -25921,7 +24606,6 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "1996-05-01",
-      "btr": "BTR014474-09-2023",
       "receipt": "3753366",
       "center": [
         -80.13612,
@@ -26151,7 +24835,7 @@
     },
     {
       "id": "BIZ-3421237",
-      "name": "Einstein Bros Bagels/Store#780",
+      "name": "Einstein Bros Bagels/Store",
       "address": "1500 Alton Rd",
       "zip": "33139",
       "category": "food",
@@ -26383,6 +25067,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "1994-05-01",
+      "btr": "BTR001021-07-2016",
       "receipt": "3315090",
       "center": [
         -80.13134,
@@ -26424,24 +25109,6 @@
       "center": [
         -80.14107,
         25.78776
-      ],
-      "years": 32,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-7135601",
-      "name": "Townhouse Hotel",
-      "address": "150 20th St",
-      "zip": "33139",
-      "category": "culture",
-      "subtype": "entertainment",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "1994-02-01",
-      "receipt": "7412604",
-      "center": [
-        -80.12882,
-        25.79536
       ],
       "years": 32,
       "isStaple": true
@@ -26883,27 +25550,8 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "1992-11-04",
-      "btr": "BTR003755-02-2018",
-      "receipt": "1413202",
-      "center": [
-        -80.12115,
-        25.82982
-      ],
-      "years": 34,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-2755099",
-      "name": "The Alexander Hotel",
-      "address": "5225 Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "1992-11-04",
       "btr": "BTR003644-01-2018",
-      "receipt": "1204585",
+      "receipt": "1413202",
       "center": [
         -80.12115,
         25.82982
@@ -26981,23 +25629,6 @@
       "center": [
         -80.1369,
         25.7761
-      ],
-      "years": 34,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-2750363",
-      "name": "Palm Springs Beauty Salon",
-      "address": "746 W 49th St",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "1992-10-01",
-      "receipt": "2881234",
-      "center": [
-        -80.13014,
-        25.82523
       ],
       "years": 34,
       "isStaple": true
@@ -27227,7 +25858,7 @@
     },
     {
       "id": "BIZ-2587336",
-      "name": "Mango's Tropical Cafe",
+      "name": "Mangos Tropical Cafe",
       "address": "900 Ocean Dr",
       "zip": "33139",
       "category": "culture",
@@ -27235,7 +25866,6 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "1991-10-01",
-      "btr": "RL-91149253",
       "receipt": "5769907",
       "center": [
         -80.13116,
@@ -27297,25 +25927,6 @@
       "center": [
         -80.12887,
         25.8551
-      ],
-      "years": 35,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-4047486",
-      "name": "Clevelander Hotel",
-      "address": "1020 Ocean Dr",
-      "zip": "33139",
-      "category": "culture",
-      "subtype": "entertainment",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "1991-02-01",
-      "btr": "BTR007793-10-2019",
-      "receipt": "2498293",
-      "center": [
-        -80.13087,
-        25.78073
       ],
       "years": 35,
       "isStaple": true
@@ -27448,25 +26059,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-2199438",
-      "name": "Avalon Hotel & A Fish Called Avalon",
-      "address": "700 Ocean Dr",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Art Deco Cultural District",
-      "area": "South Beach",
-      "since": "1989-11-01",
-      "btr": "BTR000109-04-2016",
-      "receipt": "2312973",
-      "center": [
-        -80.13169,
-        25.77697
-      ],
-      "years": 37,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-2390573",
       "name": "Club Madona",
       "address": "1527 Washington Ave",
@@ -27486,7 +26078,7 @@
     },
     {
       "id": "BIZ-2601491",
-      "name": "Sentry Mini Storage",
+      "name": "Public Storage",
       "address": "331 69th St",
       "zip": "33141",
       "category": "retail",
@@ -27494,6 +26086,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "1989-10-01",
+      "btr": "BTR016317-12-2024",
       "receipt": "2729151",
       "center": [
         -80.12202,
@@ -27836,25 +26429,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-129643",
-      "name": "Fillmore Miami Beach at the Jackie Gleason Theater",
-      "address": "1700 Washington Ave",
-      "zip": "33139",
-      "category": "culture",
-      "subtype": "theater",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "1988-08-24",
-      "btr": "BTR012685-09-2022",
-      "receipt": "129643",
-      "center": [
-        -80.13199,
-        25.79232
-      ],
-      "years": 38,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-205468",
       "name": "French Jewelry",
       "address": "6608 Collins Ave",
@@ -27874,20 +26448,19 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-1300870",
-      "name": "Holiday Inn Miami Beach",
-      "address": "4333 Collins Ave",
-      "zip": "33140",
+      "id": "BIZ-129643",
+      "name": "Gleason Jackie Theater of the Performing Arts",
+      "address": "1700 Washington Ave",
+      "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
+      "subtype": "theater",
+      "neighborhood": "City Center",
+      "area": "South Beach",
       "since": "1988-08-24",
-      "btr": "RL-97233722",
-      "receipt": "3441680",
+      "receipt": "129643",
       "center": [
-        -80.12234,
-        25.81511
+        -80.13199,
+        25.79232
       ],
       "years": 38,
       "isStaple": true
@@ -27966,25 +26539,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-814492",
-      "name": "Lemon Branch/Hidden Food Club",
-      "address": "7337 Harding Ave",
-      "zip": "33141",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Town Center",
-      "area": "North Beach",
-      "since": "1988-08-24",
-      "btr": "BTR015491-05-2024",
-      "receipt": "7095789",
-      "center": [
-        -80.12181,
-        25.85915
-      ],
-      "years": 38,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-247270",
       "name": "Lombardy Hotel C",
       "address": "6300 Collins Ave",
@@ -27994,7 +26548,6 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "1988-08-24",
-      "btr": "BTR014321-08-2023",
       "receipt": "1950055",
       "center": [
         -80.12078,
@@ -28017,24 +26570,6 @@
       "center": [
         -80.1365,
         25.7908
-      ],
-      "years": 38,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-123331",
-      "name": "Marks Quality Cleaners & Ldry",
-      "address": "700 W 51st St",
-      "zip": "33140",
-      "category": "service",
-      "subtype": "cleaners",
-      "neighborhood": "Lakeview",
-      "area": "Mid-Beach",
-      "since": "1988-08-24",
-      "receipt": "123331",
-      "center": [
-        -80.1293,
-        25.82712
       ],
       "years": 38,
       "isStaple": true
@@ -28188,25 +26723,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-247346",
-      "name": "Sherry Frontenac Resort",
-      "address": "6565 Collins Ave",
-      "zip": "33141",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Allison Park",
-      "area": "North Beach",
-      "since": "1988-08-24",
-      "btr": "RL-91156832",
-      "receipt": "3450319",
-      "center": [
-        -80.11986,
-        25.84939
-      ],
-      "years": 38,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-178764",
       "name": "Sherwin Williams",
       "address": "1111 Normandy Dr",
@@ -28275,25 +26791,6 @@
       "center": [
         -80.12853,
         25.81318
-      ],
-      "years": 38,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-246611",
-      "name": "The Surfcomber Hotel",
-      "address": "1717 Collins Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Collins Park",
-      "area": "South Beach",
-      "since": "1988-08-24",
-      "btr": "RL-87102588",
-      "receipt": "2516053",
-      "center": [
-        -80.12895,
-        25.79281
       ],
       "years": 38,
       "isStaple": true
@@ -28392,7 +26889,7 @@
     },
     {
       "id": "BIZ-2009009",
-      "name": "Advanced Auto Parts#9393",
+      "name": "Advanced Auto Parts",
       "address": "957 Normandy Dr",
       "zip": "33141",
       "category": "retail",
@@ -28418,7 +26915,6 @@
       "subtype": "clothing",
       "neighborhood": "City Center",
       "area": "South Beach",
-      "since": "2027-01-01",
       "receipt": "7734522",
       "center": [
         -80.13693,

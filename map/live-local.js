@@ -21,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=14').then(m => { m.preload(KEY).catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=15').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
@@ -124,7 +124,7 @@ const BIZ_CATS = {
 };
 const BIZ_SUBTYPES = {
   restaurant: ['Restaurant', 'Restaurante', 'dining eat comida'],
-  cafe: ['Cafe & coffee', 'Cafetería y café', 'coffee espresso tea bakery'],
+  cafe: ['Cafe & coffee', 'Cafetería y café', 'coffee cafecito espresso tea bakery'],
   bakery: ['Bakery', 'Panadería y pastelería', 'pastry bread donuts bagels'],
   bar: ['Bar & lounge', 'Bar y lounge', 'drinks cocktails pub tavern'],
   pizza: ['Pizzeria', 'Pizzería', 'pizza'],
@@ -139,7 +139,7 @@ const BIZ_SUBTYPES = {
   specialty_retail: ['Specialty shop', 'Tienda especializada', 'dispensary smoke cigar'],
   retail: ['Retail shop', 'Tienda', 'store shopping comercio'],
   barber: ['Barber shop', 'Barbería', 'barbershop haircut shave peluqueria'],
-  salon: ['Hair & beauty salon', 'Salón de belleza', 'haircut nails manicure lash peluqueria'],
+  salon: ['Hair & beauty salon', 'Salón de belleza', 'haircut nails unas manicure lash peluqueria'],
   spa: ['Spa & massage', 'Spa y masajes', 'facial wellness'],
   fitness: ['Fitness & gym', 'Gimnasio y fitness', 'pilates yoga workout'],
   tattoo: ['Tattoo studio', 'Estudio de tatuajes', 'piercing'],
@@ -177,19 +177,20 @@ const SEARCH = new Map();
 const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/['’`]/g, '')
   .replace(/&/g, ' and ')
+  .replace(/\bnorth[- ]beach\b/g, 'northbeach')
   .replace(/\bmid[- ]beach\b/g, 'midbeach')
+  .replace(/\bsouth[- ]beach\b/g, 'southbeach')
   .replace(/\bsunset harbou?r\b/g, 'sunsetharbour')
   .replace(/\bavenue\b/g, 'ave').replace(/\bstreet\b/g, 'st').replace(/\broad\b/g, 'rd')
   .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
   .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
-  .replace(/\bnorth\b/g, 'n').replace(/\bsouth\b/g, 's').replace(/\beast\b/g, 'e').replace(/\bwest\b/g, 'w')
   .replace(/[^a-z0-9#/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 const searchText = a => {
   const sub = a.layer === 'biz' && Object.hasOwn(BIZ_SUBTYPES, a.subtype) ? BIZ_SUBTYPES[a.subtype] : null;
   const cat = a.layer === 'biz' && Object.hasOwn(BIZ_CATS, a.category) ? [BIZ_CATS[a.category][2], BIZ_CATS[a.category][3]] : [];
   return fold([
     a.location, a.number, a.layer === 'biz' ? '' : a.id, a.owner, a.applicant, a.formerly, a.summary, a.uses, a.planner, a.address, a.permit,
-    a.kind && KIND[a.kind]?.[0], a.type, a.department, a.neighborhood, a.area, a.btr, a.note, a.noteEs,
+    a.kind && KIND[a.kind]?.[0], a.type, a.department, a.neighborhood, a.area, a.note, a.noteEs,
     ...(sub ? sub : [a.subtype]), ...cat, a.description, a.limits,
     ...(a.sites || []).flatMap(x => [x.owner, x.address]), ...(a.cases || []).map(c => c.number)
   ].filter(Boolean).join(' '));
@@ -197,7 +198,7 @@ const searchText = a => {
 const found = (id, f) => {
   if (!f.tokens?.length) return true;
   const hay = SEARCH.get(id) || '';
-  return f.tokens.every(t => hay.includes(t));
+  return f.tokens.every(t => (/^\d+$/.test(t) || t.length === 1) ? (` ${hay} `).includes(` ${t} `) : hay.includes(t));
 };
 const matchesBiz = (a, f) => {
   if (f.bizFilter === 'featured' && !a.featured) return false;
@@ -300,9 +301,9 @@ function bizDetailHtml(a, coloc = []) {
     `<a class="ghost" href="${esc(BIZ_MAIL(a.name))}">${L('Update or feature this business', 'Actualizar o destacar este negocio')}</a>`
   ].filter(Boolean).join('');
   const others = coloc.filter(o => o.id !== a.id);
-  const colocHtml = others.length ? `<section class="coloc"><h3>${esc(L(`Also at this address (${others.length})`, `También en esta dirección (${others.length})`))}</h3><ul class="coloc-list">${others.slice(0, 12).map(o => `<li><button type="button" data-pick-id="${esc(o.id)}"><span>${esc(o.name)}</span><small>${esc(bizSubLabel(o))}</small></button></li>`).join('')}</ul></section>` : '';
+  const colocHtml = others.length ? `<section class="coloc"><h3>${esc(L(`Also at this address (${others.length})`, `También en esta dirección (${others.length})`))}</h3><ul class="coloc-list">${others.map(o => `<li><button type="button" data-pick-id="${esc(o.id)}"><span>${esc(o.name)}</span><small>${esc(bizSubLabel(o))}</small></button></li>`).join('')}</ul></section>` : '';
   return `<span class="status biz ${esc(a.stage)}">${esc(statusTag)} · ${esc(catLabel)}</span>
-    <h2 id="detail-title">${esc(a.name)}</h2>
+    <h2 id="detail-title" tabindex="-1">${esc(a.name)}</h2>
     <p class="case">${esc([a.neighborhood || a.area, subLabel].filter(Boolean).join(' · '))}</p>
     ${hero}
     ${note ? `<p class="biz-note">${esc(note)}</p>` : ''}
@@ -620,12 +621,12 @@ async function flatEngine({ data, apps, byId, cb }) {
         reduced ? map.jumpTo(cam) : map.flyTo({ ...cam, duration: 1800, curve: 1.5, essential: true });
       }
     },
-    clear() {
+    clear({ fly: goHome = true } = {}) {
       fc.features.forEach(f => map.setFeatureState({ source: 'll', id: f.id }, { active: false }));
       markers.forEach(({ el }) => el.classList.remove('is-active'));
       map.setFilter('biz-active', ['==', ['get', 'id'], '']);
       fadePaint('rings', 'line-opacity', 0); fadePaint('ring-labels', 'text-opacity', 0); compareBuildings(null);
-      const cam = home(); reduced ? map.jumpTo(cam) : map.flyTo({ ...cam, duration: 2000, curve: 1.4 });
+      if (goHome) { const cam = home(); reduced ? map.jumpTo(cam) : map.flyTo({ ...cam, duration: 2000, curve: 1.4 }); }
     },
     overlays(on) { for (const [k, ids] of Object.entries(OVMAP)) for (const id of ids) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on.includes(k) ? 'visible' : 'none'); },
     // Keyboard flying: forward/right in screen pixels per second, turn in degrees per second.
@@ -676,14 +677,18 @@ async function main() {
   const parks = (around?.parks.features || []).map((f, i) => ({ ...f.properties, layer: 'park', id: 'PARK-' + i, location: f.properties.name, stage: 'park', sites: [] })).sort((a, b) => (b.acres || 0) - (a.acres || 0));
   const rentals = (strData?.buildings || []).map(b => ({ ...b, layer: 'str', location: b.address, stage: 'str', sites: [] }));
   const businesses = (bizData?.businesses || []).map(b => ({ ...b, layer: 'biz', location: b.name, stage: b.featured ? 'featured' : b.isNew ? 'new' : b.isStaple ? 'staple' : 'open', sites: [] }));
-  // Group co-located storefronts (same coordinates) so clicking a shared pin exposes every business at that address.
-  const bizByCoord = new Map();
-  const coordKey = c => (c ? `${c[0].toFixed(4)},${c[1].toFixed(4)}` : '');
+  // Group co-located storefronts by canonical street address (never mixing neighboring street numbers).
+  const bizByAddr = new Map();
+  const baseAddrKey = addr => String(addr || '').toUpperCase()
+    .replace(/#.*$/, '')
+    .replace(/\b(STE|SUITE|UNIT|APT|APARTMENT|PH|FL|FLOOR|RM|ROOM|CU|LBBY|LOBBY|BLDG|PMB)\b.*$/i, '')
+    .replace(/\b(\d+)(?:ST|ND|RD|TH)\b/g, '$1')
+    .replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   for (const b of businesses) {
-    const k = coordKey(b.center);
+    const k = baseAddrKey(b.address);
     if (!k) continue;
-    if (!bizByCoord.has(k)) bizByCoord.set(k, []);
-    bizByCoord.get(k).push(b);
+    if (!bizByAddr.has(k)) bizByAddr.set(k, []);
+    bizByAddr.get(k).push(b);
   }
   const apps = [...ll, ...devApps, ...city, ...roads, ...parks, ...rentals, ...businesses];
   for (const a of apps) SEARCH.set(a.id, searchText(a));
@@ -951,12 +956,14 @@ async function main() {
     return snapPx(sheet.snap);
   }
   const setCover = () => app.style.setProperty('--cover', coverPx() + 'px');
+  const topbar = document.querySelector('.topbar');
   function setSheet(name) {
     sheet.snap = name;
-    if (!phone()) { panel.style.removeProperty('--sheet-h'); panel.classList.remove('is-peek'); delete app.dataset.sheet; app.style.removeProperty('--cover'); return; }
+    if (!phone()) { panel.style.removeProperty('--sheet-h'); panel.classList.remove('is-peek'); delete app.dataset.sheet; app.style.removeProperty('--cover'); if (topbar) topbar.inert = false; return; }
     if (name === 'peek') panelScroll.scrollTop = 0;
     panel.classList.toggle('is-peek', name === 'peek');
     app.dataset.sheet = name;
+    if (topbar) topbar.inert = name === 'full';
     panel.style.setProperty('--sheet-h', snapPx(name) + 'px');
     handle.setAttribute('aria-expanded', String(name === 'full'));
     handle.setAttribute('aria-label', name === 'full' ? L('Back to the map', 'Volver al mapa') : L('Open the list', 'Abrir la lista'));
@@ -1057,20 +1064,25 @@ async function main() {
     if (on && id) listEl.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add('is-hover');
     engine?.hover(on ? id : null);
   }
-  function select(id, { fly = true } = {}) {
+  let lastFocus = null;
+  function select(id, { fly = true, focusHeading = false } = {}) {
     const a = byId.get(id); if (!a) return;
+    if (!active && document.activeElement instanceof HTMLElement && !detail.contains(document.activeElement)) lastFocus = document.activeElement;
     if (!state.layers.includes(a.layer)) {
       applyView({ city: 'city', ll: 'livelocal', dev: 'development', road: 'around', park: 'parks', str: 'str', biz: 'businesses' }[a.layer]);
     }
     if (a.layer === 'biz' && !matches(a, state)) {
       state.bizFilter = 'all'; state.bizCat = 'all'; state.bizArea = 'all';
-      if (state.q && !found(a.id, state)) { searchBox.value = ''; setQuery(''); }
+      if (state.q && !found(a.id, state)) {
+        searchBox.value = ''; setQuery('');
+        const u = new URL(location.href); u.searchParams.delete('q'); history.replaceState(null, '', u);
+      }
       renderBizFilters(); renderList(); engine.filter(state); syncBizUrl();
     }
     active = id;
     listEl.querySelectorAll('.card').forEach(el => el.classList.toggle('is-active', el.dataset.id === id));
     risk(a);
-    const coloc = a.layer === 'biz' ? (bizByCoord.get(coordKey(a.center)) || []) : [];
+    const coloc = a.layer === 'biz' ? (bizByAddr.get(baseAddrKey(a.address)) || []) : [];
     detailBody.innerHTML = detailHtml(a, coloc);
     detail.hidden = false; requestAnimationFrame(() => detail.classList.add('is-open'));
     detail.scrollTop = 0;
@@ -1079,8 +1091,9 @@ async function main() {
     if (!phone()) listEl.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     history.replaceState(null, '', location.pathname + location.search + '#' + id);
     engine.select(a, { fly, detailWidth: detail.offsetWidth });
+    if (focusHeading) detailBody.querySelector('#detail-title')?.focus({ preventScroll: true });
   }
-  function close({ flyHome = true } = {}) {
+  function close({ flyHome = true, restoreFocus = false } = {}) {
     active = null;
     detail.classList.remove('is-open');
     setTimeout(() => { if (!active) detail.hidden = true; }, 450);
@@ -1088,14 +1101,19 @@ async function main() {
     history.replaceState(null, '', location.pathname + location.search);
     app.classList.remove('is-detail');
     if (phone()) { setSheet(sheet.before || 'peek'); sheet.before = null; }
-    if (flyHome) engine.clear();
+    engine.clear({ fly: flyHome });
+    if (restoreFocus) {
+      const target = (lastFocus && lastFocus.isConnected && !lastFocus.closest('[hidden]')) ? lastFocus : searchBox;
+      target?.focus({ preventScroll: true });
+    }
+    lastFocus = null;
   }
-  detail.querySelector('[data-close]').addEventListener('click', () => close());
+  detail.querySelector('[data-close]').addEventListener('click', () => close({ restoreFocus: true }));
   detailBody.addEventListener('click', e => {
     const pick = e.target.closest('[data-pick-id]');
-    if (pick) select(pick.dataset.pickId);
+    if (pick) select(pick.dataset.pickId, { focusHeading: true });
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && active && document.activeElement !== searchBox) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && active && document.activeElement !== searchBox) close({ restoreFocus: true }); });
 
   function pruneActiveAfterFilter() {
     if (!active) return;
@@ -1223,7 +1241,7 @@ async function main() {
     renderHead(); renderList(); setSheet(sheet.snap); searchLabel();
     if (active) {
       const a = byId.get(active);
-      const coloc = a?.layer === 'biz' ? (bizByCoord.get(coordKey(a.center)) || []) : [];
+      const coloc = a?.layer === 'biz' ? (bizByAddr.get(baseAddrKey(a.address)) || []) : [];
       detailBody.innerHTML = detailHtml(a, coloc);
     }
     updated();

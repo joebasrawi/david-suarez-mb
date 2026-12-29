@@ -305,7 +305,7 @@ export async function create({ data, apps, byId, cb, key }) {
         if (cb.reduced) scene.camera.lookAtTransform(C.Matrix4.IDENTITY);
       }
     },
-    clear() {
+    clear({ fly: goHome = true } = {}) {
       if (state.active) highlight(state.active, false);
       const prevBiz = bizActiveId;
       state.active = null; bizActiveId = null;
@@ -313,7 +313,7 @@ export async function create({ data, apps, byId, cb, key }) {
       kick();
       pins.forEach(({ el }) => el.classList.remove('is-active'));
       clearRings(); clearTaller();
-      fly(home(), 2.4);
+      if (goHome) fly(home(), 2.4);
     },
     filter(f) {
       for (const e of entities) e.show = cb.matches({ id: e.properties.app.getValue(), layer: e.properties.layer.getValue(), stage: e.properties.stage.getValue() }, f);

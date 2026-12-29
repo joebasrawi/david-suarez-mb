@@ -38,8 +38,10 @@ for (const b of items) {
   assert.ok(lat >= 25.755 && lat <= 25.875 && lng >= -80.195 && lng <= -80.115, `Coords outside Miami Beach on ${b.id}: ${lng},${lat}`);
   if (b.zip) assert.ok(VALID_ZIPS.has(b.zip), `Out-of-city ZIP "${b.zip}" on ${b.id}`);
   assert.ok(!/FISHER ISLAND/i.test(b.address), `Fisher Island address must be excluded on ${b.id}`);
-  assert.ok(!/CONDOMINIUM|CONDO ASSOC|HOMEOWNERS/i.test(b.name), `Condo/HOA record must be excluded on ${b.id}`);
+  assert.ok(!/\b(APT|APARTMENT)\b/i.test(b.address) || /\b(KOSUSHI|LA PISCINE)\b/i.test(b.name), `Residential Apt unit must be excluded on ${b.id}: ${b.address}`);
+  assert.ok(!/CONDOMINIUM|CONDO ASSOC|MASTER ASSOC|HOMEOWNERS/i.test(b.name), `Condo/HOA record must be excluded on ${b.id}`);
   assert.ok(!/^(N\/?A|NONE)$/i.test(b.name), `Junk name on ${b.id}`);
+  if (b.since) assert.ok(b.since <= data.asOf, `Future license date "${b.since}" must not be published on ${b.id}`);
   if (b.btr) {
     assert.ok(!btrSeen.has(b.btr), `Duplicate City BTR "${b.btr}" on ${b.id}`);
     btrSeen.add(b.btr);
