@@ -158,8 +158,9 @@ function classifySubtype(occ, cat, cityType, name, countyCat = '') {
   }
   if (cat === 'culture') {
     if (/THEATRE|THEATER|CINEMA|MOVIE|AUDITORIUM|PLAYHOUSE/.test(blob)) return 'theater';
-    if (/GALLERY|MUSEUM|ART\b/.test(blob)) return 'arts';
-    if (/DANCING|NIGHTCLUB|CLUB|LOUNGE|MUSIC|ENTERTAINMENT/.test(blob)) return 'nightlife';
+    if (/GALLERY|MUSEUM|\bART\b/.test(blob)) return 'arts';
+    if (/AMUSMNT|AMUSEMENT|ESCAPE|GOLF|BOWL|ARCADE|W\/O DANCING/.test(blob)) return 'entertainment';
+    if (/DANCING|NIGHTCLUB|\bLOUNGE\b|\bMUSIC\b|\bCLUB\b/.test(blob) && !/\bGOLF CLUB\b/.test(blob)) return 'nightlife';
     return 'entertainment';
   }
   if (cat === 'service') {
@@ -433,8 +434,8 @@ for (const a of rawCounty) {
     continue;
   }
 
-  // Exclude hotel-guest-only venues and vending machines explicitly flagged in County OCCDESC
-  if (/HOTEL GUESTS ONLY|\bVENDING MACHINE/i.test(cleanText(a.OCCDESC || ''))) {
+  // Exclude hotel-guest-only venues, staff-only cafeterias/kitchens, and vending machines flagged in County OCCDESC
+  if (/HOTEL GUESTS ONLY|\bVENDING MACHINE|\bEMPLOYEE CAFETERIA\b|\bMAIN KITCHEN\b|\bROOM SERVICE\b|\bBANQUET KITCHEN\b/i.test(cleanText(a.OCCDESC || ''))) {
     excludedNonStorefront++;
     continue;
   }
@@ -457,15 +458,17 @@ for (const a of rawCounty) {
   const validCity = matchCity(addrKey, suite, rawName, cat);
   // Use Pending City renewals for DBA display name when verified, but only publish Active City BTR numbers.
   const activeCityBtr = validCity?.status === 'Active' ? validCity.btr : null;
-  const countyIsLegalOrAddr = ADDRESS_AS_NAME.test(rawName) || /\b(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|HOLDINGS?|VENTURES|OPERATING|OPCO|ENTERPRISES|INVESTMENTS|PARTNERS|MANAGEMENT|PROPERTIES|STORES)\b/i.test(rawName);
-  const companyMatchesCounty = validCity?.company && (
+  const countyHasExplicitDba = /\bD\/?B\/?A\.?\s+\S/i.test(rawName);
+  const countyTradePart = countyHasExplicitDba ? rawName.replace(/^.*?\bD\/?B\/?A\.?\s+/i, '') : rawName;
+  const countyIsLegalOrAddr = ADDRESS_AS_NAME.test(rawName) || (!countyHasExplicitDba && /\b(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|HOLDINGS?|VENTURES|OPERATING|OPCO|ENTERPRISES|INVESTMENTS|PARTNERS|MANAGEMENT|PROPERTIES|STORES)\b/i.test(rawName));
+  const companyMatchesCounty = !countyHasExplicitDba && validCity?.company && (
     normName(validCity.company) === normName(rawName)
     || (normName(rawName).length >= 6 && normName(validCity.company).includes(normName(rawName)))
     || (normName(validCity.company).length >= 6 && normName(rawName).includes(normName(validCity.company)))
     || nameTokens(rawName).filter(t => nameTokens(validCity.company).includes(t)).length >= 2
   );
   const useCityDba = validCity?.dba && validCity.dba.length >= 2 && !JUNK_NAME.test(validCity.dba) && !NON_STOREFRONT_NAME.test(validCity.dba)
-    && (countyIsLegalOrAddr || companyMatchesCounty || normName(validCity.dba).includes(normName(rawName).slice(0, 6)) || normName(rawName).includes(normName(validCity.dba).slice(0, 6)));
+    && (countyIsLegalOrAddr || companyMatchesCounty || normName(validCity.dba).includes(normName(countyTradePart).slice(0, 6)) || normName(countyTradePart).includes(normName(validCity.dba).slice(0, 6)));
   const preferredName = useCityDba ? validCity.dba : rawName;
   const displayName = smartTitle(preferredName) || smartTitle(rawName);
   if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName) || ADDRESS_AS_NAME.test(displayName)) { excludedNonStorefront++; continue; }

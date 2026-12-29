@@ -135,7 +135,7 @@ const BIZ_SUBTYPES = {
   liquor: ['Wine & spirits', 'Licorería y vinos', 'liquor store'],
   clothing: ['Clothing & boutique', 'Ropa y boutique', 'apparel fashion shoes tienda'],
   jewelry: ['Jewelry & watches', 'Joyería y relojes', 'jeweler'],
-  florist: ['Florist', 'Florería', 'flowers'],
+  florist: ['Florist', 'Florería', 'flowers floristeria'],
   specialty_retail: ['Specialty shop', 'Tienda especializada', 'dispensary smoke cigar'],
   retail: ['Retail shop', 'Tienda', 'store shopping comercio'],
   barber: ['Barber shop', 'Barbería', 'barbershop barbero haircut shave peluqueria'],
@@ -147,11 +147,11 @@ const BIZ_SUBTYPES = {
   arts: ['Arts & gallery', 'Arte y galería', 'museum'],
   nightlife: ['Music & nightlife', 'Música y vida nocturna', 'club lounge'],
   entertainment: ['Entertainment', 'Entretenimiento', 'fun venue'],
-  cleaners: ['Cleaners & tailoring', 'Lavandería y sastrería', 'dry clean alterations'],
+  cleaners: ['Cleaners & tailoring', 'Lavandería y sastrería', 'dry clean alterations tintoreria'],
   childcare: ['Child care', 'Guardería infantil', 'daycare preschool'],
   vet: ['Veterinary clinic', 'Clínica veterinaria', 'pet animal'],
   auto: ['Auto service', 'Servicio automotriz', 'car mechanic repair'],
-  locksmith: ['Locksmith', 'Cerrajería', 'keys'],
+  locksmith: ['Locksmith', 'Cerrajería', 'keys cerrajero'],
   therapy: ['Physical therapy', 'Fisioterapia', 'rehab chiropractic'],
   service: ['Local service', 'Servicio local', 'services']
 };
@@ -186,7 +186,8 @@ const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u030
   .replace(/\b(?:avenue|avenida)\b/g, 'ave').replace(/\b(?:street|calle)\b/g, 'st').replace(/\broad\b/g, 'rd')
   .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
   .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
-  .replace(/[^a-z0-9#/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/\bt\s+j\s+maxx\b/g, 'tj maxx')
+  .replace(/[^a-z0-9#/]+/g, ' ').replace(/\s+/g, ' ').trim();
 const searchText = a => {
   const sub = a.layer === 'biz' && Object.hasOwn(BIZ_SUBTYPES, a.subtype) ? BIZ_SUBTYPES[a.subtype] : null;
   const cat = a.layer === 'biz' && Object.hasOwn(BIZ_CATS, a.category) ? [BIZ_CATS[a.category][2], BIZ_CATS[a.category][3]] : [];

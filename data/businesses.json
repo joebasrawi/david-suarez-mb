@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:39:31.051Z",
+  "generatedAt": "2026-12-29T20:54:45.207Z",
   "asOf": "2026-12-29",
   "source": {
     "label": "Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory",
@@ -13,12 +13,12 @@
     "newOpenings": 46,
     "staples": 721,
     "featured": 0,
-    "cityEnriched": 511,
+    "cityEnriched": 513,
     "byCategory": {
-      "food": 730,
+      "food": 729,
       "retail": 515,
       "care": 210,
-      "culture": 35,
+      "culture": 36,
       "service": 53
     }
   },
@@ -218,6 +218,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-09-01",
+      "btr": "BTR018344-06-2026",
       "receipt": "7726592",
       "center": [
         -80.14069,
@@ -2106,6 +2107,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2024-12-16",
+      "btr": "BTR015893-08-2024",
       "receipt": "7688508",
       "center": [
         -80.13123,
@@ -2913,6 +2915,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR016077-10-2024",
       "receipt": "7682178",
       "center": [
         -80.13169,
@@ -4939,7 +4942,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2023-08-10",
-      "btr": "BTR014363-09-2023",
       "receipt": "7663375",
       "center": [
         -80.13512,
@@ -5817,6 +5819,23 @@
       "years": 4
     },
     {
+      "id": "BIZ-7350454",
+      "name": "Victoria Nail SPA",
+      "address": "7353 Collins Ave",
+      "zip": "33141",
+      "category": "care",
+      "subtype": "salon",
+      "neighborhood": "Town Center",
+      "area": "North Beach",
+      "since": "2022-11-02",
+      "receipt": "7644157",
+      "center": [
+        -80.12077,
+        25.85944
+      ],
+      "years": 4
+    },
+    {
       "id": "BIZ-7348637",
       "name": "De Luxe Milano",
       "address": "1000 Lincoln Rd",
@@ -5880,7 +5899,6 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2022-10-28",
-      "btr": "BTR014600-10-2023",
       "receipt": "7643840",
       "center": [
         -80.12038,
@@ -8970,6 +8988,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR010134-05-2021",
       "receipt": "7633605",
       "center": [
         -80.13073,
@@ -10189,7 +10208,7 @@
       "address": "910 Collins Ave",
       "zip": "33139",
       "category": "culture",
-      "subtype": "nightlife",
+      "subtype": "entertainment",
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2020-09-09",
@@ -10396,7 +10415,7 @@
       "address": "235 Lincoln Rd Ste 400",
       "zip": "33139",
       "category": "culture",
-      "subtype": "nightlife",
+      "subtype": "entertainment",
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2020-05-26",
@@ -13022,24 +13041,6 @@
       "years": 8
     },
     {
-      "id": "BIZ-7299652",
-      "name": "Victoria Nail SPA",
-      "address": "7353 Collins Ave",
-      "zip": "33141",
-      "category": "care",
-      "subtype": "salon",
-      "neighborhood": "Town Center",
-      "area": "North Beach",
-      "since": "2018-10-01",
-      "btr": "BTR013015-11-2022",
-      "receipt": "7589435",
-      "center": [
-        -80.12077,
-        25.85944
-      ],
-      "years": 8
-    },
-    {
       "id": "BIZ-7299793",
       "name": "Villa Azur Dba la Cave D'Azur",
       "address": "309 23rd St",
@@ -15164,7 +15165,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2016-10-01",
-      "btr": "BTR013051-11-2022",
+      "btr": "BTR013036-11-2022",
       "receipt": "7526128",
       "center": [
         -80.1256,
@@ -15985,7 +15986,7 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-7240379",
+      "id": "BIZ-7299652",
       "name": "Venetian Nail SPA",
       "address": "7353 Collins Ave",
       "zip": "33141",
@@ -15994,7 +15995,8 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2016-10-01",
-      "receipt": "7526508",
+      "btr": "BTR013015-11-2022",
+      "receipt": "7589435",
       "center": [
         -80.12077,
         25.85944
@@ -20439,7 +20441,7 @@
       "address": "2401 Biarritz Dr",
       "zip": "33141",
       "category": "culture",
-      "subtype": "nightlife",
+      "subtype": "entertainment",
       "neighborhood": "Normandy Shores",
       "area": "North Beach",
       "since": "2009-10-01",
@@ -26031,17 +26033,16 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-2755115",
+      "id": "BIZ-2755131",
       "name": "Alexander Hotel the",
       "address": "5225 Collins Ave",
       "zip": "33140",
-      "category": "food",
-      "subtype": "cafe",
+      "category": "culture",
+      "subtype": "entertainment",
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "1992-11-04",
-      "btr": "BTR003644-01-2018",
-      "receipt": "1413202",
+      "receipt": "1413269",
       "center": [
         -80.12115,
         25.82982
@@ -26059,6 +26060,7 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "1992-11-04",
+      "btr": "BTR003644-01-2018",
       "receipt": "1204585",
       "center": [
         -80.12115,
@@ -27104,7 +27106,7 @@
       "neighborhood": "La Gorce",
       "area": "Mid-Beach",
       "since": "1988-08-24",
-      "btr": "RL-05001486",
+      "btr": "RL-05001492",
       "receipt": "105114",
       "center": [
         -80.12643,
