@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:57:23.567Z",
+  "generatedAt": "2026-12-29T20:07:10.771Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Press Releases",
@@ -7,6 +7,30 @@
     "apiUrl": "https://www.miamibeachfl.gov/wp-json/wp/v2"
   },
   "items": [
+    {
+      "id": "412959",
+      "title": "Ocean Drive Transforms into a Pedestrian Promenade for the Holidays",
+      "summary": "Iconic thoroughfare will go car free from Dec. 24 through Jan. 18 amid weeks of dining, entertainment and special events",
+      "publishedAt": "2026-12-23T12:58:00",
+      "url": "https://www.miamibeachfl.gov/ocean-drive-transforms-into-a-pedestrian-promenade-for-the-holidays/",
+      "label": "Official city news"
+    },
+    {
+      "id": "412942",
+      "title": "Kevin Arrow Wins $25,000 for No Vacancy, Miami Beach 2026",
+      "summary": "Justin H. Long Wins $10,000 GMCVB’s People’s Choice Award",
+      "publishedAt": "2026-12-22T14:47:00",
+      "url": "https://www.miamibeachfl.gov/kevin-arrow-wins-25000-for-no-vacancy-miami-beach-2026/",
+      "label": "Official city news"
+    },
+    {
+      "id": "412935",
+      "title": "City of Miami Beach Announces Sumakshi Singh’s Pichla Darwaza II as Winner of 2026 Legacy Purchase Program",
+      "summary": "The Public Selected the Ninth Work for the City’s Permanent Public Art Collection at the Miami Beach Convention Center",
+      "publishedAt": "2026-12-02T10:38:00",
+      "url": "https://www.miamibeachfl.gov/city-of-miami-beach-announces-sumakshi-singhs-pichla-darwaza-ii-as-winner-of-2026-legacy-purchase-program/",
+      "label": "Official city news"
+    },
     {
       "id": "411795",
       "title": "Miami Beach Menorah Lighting Commemorates Hanukkah 2026",
@@ -61,30 +85,6 @@
       "summary": "The city will challenge Florida’s unpopular Resiliency and Safe Structures Act",
       "publishedAt": "2026-11-18T11:06:00",
       "url": "https://www.miamibeachfl.gov/miami-beach-authorizes-legal-action-to-save-savoy-and-arlington-hotels-from-demolition/",
-      "label": "Official city news"
-    },
-    {
-      "id": "411041",
-      "title": "Miami Beach Invites the Public to “Find Your Wonder” Through Interactive Arts & Culture Pop-Ups",
-      "summary": "A Traveling Lost & Found Booth Featuring Giveaways to Cultural Events and Hotel Stays in Miami Beach Encourage the Public to Rediscover their Sense of Wonder Across Greater Miami",
-      "publishedAt": "2026-11-13T12:39:00",
-      "url": "https://www.miamibeachfl.gov/miami-beach-invites-the-public-to-find-your-wonder-through-interactive-arts-culture-pop-ups/",
-      "label": "Official city news"
-    },
-    {
-      "id": "411030",
-      "title": "Miami Beach Mayor Steven Meiner Appointed to Adrienne Arsht Center Trust Board of Directors",
-      "summary": "City Commission unanimously approves appointment to help advance arts and culture throughout South Florida",
-      "publishedAt": "2026-11-13T11:10:00",
-      "url": "https://www.miamibeachfl.gov/miami-beach-mayor-steven-meiner-appointed-to-adrienne-arsht-center-trust-board-of-directors/",
-      "label": "Official city news"
-    },
-    {
-      "id": "410801",
-      "title": "Miami Beach Once Again Becomes Center of Global Art World",
-      "summary": "Immerse yourself in eye-catching public art, international performances and elevated special events during Art Week Miami Beach on Nov. 30 to Dec. 6, 2026",
-      "publishedAt": "2026-11-09T10:21:00",
-      "url": "https://www.miamibeachfl.gov/miami-beach-once-again-becomes-center-of-global-art-world/",
       "label": "Official city news"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:43:16.108Z",
+  "generatedAt": "2026-12-29T20:10:01.182Z",
   "since": "2025-07-29",
   "source": {
     "label": "City of Miami Beach Civic Access: Certificate of Use - Short Term Rental cases, counted by building",
@@ -10,8 +10,8 @@
   },
   "counts": {
     "cases": 634,
-    "licensed": 324,
-    "pending": 130,
+    "licensed": 325,
+    "pending": 129,
     "buildings": 62,
     "unmapped": 2
   },
@@ -485,6 +485,19 @@
       "latest": "2026-09-03"
     },
     {
+      "id": "STR-0242030031170",
+      "folio": "0242030031170",
+      "address": "239 1 St",
+      "center": [
+        -80.134869,
+        25.770155
+      ],
+      "licensed": 1,
+      "pending": 0,
+      "closed": 3,
+      "latest": "2026-08-05"
+    },
+    {
       "id": "STR-0232341900001",
       "folio": "0232341900001",
       "address": "1250 Ocean Dr",
@@ -808,19 +821,6 @@
       "pending": 1,
       "closed": 1,
       "latest": "2026-09-11"
-    },
-    {
-      "id": "STR-0242030031170",
-      "folio": "0242030031170",
-      "address": "239 1 St",
-      "center": [
-        -80.134869,
-        25.770155
-      ],
-      "licensed": 0,
-      "pending": 1,
-      "closed": 3,
-      "latest": "2026-08-05"
     }
   ],
   "parcels": {
@@ -3475,6 +3475,49 @@
       {
         "type": "Feature",
         "properties": {
+          "id": "STR-0242030031170",
+          "licensed": 1,
+          "pending": 0
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -80.13478,
+                25.770255
+              ],
+              [
+                -80.134929,
+                25.770281
+              ],
+              [
+                -80.134957,
+                25.770157
+              ],
+              [
+                -80.134989,
+                25.770019
+              ],
+              [
+                -80.134838,
+                25.769989
+              ],
+              [
+                -80.134808,
+                25.770127
+              ],
+              [
+                -80.13478,
+                25.770255
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
           "id": "STR-0232341900001",
           "licensed": 1,
           "pending": 0
@@ -5582,49 +5625,6 @@
               [
                 -80.142238,
                 25.787544
-              ]
-            ]
-          ]
-        }
-      },
-      {
-        "type": "Feature",
-        "properties": {
-          "id": "STR-0242030031170",
-          "licensed": 0,
-          "pending": 1
-        },
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -80.13478,
-                25.770255
-              ],
-              [
-                -80.134929,
-                25.770281
-              ],
-              [
-                -80.134957,
-                25.770157
-              ],
-              [
-                -80.134989,
-                25.770019
-              ],
-              [
-                -80.134838,
-                25.769989
-              ],
-              [
-                -80.134808,
-                25.770127
-              ],
-              [
-                -80.13478,
-                25.770255
               ]
             ]
           ]
