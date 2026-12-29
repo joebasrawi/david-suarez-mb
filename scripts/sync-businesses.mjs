@@ -90,6 +90,7 @@ function smartTitle(raw) {
     .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|L\s+P|PA|P\.A\.|CO\.?)\s*$/i, '')
     .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|CO\.?)\s*$/i, '')
     .replace(/\s+(?:&|AND)\s*$/i, '')
+    .replace(/^(.+?)(?:,\s*|\s+)THE$/i, 'THE $1')
     .trim();
 
   // Clean duplicated "Name - Name ..." DBA prefixes (e.g., "CUBATON - CUBATÓN SANDWICH SHOP")
@@ -161,6 +162,7 @@ function classifySubtype(occ, cat, cityType, name, countyCat = '') {
     if (/GALLERY|MUSEUM|\bART\b/.test(blob)) return 'arts';
     if (/AMUSMNT|AMUSEMENT|ESCAPE|GOLF|BOWL|ARCADE|W\/O DANCING/.test(blob)) return 'entertainment';
     if (/DANCING|NIGHTCLUB|\bLOUNGE\b|\bMUSIC\b|\bCLUB\b/.test(blob) && !/\bGOLF CLUB\b/.test(blob)) return 'nightlife';
+    if (String(countyCat || '').toUpperCase() === 'DANCING OR ENTERTAINMENT' && /\bBARS?\b/i.test(cityType || '') && !HOTEL_ONLY_NAME.test(name || '')) return 'nightlife';
     return 'entertainment';
   }
   if (cat === 'service') {
@@ -344,11 +346,12 @@ try {
 }
 
 const usedBtrs = new Set();
-function matchCity(addrKey, suite, busName, cat) {
+function matchCity(addrKey, suite, busName, cat, explicitDba = '') {
   const list = cityByAddr.get(addrKey);
   if (!list || !list.length) return null;
-  const target = normName(busName);
-  const targetToks = nameTokens(busName);
+  const matchName = explicitDba || busName;
+  const target = normName(matchName);
+  const targetToks = nameTokens(matchName);
   if (!target) return null;
 
   let best = null, bestScore = 0;
@@ -358,7 +361,9 @@ function matchCity(addrKey, suite, busName, cat) {
     if (!cityTypeMatchesCategory(row.type, cat)) continue;
     const c = normName(row.company);
     const d = normName(row.dba);
-    const exactName = (d && d === target) || (c && c === target);
+    // When both County and City specify explicit trade DBAs, never cross-match different DBAs under one LLC.
+    if (explicitDba && d && d !== target && !d.includes(target.slice(0, 6)) && !target.includes(d.slice(0, 6))) continue;
+    const exactName = (d && d === target) || (!explicitDba && c && c === target);
     // Require compatible suite whenever either source specifies one (prevents CU4 matching CU5 or #A matching STE 1)
     if (suite && row.suite && suite !== row.suite) continue;
     if (!exactName && (suite || row.suite) && suite !== row.suite) continue;
@@ -455,11 +460,11 @@ for (const a of rawCounty) {
   }
 
   const suite = extractSuite(rawAddr);
-  const validCity = matchCity(addrKey, suite, rawName, cat);
-  // Use Pending City renewals for DBA display name when verified, but only publish Active City BTR numbers.
-  const activeCityBtr = validCity?.status === 'Active' ? validCity.btr : null;
   const countyHasExplicitDba = /\bD\/?B\/?A\.?\s+\S/i.test(rawName);
   const countyTradePart = countyHasExplicitDba ? rawName.replace(/^.*?\bD\/?B\/?A\.?\s+/i, '') : rawName;
+  const validCity = matchCity(addrKey, suite, rawName, cat, countyHasExplicitDba ? countyTradePart : '');
+  // Use Pending City renewals for DBA display name when verified, but only publish Active City BTR numbers.
+  const activeCityBtr = validCity?.status === 'Active' ? validCity.btr : null;
   const countyIsLegalOrAddr = ADDRESS_AS_NAME.test(rawName) || (!countyHasExplicitDba && /\b(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|HOLDINGS?|VENTURES|OPERATING|OPCO|ENTERPRISES|INVESTMENTS|PARTNERS|MANAGEMENT|PROPERTIES|STORES)\b/i.test(rawName));
   const companyMatchesCounty = !countyHasExplicitDba && validCity?.company && (
     normName(validCity.company) === normName(rawName)

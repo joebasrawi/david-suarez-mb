@@ -187,25 +187,28 @@ const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u030
   .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
   .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
   .replace(/\bt\s+j\s+maxx\b/g, 'tj maxx')
-  .replace(/[^a-z0-9#/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/[^a-z0-9#/-]+/g, ' ').replace(/\s+/g, ' ').trim();
 const searchText = a => {
   const sub = a.layer === 'biz' && Object.hasOwn(BIZ_SUBTYPES, a.subtype) ? BIZ_SUBTYPES[a.subtype] : null;
   const cat = a.layer === 'biz' && Object.hasOwn(BIZ_CATS, a.category) ? [BIZ_CATS[a.category][2], BIZ_CATS[a.category][3]] : [];
-  return fold([
+  const h = fold([
     a.location, a.number, a.layer === 'biz' ? '' : a.id, a.owner, a.applicant, a.formerly, a.summary, a.uses, a.planner, a.address, a.permit,
     a.kind && KIND[a.kind]?.[0], a.type, a.department, a.neighborhood, a.area, a.note, a.noteEs,
     ...(sub ? sub : [a.subtype]), ...cat, a.description, a.limits,
     ...(a.sites || []).flatMap(x => [x.owner, x.address]), ...(a.cases || []).map(c => c.number)
   ].filter(Boolean).join(' '));
+  return h.includes('-') ? `${h} ${h.replace(/-/g, ' ')}` : h;
+};
+const matchTok = (hay, t) => {
+  if (t.includes('-')) return hay.includes(t) || t.split('-').filter(Boolean).every(p => matchTok(hay, p));
+  return (/^\d+$/.test(t) || t.length === 1) ? (` ${hay} `).includes(` ${t} `)
+    : t.length <= 3 ? (` ${hay}`).includes(` ${t}`)
+    : hay.includes(t);
 };
 const found = (id, f) => {
   if (!f.tokens?.length) return true;
   const hay = SEARCH.get(id) || '';
-  return f.tokens.every(t =>
-    (/^\d+$/.test(t) || t.length === 1) ? (` ${hay} `).includes(` ${t} `)
-    : t.length <= 3 ? (` ${hay}`).includes(` ${t}`)
-    : hay.includes(t)
-  );
+  return f.tokens.every(t => matchTok(hay, t));
 };
 const matchesBiz = (a, f) => {
   if (f.bizFilter === 'featured' && !a.featured) return false;
@@ -1264,7 +1267,7 @@ async function main() {
   addEventListener('hashchange', () => {
     const id = decodeHash();
     if (id && byId.has(id) && id !== active) select(id);
-    else if (!id && active) close();
+    else if (active && (!id || !byId.has(id))) close({ flyHome: false });
   });
 }
 

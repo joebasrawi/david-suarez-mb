@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T20:54:45.207Z",
+  "generatedAt": "2026-12-29T21:08:05.470Z",
   "asOf": "2026-12-29",
   "source": {
     "label": "Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory",
@@ -9,16 +9,16 @@
     ]
   },
   "counts": {
-    "total": 1543,
+    "total": 1542,
     "newOpenings": 46,
-    "staples": 721,
+    "staples": 720,
     "featured": 0,
-    "cityEnriched": 513,
+    "cityEnriched": 512,
     "byCategory": {
       "food": 729,
       "retail": 515,
       "care": 210,
-      "culture": 36,
+      "culture": 35,
       "service": 53
     }
   },
@@ -786,6 +786,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2026-02-09",
+      "btr": "BTR016381-01-2025",
       "receipt": "7730950",
       "center": [
         -80.12933,
@@ -1999,7 +2000,7 @@
       "address": "1200 Washington Ave",
       "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2025-01-01",
@@ -2915,7 +2916,6 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2024-10-01",
-      "btr": "BTR016077-10-2024",
       "receipt": "7682178",
       "center": [
         -80.13169,
@@ -2984,6 +2984,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2024-10-01",
+      "btr": "BTR014822-11-2023",
       "receipt": "7684774",
       "center": [
         -80.1369,
@@ -3190,7 +3191,6 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2024-10-01",
-      "btr": "BTR014319-08-2023",
       "receipt": "7698444",
       "center": [
         -80.12076,
@@ -3536,7 +3536,6 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2024-05-19",
-      "btr": "BTR012528-08-2022",
       "receipt": "7715672",
       "center": [
         -80.13517,
@@ -4597,6 +4596,7 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2023-10-13",
+      "btr": "BTR014560-10-2023",
       "receipt": "7671796",
       "center": [
         -80.14405,
@@ -4942,6 +4942,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2023-08-10",
+      "btr": "BTR014363-09-2023",
       "receipt": "7663375",
       "center": [
         -80.13512,
@@ -5357,6 +5358,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2023-02-16",
+      "btr": "BTR015677-06-2024",
       "receipt": "7663452",
       "center": [
         -80.13003,
@@ -5758,7 +5760,6 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2022-11-14",
-      "btr": "BTR013147-11-2022",
       "receipt": "7644464",
       "center": [
         -80.1416,
@@ -5828,6 +5829,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2022-11-02",
+      "btr": "BTR013015-11-2022",
       "receipt": "7644157",
       "center": [
         -80.12077,
@@ -5899,6 +5901,7 @@
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2022-10-28",
+      "btr": "BTR014600-10-2023",
       "receipt": "7643840",
       "center": [
         -80.12038,
@@ -5986,6 +5989,7 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2022-10-06",
+      "btr": "BTR013904-05-2023",
       "receipt": "7642869",
       "center": [
         -80.14277,
@@ -7156,7 +7160,6 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2021-10-01",
-      "btr": "BTR017140-08-2025",
       "receipt": "7629200",
       "center": [
         -80.12933,
@@ -7274,7 +7277,7 @@
       "address": "1464 Washington Ave",
       "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2021-10-01",
@@ -8467,7 +8470,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2021-10-01",
-      "btr": "BTR018237-05-2026",
+      "btr": "BTR010626-08-2021",
       "receipt": "7633642",
       "center": [
         -80.12056,
@@ -8988,7 +8991,6 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2021-10-01",
-      "btr": "BTR010134-05-2021",
       "receipt": "7633605",
       "center": [
         -80.13073,
@@ -9228,7 +9230,6 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2021-10-01",
-      "btr": "BTR011620-02-2022",
       "receipt": "7634252",
       "center": [
         -80.12037,
@@ -15165,7 +15166,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2016-10-01",
-      "btr": "BTR013036-11-2022",
+      "btr": "BTR013051-11-2022",
       "receipt": "7526128",
       "center": [
         -80.1256,
@@ -15332,7 +15333,6 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "BTR015668-06-2024",
       "receipt": "7526007",
       "center": [
         -80.14122,
@@ -15995,7 +15995,6 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2016-10-01",
-      "btr": "BTR013015-11-2022",
       "receipt": "7589435",
       "center": [
         -80.12077,
@@ -17808,7 +17807,7 @@
       "address": "1220 16th St",
       "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2015-01-08",
@@ -18215,7 +18214,7 @@
       "address": "423 16th St",
       "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2014-04-21",
@@ -19759,7 +19758,7 @@
       "address": "4441 Collins Ave",
       "zip": "33140",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "Mid-Beach",
       "area": "Mid-Beach",
       "since": "2010-10-01",
@@ -20825,7 +20824,7 @@
     },
     {
       "id": "BIZ-6404149",
-      "name": "Rooftop Lounge the",
+      "name": "The Rooftop Lounge",
       "address": "150 20th St",
       "zip": "33139",
       "category": "culture",
@@ -22551,25 +22550,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-5235981",
-      "name": "Shop on Lincoln the",
-      "address": "660 Lincoln Rd",
-      "zip": "33139",
-      "category": "retail",
-      "subtype": "retail",
-      "neighborhood": "Flamingo Park",
-      "area": "South Beach",
-      "since": "2004-02-01",
-      "btr": "RL-10005489",
-      "receipt": "5471966",
-      "center": [
-        -80.13505,
-        25.79037
-      ],
-      "years": 22,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-5237524",
       "name": "Solstice",
       "address": "805 Lincoln Rd",
@@ -22588,8 +22568,27 @@
       "isStaple": true
     },
     {
+      "id": "BIZ-5235981",
+      "name": "The Shop on Lincoln",
+      "address": "660 Lincoln Rd",
+      "zip": "33139",
+      "category": "retail",
+      "subtype": "retail",
+      "neighborhood": "Flamingo Park",
+      "area": "South Beach",
+      "since": "2004-02-01",
+      "btr": "RL-10005489",
+      "receipt": "5471966",
+      "center": [
+        -80.13505,
+        25.79037
+      ],
+      "years": 22,
+      "isStaple": true
+    },
+    {
       "id": "BIZ-5240296",
-      "name": "UPS Store the",
+      "name": "The UPS Store",
       "address": "1521 Alton Rd",
       "zip": "33139",
       "category": "retail",
@@ -22751,7 +22750,7 @@
     },
     {
       "id": "BIZ-5218748",
-      "name": "Ritz Carlton SPA the",
+      "name": "The Ritz Carlton SPA",
       "address": "1 Lincoln Rd",
       "zip": "33139",
       "category": "care",
@@ -22826,7 +22825,7 @@
     },
     {
       "id": "BIZ-5143342",
-      "name": "Pet House Clinic the",
+      "name": "The Pet House Clinic",
       "address": "6800 Collins Ave",
       "zip": "33141",
       "category": "service",
@@ -24750,24 +24749,6 @@
       "isStaple": true
     },
     {
-      "id": "BIZ-3937266",
-      "name": "Albion Hotel the",
-      "address": "1650 James Ave",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "City Center",
-      "area": "South Beach",
-      "since": "1997-02-01",
-      "receipt": "4110565",
-      "center": [
-        -80.13111,
-        25.79107
-      ],
-      "years": 29,
-      "isStaple": true
-    },
-    {
       "id": "BIZ-3714830",
       "name": "Big Pink",
       "address": "157 Collins Ave",
@@ -24873,6 +24854,24 @@
       "center": [
         -80.14032,
         25.77953
+      ],
+      "years": 29,
+      "isStaple": true
+    },
+    {
+      "id": "BIZ-3937266",
+      "name": "The Albion Hotel",
+      "address": "1650 James Ave",
+      "zip": "33139",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "City Center",
+      "area": "South Beach",
+      "since": "1997-02-01",
+      "receipt": "4110565",
+      "center": [
+        -80.13111,
+        25.79107
       ],
       "years": 29,
       "isStaple": true
@@ -25427,7 +25426,7 @@
     },
     {
       "id": "BIZ-4381364",
-      "name": "Wellness Studio the",
+      "name": "The Wellness Studio",
       "address": "4525 Collins Ave",
       "zip": "33140",
       "category": "care",
@@ -25611,7 +25610,7 @@
     },
     {
       "id": "BIZ-3080421",
-      "name": "Frieze the",
+      "name": "The Frieze",
       "address": "1626 Michigan Ave",
       "zip": "33139",
       "category": "food",
@@ -25629,7 +25628,7 @@
     },
     {
       "id": "BIZ-5860284",
-      "name": "Savoy on South Beach the",
+      "name": "The Savoy on South Beach",
       "address": "455 Ocean Dr",
       "zip": "33139",
       "category": "food",
@@ -25816,7 +25815,7 @@
       "address": "1057 Washington Ave",
       "zip": "33139",
       "category": "culture",
-      "subtype": "entertainment",
+      "subtype": "nightlife",
       "neighborhood": "Flamingo / Lummus",
       "area": "South Beach",
       "since": "1993-10-01",
@@ -26028,24 +26027,6 @@
       "center": [
         -80.12198,
         25.85632
-      ],
-      "years": 34,
-      "isStaple": true
-    },
-    {
-      "id": "BIZ-2755131",
-      "name": "Alexander Hotel the",
-      "address": "5225 Collins Ave",
-      "zip": "33140",
-      "category": "culture",
-      "subtype": "entertainment",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "1992-11-04",
-      "receipt": "1413269",
-      "center": [
-        -80.12115,
-        25.82982
       ],
       "years": 34,
       "isStaple": true
@@ -27106,7 +27087,7 @@
       "neighborhood": "La Gorce",
       "area": "Mid-Beach",
       "since": "1988-08-24",
-      "btr": "RL-05001492",
+      "btr": "RL-04002746",
       "receipt": "105114",
       "center": [
         -80.12643,

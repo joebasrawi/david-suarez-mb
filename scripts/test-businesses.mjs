@@ -86,14 +86,21 @@ assert.equal(items.find(b => b.id === 'BIZ-7192948')?.receipt, '7474872', 'Lapis
 assert.equal(items.find(b => b.id === 'BIZ-7192948')?.btr, 'RL-10002665', 'Lapis SPA must carry massage clinic BTR RL-10002665');
 assert.equal(items.find(b => /^M Panata Caffe$/i.test(b.name))?.id, 'BIZ-7379411', 'M Panata Caffe must promote to food account BIZ-7379411');
 assert.equal(items.find(b => b.id === 'BIZ-7379411')?.category, 'food', 'M Panata Caffe must publish under food');
+assert.equal(items.find(b => b.id === 'BIZ-7379411')?.subtype, 'restaurant', 'M Panata Caffe must publish as restaurant');
 assert.equal(items.find(b => b.id === 'BIZ-7379411')?.receipt, '7675030', 'M Panata Caffe must publish eating establishment receipt 7675030');
 assert.equal(items.find(b => b.id === 'BIZ-7379411')?.btr, 'BTR015236-03-2024', 'M Panata Caffe must carry takeout restaurant BTR');
-assert.equal(items.find(b => /^Vespa Miami$/i.test(b.name))?.category, 'service', 'Vespa Miami must publish under service/auto');
-assert.equal(items.find(b => /^Vespa Miami$/i.test(b.name))?.btr, 'BTR004039-04-2018', 'Vespa Miami must carry auto BTR');
+assert.equal(items.find(b => /^Vespa Miami$/i.test(b.name))?.id, 'BIZ-6653696', 'Vespa Miami must promote to auto service account BIZ-6653696');
+assert.equal(items.find(b => b.id === 'BIZ-6653696')?.category, 'service', 'Vespa Miami must publish under service');
+assert.equal(items.find(b => b.id === 'BIZ-6653696')?.subtype, 'auto', 'Vespa Miami must publish as auto');
+assert.equal(items.find(b => b.id === 'BIZ-6653696')?.receipt, '6924741', 'Vespa Miami must publish auto receipt 6924741');
+assert.equal(items.find(b => b.id === 'BIZ-6653696')?.btr, 'BTR004039-04-2018', 'Vespa Miami must carry auto BTR');
+assert.equal(items.find(b => b.id === 'BIZ-7350454')?.btr, 'BTR013015-11-2022', 'Victoria Nail SPA must carry its own City BTR BTR013015-11-2022');
+assert.equal(items.find(b => b.id === 'BIZ-7299652')?.btr, undefined, 'Venetian Nail SPA must not steal Victoria Nail SPA\'s City BTR');
 assert.equal(items.find(b => /PanIQ Room/i.test(b.name))?.subtype, 'entertainment', 'PanIQ Room escape room must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /South Beach Room Escape/i.test(b.name))?.subtype, 'entertainment', 'South Beach Room Escape must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /Normandy Shore.*Golf/i.test(b.name))?.subtype, 'entertainment', 'Normandy Shore Golf Club must classify as entertainment, not nightlife');
-assert.ok(items.some(b => b.subtype === 'nightlife'), 'Verified nightlife venues must remain classified as nightlife');
+assert.equal(items.find(b => b.id === 'BIZ-2956788')?.subtype, 'nightlife', 'Twist nightclub must classify as nightlife');
+assert.equal(items.find(b => /Mynt Lounge/i.test(b.name))?.subtype, 'nightlife', 'Mynt Lounge must classify as nightlife');
 assert.ok(items.filter(b => b.subtype === 'barber').length <= 35, 'Barber count must not absorb salons');
 assert.ok(items.filter(b => b.subtype === 'salon').length >= 40, 'Salon subtype must remain populated');
 assert.ok(items.filter(b => b.subtype === 'spa').length >= 40, 'Spa subtype must remain populated');
@@ -102,6 +109,11 @@ assert.ok(data.counts.cityEnriched >= 450, `Expected 450+ active City BTR matche
 assert.ok(!items.some(b => ['BIZ-7378517', 'BIZ-7341561', 'BIZ-7341575', 'BIZ-2755115'].includes(b.id)), 'Vending, practitioner slash, and Alexander employee cafeteria records must be excluded');
 assert.ok(!items.some(b => b.receipt === '1413202'), 'Employee cafeteria receipt 1413202 must be excluded');
 assert.ok(!items.some(b => b.btr === 'RL-10002515' || b.btr === 'RL-10002516'), 'Back-of-house Main Kitchen / Employee Cafeteria BTRs must not be attached');
+
+// Verify hyphenated case/permit search preservation (e.g. PB24-07 on Development tab) alongside 7 eleven / tj maxx
+const mapJs = await read('map/live-local.js');
+assert.ok(mapJs.includes("h.includes('-') ? `${h} ${h.replace(/-/g, ' ')}` : h"), 'searchText must preserve hyphenated case/permit tokens alongside space-split tokens');
+assert.ok(mapJs.includes("if (t.includes('-')) return hay.includes(t)"), 'found must match hyphenated permit prefixes like PB24-07');
 
 const mapHtml = await read('map/index.html');
 assert.ok(mapHtml.includes('data-view="businesses"'), 'map/index.html has Local businesses tab');
