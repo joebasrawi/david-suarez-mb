@@ -11,8 +11,8 @@
 import { readFile } from 'node:fs/promises';
 import { cleanText, fetchJson, isoNow, writeSnapshot } from './lib.mjs';
 
-const COUNTY_URL = 'https://gis.miamidade.gov/arcgis/rest/services/BusinessTracker/MapServer/0/query';
-const CITY_DIR_BASE = 'https://api.miamibeachfl.gov/businessdirectoryapi/api/licenses/page';
+const COUNTY_URL = process.env.MB_COUNTY_URL || 'https://gis.miamidade.gov/arcgis/rest/services/BusinessTracker/MapServer/0/query';
+const CITY_DIR_BASE = process.env.MB_CITY_DIR_BASE || 'https://api.miamibeachfl.gov/businessdirectoryapi/api/licenses/page';
 const CITY_LIMITS_URL = 'https://gis.miamibeachfl.gov/public/rest/services/gc/gc_Cadastral/MapServer/0/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&geometryPrecision=6&maxAllowableOffset=0.00015&f=geojson';
 
 const CATEGORY_MAP = {
@@ -43,6 +43,7 @@ const SINGLE_FAMILY_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH']);
 const RESIDENTIAL_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH', 'RM-1', 'RM-2', 'RM-3', 'RM-PRD', 'RM-PRD-2', 'RPS-1', 'RPS-2', 'RPS-3', 'RPS-4', 'RMPS-1', 'RO']);
 
 const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|MASTER\s+ASSOC(?:IATION)?|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC|EMPLOYEE\s+CAFETERIA|MAIN\s+KITCHEN|SPA\s+LICENSE|ROOM\s+SERVICE|BANQUET\s+KITCHEN)\b|\bASSOC\.?\s*$/i;
+const FINAL_CORPORATE_ONLY = /\bINVESTMENTS\b/i;
 const JUNK_NAME = /^(N\/?A|NONE|TEST|CAFE|FRAGRANCE|HOTEL|RESTAURANT|RETAIL|SHOP|STORE|BAR|SALON|SPA)$/i;
 const ADDRESS_AS_NAME = /^\d+\s+[A-Z0-9 .#-]+\b(?:AVE|AVENUE|ST|STREET|RD|ROAD|DR|DRIVE|BLVD|BOULEVARD|MIAMI BEACH|FLORIDA)\b/i;
 const CITY_TYPE_EXCLUDE_ENRICH = /\b(?:SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|OFFICE|MASSAGE THERAPIST|TATTOO ARTIST|BEAUTICIAN|MANICURIST)\b|^BARBER$|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|LAUNDRY \(EACH MACHINE\)/i;
@@ -280,6 +281,69 @@ try {
   }
 } catch { /* optional */ }
 
+// 1b. Fetch the full City of Miami Beach Business Directory in ONE deterministic un-paged request
+// before writing any snapshot. Never fall back to lossy offset pagination or overwrite data/businesses.json
+// with degraded BTR coverage when the City API returns an error or incomplete payload.
+const cityByAddr = new Map();
+let cityMatchedPool = 0;
+{
+  const attempts = process.env.MB_SYNC_FAST_FAIL === '1' ? 1 : 3;
+  let rows = null;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const fullRes = await fetch(`${CITY_DIR_BASE}/0/20000?`, { signal: AbortSignal.timeout(45000) });
+      if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
+      const expectedTotal = Number(fullRes.headers.get('X-InlineCount')) || 0;
+      const body = await fullRes.json();
+      if (!Array.isArray(body) || body.length < 1000) {
+        throw new Error(`Incomplete City Business Directory payload (${Array.isArray(body) ? body.length : typeof body} rows)`);
+      }
+      if (expectedTotal && body.length < expectedTotal) {
+        throw new Error(`Truncated City Business Directory payload (${body.length} of ${expectedTotal} rows)`);
+      }
+      rows = body;
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < attempts) await new Promise(r => setTimeout(r, attempt * 1500));
+    }
+  }
+  if (!rows) {
+    throw new Error(`City Business Directory full fetch failed (${lastErr?.message || 'unknown error'}); preserving previous data/businesses.json snapshot.`);
+  }
+  const seenCityBtr = new Set();
+  for (const row of rows) {
+    if (!['Active', 'Pending'].includes(row.licenseStatus)) continue;
+    const btrClean = cleanText(row.licenseNumber || '');
+    if (btrClean) {
+      if (seenCityBtr.has(btrClean)) continue;
+      seenCityBtr.add(btrClean);
+    }
+    const bType = cleanText(row.primaryBusinessType || '');
+    const dbaClean = cleanText(row.dba || '');
+    if (NON_STOREFRONT_NAME.test(dbaClean)) continue;
+    const key = normStreetBase(`${row.addressLine1 || ''} ${row.addressLine2 || ''}`);
+    if (!key) continue;
+    if (!cityByAddr.has(key)) cityByAddr.set(key, []);
+    const unitRaw = cleanText(row.unitOrSuite || '');
+    const citySuite = extractSuite(unitRaw ? (/^(?:STE|SUITE|UNIT|APT|CU|PH|RM|#)/i.test(unitRaw) ? unitRaw : `STE ${unitRaw}`) : (row.fullAddress || ''));
+    cityByAddr.get(key).push({
+      company: cleanText(row.companyName || ''),
+      dba: dbaClean,
+      btr: btrClean,
+      suite: citySuite,
+      status: row.licenseStatus,
+      type: bType,
+      nonStorefront: CITY_TYPE_EXCLUDE_ENRICH.test(bType)
+    });
+    cityMatchedPool++;
+  }
+  for (const list of cityByAddr.values()) {
+    list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'Active' ? -1 : 1) || a.btr.localeCompare(b.btr));
+  }
+}
+
 // 2. Fetch active, non-home Miami Beach storefronts from Miami-Dade Business Tracker.
 const catsSql = Object.keys(CATEGORY_MAP).map(c => `'${c}'`).join(',');
 const where = `MUNICCODE='02' AND ACCSTATUS='Active' AND RCPTSTATUS='Active' AND (BUSFLAG IS NULL OR BUSFLAG NOT LIKE '%Home Business%') AND CATGRYNAME IN (${catsSql})`;
@@ -303,64 +367,6 @@ for (let offset = 0; offset < 10000; offset += 1000) {
 
 if (rawCounty.length < 500) {
   throw new Error(`Expected 1,000+ Miami Beach storefronts from Business Tracker, got ${rawCounty.length}.`);
-}
-
-// 3. Cross-check against City of Miami Beach Business Directory API (strict address + suite + name match).
-// Fetch the full directory in one un-paged request so SQL page drift cannot drop or duplicate licenses across syncs.
-const cityByAddr = new Map();
-let cityMatchedPool = 0;
-try {
-  let rows = null;
-  const fullRes = await fetch(`${CITY_DIR_BASE}/0/20000?`, { signal: AbortSignal.timeout(45000) });
-  if (fullRes.ok) {
-    rows = await fullRes.json();
-  } else {
-    const firstRes = await fetch(`${CITY_DIR_BASE}/0/1000?`, { signal: AbortSignal.timeout(25000) });
-    if (firstRes.ok) {
-      const total = Number(firstRes.headers.get('X-InlineCount')) || 0;
-      rows = await firstRes.json();
-      const pages = Math.min(12, Math.ceil(total / 1000));
-      for (let p = 1; p < pages; p++) {
-        const r = await fetch(`${CITY_DIR_BASE}/${p * 1000}/1000?`, { signal: AbortSignal.timeout(25000) });
-        if (!r.ok) break;
-        rows.push(...(await r.json()));
-      }
-    }
-  }
-  if (Array.isArray(rows)) {
-    const seenCityBtr = new Set();
-    for (const row of rows) {
-      if (!['Active', 'Pending'].includes(row.licenseStatus)) continue;
-      const btrClean = cleanText(row.licenseNumber || '');
-      if (btrClean) {
-        if (seenCityBtr.has(btrClean)) continue;
-        seenCityBtr.add(btrClean);
-      }
-      const bType = cleanText(row.primaryBusinessType || '');
-      const dbaClean = cleanText(row.dba || '');
-      if (NON_STOREFRONT_NAME.test(dbaClean)) continue;
-      const key = normStreetBase(`${row.addressLine1 || ''} ${row.addressLine2 || ''}`);
-      if (!key) continue;
-      if (!cityByAddr.has(key)) cityByAddr.set(key, []);
-      const unitRaw = cleanText(row.unitOrSuite || '');
-      const citySuite = extractSuite(unitRaw ? (/^(?:STE|SUITE|UNIT|APT|CU|PH|RM|#)/i.test(unitRaw) ? unitRaw : `STE ${unitRaw}`) : (row.fullAddress || ''));
-      cityByAddr.get(key).push({
-        company: cleanText(row.companyName || ''),
-        dba: dbaClean,
-        btr: btrClean,
-        suite: citySuite,
-        status: row.licenseStatus,
-        type: bType,
-        nonStorefront: CITY_TYPE_EXCLUDE_ENRICH.test(bType)
-      });
-      cityMatchedPool++;
-    }
-    for (const list of cityByAddr.values()) {
-      list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'Active' ? -1 : 1) || a.btr.localeCompare(b.btr));
-    }
-  }
-} catch (err) {
-  console.warn(`City Business Directory enrichment skipped (${err.message}); continuing with County Business Tracker.`);
 }
 
 const usedBtrs = new Set();
@@ -494,7 +500,7 @@ for (const a of rawCounty) {
     && (countyIsLegalOrAddr || companyMatchesCounty || normName(validCity.dba).includes(normName(countyTradePart).slice(0, 6)) || normName(countyTradePart).includes(normName(validCity.dba).slice(0, 6)));
   const preferredName = useCityDba ? validCity.dba : rawName;
   const displayName = smartTitle(preferredName) || smartTitle(rawName);
-  if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName) || ADDRESS_AS_NAME.test(displayName)) { excludedNonStorefront++; continue; }
+  if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName) || FINAL_CORPORATE_ONLY.test(displayName) || ADDRESS_AS_NAME.test(displayName)) { excludedNonStorefront++; continue; }
 
   const dedupKey = `${normName(displayName)}|${addrKey}`;
   const prev = dedup.get(dedupKey);

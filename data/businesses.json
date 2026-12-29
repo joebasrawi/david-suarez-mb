@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T21:32:49.701Z",
+  "generatedAt": "2026-12-29T21:42:54.549Z",
   "asOf": "2026-12-29",
   "source": {
     "label": "Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory",
@@ -9,13 +9,13 @@
     ]
   },
   "counts": {
-    "total": 1543,
+    "total": 1541,
     "newOpenings": 47,
-    "staples": 720,
+    "staples": 719,
     "featured": 0,
-    "cityEnriched": 525,
+    "cityEnriched": 524,
     "byCategory": {
-      "food": 730,
+      "food": 728,
       "retail": 515,
       "care": 210,
       "culture": 35,
@@ -10787,23 +10787,6 @@
       "years": 7
     },
     {
-      "id": "BIZ-7292960",
-      "name": "D&l Investments",
-      "address": "2895a Collins Ave",
-      "zip": "33140",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "Mid-Beach",
-      "area": "Mid-Beach",
-      "since": "2019-11-27",
-      "receipt": "7582352",
-      "center": [
-        -80.12512,
-        25.80466
-      ],
-      "years": 7
-    },
-    {
       "id": "BIZ-7292547",
       "name": "Henry Lucia F",
       "address": "5151 Collins Ave Ste 222",
@@ -14303,25 +14286,6 @@
         25.85974
       ],
       "years": 9
-    },
-    {
-      "id": "BIZ-7216186",
-      "name": "Komar Investments",
-      "address": "161 Ocean Dr",
-      "zip": "33139",
-      "category": "food",
-      "subtype": "restaurant",
-      "neighborhood": "South of Fifth",
-      "area": "South Beach",
-      "since": "2016-12-20",
-      "btr": "BTR002976-08-2017",
-      "receipt": "7500254",
-      "center": [
-        -80.13228,
-        25.77041
-      ],
-      "years": 10,
-      "isStaple": true
     },
     {
       "id": "BIZ-7215862",

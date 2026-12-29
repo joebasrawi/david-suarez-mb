@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 
@@ -100,6 +102,16 @@ assert.equal(items.find(b => b.id === 'BIZ-7239999')?.btr, 'BTR013036-11-2022', 
 assert.equal(items.find(b => /Mai Nails and Waxing/i.test(b.name))?.btr, 'BTR013147-11-2022', 'Mai Nails and Waxing must retain its Active City BTR');
 assert.equal(items.find(b => /The Wanted Barber/i.test(b.name))?.btr, 'BTR012528-08-2022', 'The Wanted Barber must retain its Active City BTR');
 assert.equal(items.find(b => /Macchialina/i.test(b.name))?.btr, 'BTR015668-06-2024', 'Macchialina must retain its Active City BTR');
+assert.equal(items.find(b => /Lola Zahab Jewelry/i.test(b.name))?.btr, 'BTR016077-10-2024', 'Lola Zahab Jewelry must retain its Active City BTR');
+assert.equal(items.find(b => /The Wrapper Miami/i.test(b.name))?.btr, 'BTR014319-08-2023', 'The Wrapper Miami must retain its Active City BTR');
+assert.equal(items.find(b => /Aurora Boutique/i.test(b.name))?.btr, 'BTR017140-08-2025', 'Aurora Boutique must retain its Active City BTR');
+assert.equal(items.find(b => /Sunnsand of Miami/i.test(b.name))?.btr, 'BTR010134-05-2021', 'Sunnsand of Miami must retain its Active City BTR');
+assert.equal(items.find(b => /Touch of Miami/i.test(b.name))?.btr, 'BTR011620-02-2022', 'Touch of Miami must retain its Active City BTR');
+// 161 Ocean Dr shared corporate owner: keep Azabu and Lolo's, suppress un-named holding entity Komar Investments
+assert.equal(items.find(b => b.id === 'BIZ-7417374')?.btr, 'BTR017813-02-2026', 'Azabu Miami Beach at 161 Ocean Dr must remain present with its BTR');
+assert.equal(items.find(b => b.id === 'BIZ-7239515')?.name, "Lolo's Surf Cantina", "Lolo's Surf Cantina at 161 Ocean Dr must keep its trade name");
+assert.equal(items.find(b => b.id === 'BIZ-7239515')?.btr, 'BTR017809-02-2026', "Lolo's Surf Cantina must keep its BTR");
+assert.ok(!items.some(b => b.id === 'BIZ-7216186' || /\bKomar Investments\b/i.test(b.name)), 'Un-named corporate holding license Komar Investments must not publish as a standalone restaurant');
 assert.equal(items.find(b => /PanIQ Room/i.test(b.name))?.subtype, 'entertainment', 'PanIQ Room escape room must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /South Beach Room Escape/i.test(b.name))?.subtype, 'entertainment', 'South Beach Room Escape must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /Normandy Shore.*Golf/i.test(b.name))?.subtype, 'entertainment', 'Normandy Shore Golf Club must classify as entertainment, not nightlife');
@@ -128,4 +140,23 @@ for (const file of ['map/live-local.js', 'map/engine-photo.js', 'scripts/sync-bu
   assert.equal(run.status, 0, `${file} parses: ${run.stderr}`);
 }
 
-console.log(`Passed local businesses privacy, date, BTR, geo and syntax checks (${items.length} storefronts).`);
+// Failure-path test: an HTTP 503 on the full City directory fetch must fail cleanly and preserve data/businesses.json untouched.
+const beforeHash = createHash('sha256').update(await read('data/businesses.json')).digest('hex');
+const failServer = http.createServer((_req, res) => { res.writeHead(503, { 'Content-Type': 'text/plain' }); res.end('Service Unavailable'); });
+await new Promise(resolve => failServer.listen(0, '127.0.0.1', resolve));
+const { port } = failServer.address();
+try {
+  const failRun = spawnSync(process.execPath, ['scripts/sync-businesses.mjs'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, MB_CITY_DIR_BASE: `http://127.0.0.1:${port}/licenses/page`, MB_SYNC_FAST_FAIL: '1' }
+  });
+  assert.notEqual(failRun.status, 0, 'sync-businesses.mjs must exit non-zero when full City directory returns HTTP 503');
+  assert.match(failRun.stderr, /preserving previous data\/businesses\.json/i, 'sync-businesses.mjs must report preserving previous snapshot on 503');
+  const afterHash = createHash('sha256').update(await read('data/businesses.json')).digest('hex');
+  assert.equal(afterHash, beforeHash, 'data/businesses.json must remain byte-identical after a City API 503');
+} finally {
+  failServer.close();
+}
+
+console.log(`Passed local businesses privacy, date, BTR, geo, fail-safe and syntax checks (${items.length} storefronts).`);
