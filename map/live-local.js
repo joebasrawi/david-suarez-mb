@@ -21,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=16').then(m => { m.preload(KEY).catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=17').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
@@ -138,7 +138,7 @@ const BIZ_SUBTYPES = {
   florist: ['Florist', 'Florería', 'flowers'],
   specialty_retail: ['Specialty shop', 'Tienda especializada', 'dispensary smoke cigar'],
   retail: ['Retail shop', 'Tienda', 'store shopping comercio'],
-  barber: ['Barber shop', 'Barbería', 'barbershop haircut shave peluqueria'],
+  barber: ['Barber shop', 'Barbería', 'barbershop barbero haircut shave peluqueria'],
   salon: ['Hair & beauty salon', 'Salón de belleza', 'haircut nails unas manicure lash peluqueria'],
   spa: ['Spa & massage', 'Spa y masajes', 'facial wellness'],
   fitness: ['Fitness & gym', 'Gimnasio y fitness', 'pilates yoga workout'],
@@ -157,7 +157,7 @@ const BIZ_SUBTYPES = {
 };
 const BIZ_AREAS = {
   north: ['North', 'Norte'],
-  mid: ['Mid-Beach', 'Mid-Beach'],
+  mid: ['Mid-Beach', 'Mid'],
   south: ['South', 'Sur']
 };
 const bizAreaKey = area => (area === 'North Beach' ? 'north' : area === 'Mid-Beach' ? 'mid' : 'south');
@@ -177,13 +177,13 @@ const SEARCH = new Map();
 const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/['’`]/g, '')
   .replace(/&/g, ' and ')
-  .replace(/\bnorth[- ]beach\b/g, 'northbeach')
+  .replace(/\b(?:north[- ]beach|playa[- ]norte)\b/g, 'northbeach')
   .replace(/\bmid[- ]beach\b/g, 'midbeach')
-  .replace(/\bsouth[- ]beach\b/g, 'southbeach')
+  .replace(/\b(?:south[- ]beach|playa[- ]sur)\b/g, 'southbeach')
   .replace(/\bsunset harbou?r\b/g, 'sunsetharbour')
   .replace(/\b(\d+)(?:st|nd|rd|th)\b/g, '$1')
   .replace(/\b(north|south|east|west)\s+(\d+)\b/g, (_, d, n) => `${d[0]} ${n}`)
-  .replace(/\bavenue\b/g, 'ave').replace(/\bstreet\b/g, 'st').replace(/\broad\b/g, 'rd')
+  .replace(/\b(?:avenue|avenida)\b/g, 'ave').replace(/\b(?:street|calle)\b/g, 'st').replace(/\broad\b/g, 'rd')
   .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
   .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
   .replace(/[^a-z0-9#/-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -818,7 +818,7 @@ async function main() {
       bizChipsLang = langNow;
       const highlightChips = [
         ...(bizFeaturedCount ? [['featured', `<span class="dot biz-featured" aria-hidden="true"></span>${esc(L('Spotlights', 'Destacados'))} (${bizFeaturedCount})`]] : []),
-        ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevos'))} (${bizNewCount})`],
+        ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevo'))} (${bizNewCount})`],
         ['staple', `<span class="dot biz" aria-hidden="true"></span>${esc(L('10+ yrs', '10+ años'))} (${bizStapleCount})`]
       ];
       const areaChips = Object.entries(BIZ_AREAS).map(([k, [en, sp]]) => [k, L(en, sp)]);
@@ -1107,7 +1107,8 @@ async function main() {
     if (phone()) { setSheet(sheet.before || 'peek'); sheet.before = null; }
     engine.clear({ fly: flyHome });
     if (restoreFocus) {
-      const target = (lastFocus && lastFocus.isConnected && !lastFocus.closest('[hidden]')) ? lastFocus : searchBox;
+      const fallback = phone() && sheet.snap === 'peek' ? handle : searchBox;
+      const target = (lastFocus && lastFocus.isConnected && !lastFocus.closest('[hidden]')) ? lastFocus : fallback;
       target?.focus({ preventScroll: true });
     }
     lastFocus = null;

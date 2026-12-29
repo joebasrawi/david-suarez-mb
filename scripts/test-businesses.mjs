@@ -39,8 +39,9 @@ for (const b of items) {
   if (b.zip) assert.ok(VALID_ZIPS.has(b.zip), `Out-of-city ZIP "${b.zip}" on ${b.id}`);
   assert.ok(!/FISHER ISLAND/i.test(b.address), `Fisher Island address must be excluded on ${b.id}`);
   assert.ok(!/\b(APT|APARTMENT)\b/i.test(b.address) || /\b(KOSUSHI|LA PISCINE)\b/i.test(b.name), `Residential Apt unit must be excluded on ${b.id}: ${b.address}`);
-  assert.ok(!/CONDOMINIUM|CONDO ASSOC|MASTER ASSOC|HOMEOWNERS/i.test(b.name), `Condo/HOA record must be excluded on ${b.id}`);
+  assert.ok(!/CONDOMINIUM|CONDO ASSOC|MASTER ASSOC|HOMEOWNERS|EMPLOYEE CAFETERIA|MAIN KITCHEN|SPA LICENSE/i.test(b.name), `Non-storefront record must be excluded on ${b.id}: ${b.name}`);
   assert.ok(!/^(N\/?A|NONE)$/i.test(b.name), `Junk name on ${b.id}`);
+  assert.ok(!/^\d+\s+[A-Z0-9 .#-]+\b(?:AVE|AVENUE|ST|STREET|RD|ROAD|DR|DRIVE|BLVD|MIAMI BEACH|FLORIDA)\b/i.test(b.name), `Street address used as business name on ${b.id}: ${b.name}`);
   assert.ok(!/\b(?:CAF\?|M\?KAH)\b/i.test(b.name), `Mojibake in name on ${b.id}: ${b.name}`);
   if (b.since) assert.ok(b.since <= data.asOf, `Future license date "${b.since}" must not be published on ${b.id}`);
   if (b.btr) {
@@ -65,11 +66,14 @@ for (const b of items) {
   assert.ok(!/\S+@\S+\.\S+/.test(JSON.stringify(b)), `Possible email leaked on ${b.id}`);
 }
 
-// Regression guards: real hotel restaurants, vets, and allowlisted mixed-use restaurants must remain present
+// Regression guards: real hotel restaurants, vets, tattoo studios, and allowlisted mixed-use restaurants
 assert.ok(items.some(b => /Zaytinya/i.test(b.name)), 'Hotel restaurant Zaytinya must remain present');
 assert.ok(items.some(b => /Vca Alton Road/i.test(b.name)), 'Vet clinic VCA Alton Road must remain present');
 assert.ok(items.some(b => /Kosushi/i.test(b.name)), 'Allowlisted restaurant Kosushi must remain present');
-assert.ok(!items.some(b => b.id === 'BIZ-7378517'), 'Vending-machine record Vape4me must be excluded');
+assert.ok(items.some(b => /Smash Bros/i.test(b.name)), 'Pending-renewal DBA Smash Bros must be preserved');
+assert.equal(items.find(b => b.id === 'BIZ-7240478')?.subtype, 'tattoo', 'Empire Ink must be classified as tattoo');
+assert.ok(!items.some(b => ['BIZ-7378517', 'BIZ-7341561', 'BIZ-7341575'].includes(b.id)), 'Vending and practitioner slash records must be excluded');
+assert.ok(!items.some(b => b.btr === 'RL-10002515' || b.btr === 'RL-10002516'), 'Back-of-house Main Kitchen / Employee Cafeteria BTRs must not be attached');
 
 const mapHtml = await read('map/index.html');
 assert.ok(mapHtml.includes('data-view="businesses"'), 'map/index.html has Local businesses tab');

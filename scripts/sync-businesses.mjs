@@ -42,16 +42,29 @@ const VALID_MB_ZIPS = new Set(['33139', '33140', '33141', '33154']);
 const SINGLE_FAMILY_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH']);
 const RESIDENTIAL_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH', 'RM-1', 'RM-2', 'RM-3', 'RM-PRD', 'RM-PRD-2', 'RPS-1', 'RPS-2', 'RPS-3', 'RPS-4', 'RMPS-1', 'RO']);
 
-const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|MASTER\s+ASSOC|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC)\b|\bASSOC\.?\s*$/i;
+const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|MASTER\s+ASSOC(?:IATION)?|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC|EMPLOYEE\s+CAFETERIA|MAIN\s+KITCHEN|SPA\s+LICENSE|ROOM\s+SERVICE|BANQUET\s+KITCHEN)\b|\bASSOC\.?\s*$/i;
 const JUNK_NAME = /^(N\/?A|NONE|TEST|CAFE|FRAGRANCE|HOTEL|RESTAURANT|RETAIL|SHOP|STORE|BAR|SALON|SPA)$/i;
+const ADDRESS_AS_NAME = /^\d+\s+[A-Z0-9 .#-]+\b(?:AVE|AVENUE|ST|STREET|RD|ROAD|DR|DRIVE|BLVD|BOULEVARD|MIAMI BEACH|FLORIDA)\b/i;
 const CITY_TYPE_EXCLUDE_ENRICH = /\b(?:SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|OFFICE|MASSAGE THERAPIST|TATTOO ARTIST)\b|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|LAUNDRY \(EACH MACHINE\)/i;
 const HOTEL_ONLY_NAME = /\b(HAMPTON INN|MARRIOTT|HILTON|HYATT|SHERATON|HOLIDAY INN|RESIDENCE INN|COURTYARD BY|FAIRFIELD INN|HOMEWOOD SUITES|KIMPTON|LOEWS MIAMI BEACH HOTEL|EDEN ROC|FONTAINEBLEAU MIAMI BEACH|FAENA HOTEL|SETAI HOTEL|DELANO MIAMI BEACH|MONDRIAN SOUTH BEACH|HOTEL FAIRWIND|CL MERIDIAN HOTEL|MIAMI BEACH RESORT)\b/i;
 // Verified ground-floor commercial restaurants whose County record uses "APT" in a mixed-use building
 const APT_COMMERCIAL_ALLOW = /\b(KOSUSHI|LA PISCINE)\b/i;
-// Individual therapist/stylist licenses inside hotel spas (not standalone storefronts)
+// Individual therapist/stylist licenses inside hotel spas or "Person Name / Studio" practitioner entries
 const PRACTITIONER_SUFFIX = /\b(LMT|L\.M\.T\.|R\.?N\.?|M\.?D\.?|D\.?O\.?|PA-C|ESTHETICIAN|COSMETOLOGIST|MASSAGE THERAPIST)\b/i;
+const PRACTITIONER_SLASH = /^[A-Z][a-zA-Z.'-]+\s+(?:[A-Z]\.?\s+)?[A-Z][a-zA-Z.'-]+\s*\/\s*[A-Z]/i;
 const HOTEL_SPA_ADDRS = new Set(['40 ISLAND AVE', '4441 COLLINS AVE', '6801 COLLINS AVE']);
 const STOREFRONT_BIZ_WORD = /\b(SPA|SALON|BARBER|HAIR|NAIL|NAILS|STUDIO|BEAUTY|MASSAGE|WELLNESS|CLINIC|FITNESS|GYM|PILATES|YOGA|STANDARD|CARILLON|FONTAINEBLEAU|LAPIS|TIERRA|SHOP|BAR|CAFE|RESTAURANT|LOUNGE|CLUB|BOUTIQUE|STORE|MARKET|THE|LLC|INC|CORP|GROUP|CO|MIAMI|BEACH|LASH|BROW|SKIN|MED|AESTHETIC)\b/i;
+
+function cityTypeMatchesCategory(cityType, cat) {
+  const t = String(cityType || '').toUpperCase();
+  if (!t) return true;
+  if (cat === 'food') return /RESTAURANT|BAR|BAKERY|CAFE|COFFEE|FOOD|GROCERY|ICE CREAM|DELI|CATER|LIQUOR|DINING|NIGHTCLUB|ENTERTAIN/.test(t);
+  if (cat === 'retail') return /RETAIL|MERCHANDISE|CLOTHING|APPAREL|PHARMACY|DRUG|JEWEL|FLORIST|FLOWER|LIQUOR|WINE|GROCERY|FOOD SALES|MARKET|STORE|SHOP|GIFT|OPTICAL|SMOKE|CIGAR|DISPENSARY/.test(t);
+  if (cat === 'care') return /BARBER|BEAUTY|HAIR|NAIL|SALON|SPA|MASSAGE|FITNESS|GYM|HEALTH|TATTOO|PIERCING|WELLNESS|COSMET|ESTHETIC|SKIN/.test(t);
+  if (cat === 'culture') return /ENTERTAIN|NIGHTCLUB|DANC|THEAT|CINEMA|MUSIC|GALLERY|ART|MUSEUM|AMUSE|LOUNGE|BAR|RESTAURANT/.test(t);
+  if (cat === 'service') return /CLEAN|LAUNDR|TAILOR|ALTERATION|CHILD|DAY CARE|PRESCHOOL|VETERINAR|ANIMAL|PET|GROOM|AUTO|GARAGE|REPAIR|LOCKSMITH|THERAPY|CHIROPRACT/.test(t);
+  return false;
+}
 
 const ACRONYMS = new Set([
   'CVS', 'BBQ', 'VIP', 'NYC', 'SOBE', 'MB', 'FL', 'US', 'USA', 'TV', 'DJ', 'MD', 'DDS', 'CPA', 'IV', 'II', 'III',
@@ -63,7 +76,7 @@ function smartTitle(raw) {
   let cleaned = cleanText(raw || '')
     .replace(/\bCAF\?(?=\s|$|[^A-Za-z])/gi, 'CAFÉ')
     .replace(/\bM\?KAH\b/gi, 'MEKAH')
-    .replace(/\s+C\/O\b.*$/i, '')
+    .replace(/\s+(?:C\/O|ATTN)\b.*$/i, '')
     .replace(/^.*?(?:\bD\/?B\/?A\.?|\/DBA)\s+/i, '')
     .replace(/\s+\bD\/?B\/?A\.?\s*$/i, '')
     .replace(/\s+#\d+\s+[A-Z][A-Za-z]+\s+[A-Z][A-Za-z]+\s+(?:PRESIDENT|VP|MGR|MANAGER|OWNER)\b.*$/i, '')
@@ -106,8 +119,8 @@ function formatAddress(addr, addr2) {
 }
 
 // Controlled subtype keys — rendered cleanly in both EN and ES on the client.
-function classifySubtype(occ, cat, cityType, name) {
-  const blob = `${cityType || ''} ${occ || ''} ${name || ''}`.toUpperCase();
+function classifySubtype(occ, cat, cityType, name, countyCat = '') {
+  const blob = `${countyCat || ''} ${cityType || ''} ${occ || ''} ${name || ''}`.toUpperCase();
   if (cat === 'food') {
     if (cat === 'food' && /LUNCH WAGON|MOBILE FOOD|FOOD TRUCK|CART/.test(`${cat} ${blob}`)) return 'food_truck';
     if (/ICE CREAM|GELATO|FROZEN YOGURT|SORBET|PALETA/.test(blob)) return 'ice_cream';
@@ -172,7 +185,7 @@ const extractSuite = s => {
 const normName = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
 const nameTokens = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
   .replace(/[^A-Z0-9 ]+/g, ' ').split(/\s+/)
-  .filter(w => w.length >= 2 && !/^(THE|AND|OF|AT|IN|ON|MIAMI|BEACH|SOUTH|NORTH|LLC|INC|CORP|GROUP|CO|STANDARD|SPA|HOTEL|RESORT|SALON|RESTAURANT|CAFE|BAR|SHOP|STORE|MARKET|BEAUTY|STUDIO|LOUNGE|GRILL|KITCHEN|CLUB)$/.test(w));
+  .filter(w => w.length >= 2 && !/^(THE|AND|OF|AT|IN|ON|MIAMI|BEACH|SOUTH|NORTH|LLC|INC|CORP|GROUP|CO|STANDARD|SPA|HOTEL|RESORT|SALON|RESTAURANT|CAFE|BAR|SHOP|STORE|MARKET|BEAUTY|STUDIO|LOUNGE|GRILL|KITCHEN|CLUB|RITZ|CARLTON|LOEWS|FAENA|FONTAINEBLEAU|EDITION|SETAI|CARILLON|EDEN|ROC|SHELBORNE|DELANO|MONDRIAN)$/.test(w));
 
 const inPoly = (pt, geom) => {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
@@ -297,8 +310,10 @@ try {
       rows.push(...(await r.json()));
     }
     for (const row of rows) {
-      if (row.licenseStatus !== 'Active') continue;
+      if (!['Active', 'Pending'].includes(row.licenseStatus)) continue;
       const bType = cleanText(row.primaryBusinessType || '');
+      const dbaClean = cleanText(row.dba || '');
+      if (NON_STOREFRONT_NAME.test(dbaClean)) continue;
       const key = normStreetBase(`${row.addressLine1 || ''} ${row.addressLine2 || ''}`);
       if (!key) continue;
       if (!cityByAddr.has(key)) cityByAddr.set(key, []);
@@ -306,7 +321,7 @@ try {
       const citySuite = extractSuite(unitRaw ? (/^(?:STE|SUITE|UNIT|APT|CU|PH|RM|#)/i.test(unitRaw) ? unitRaw : `STE ${unitRaw}`) : (row.fullAddress || ''));
       cityByAddr.get(key).push({
         company: cleanText(row.companyName || ''),
-        dba: cleanText(row.dba || ''),
+        dba: dbaClean,
         btr: cleanText(row.licenseNumber || ''),
         suite: citySuite,
         status: row.licenseStatus,
@@ -321,7 +336,7 @@ try {
 }
 
 const usedBtrs = new Set();
-function matchCity(addrKey, suite, busName) {
+function matchCity(addrKey, suite, busName, cat) {
   const list = cityByAddr.get(addrKey);
   if (!list || !list.length) return null;
   const target = normName(busName);
@@ -331,13 +346,14 @@ function matchCity(addrKey, suite, busName) {
   let best = null, bestScore = 0;
   for (const row of list) {
     if (row.btr && usedBtrs.has(row.btr)) continue;
+    if (row.nonStorefront) continue;
+    if (!cityTypeMatchesCategory(row.type, cat)) continue;
     const c = normName(row.company);
     const d = normName(row.dba);
     const exactName = (d && d === target) || (c && c === target);
     // Require compatible suite whenever either source specifies one (prevents CU4 matching CU5 or #A matching STE 1)
     if (suite && row.suite && suite !== row.suite) continue;
     if (!exactName && (suite || row.suite) && suite !== row.suite) continue;
-    if (row.nonStorefront) continue;
     let score = 0;
     if (d && d === target) score = 100;
     else if (c && c === target) score = 95;
@@ -351,7 +367,7 @@ function matchCity(addrKey, suite, busName) {
       }
     }
     if (score > 0 && suite && row.suite && suite === row.suite) score += 10;
-    if (score > 0 && !row.nonStorefront) score += 5;
+    if (score > 0 && row.status === 'Active') score += 8;
     if (score > bestScore) { bestScore = score; best = row; }
   }
   return bestScore >= 60 ? best : null;
@@ -404,8 +420,8 @@ for (const a of rawCounty) {
     continue;
   }
 
-  // Exclude individual practitioner/therapist licenses (personal names at hotel spas or LMT/esthetician licenses)
-  if (cat === 'care' && (PRACTITIONER_SUFFIX.test(rawName) || /@\s*THE STANDARD/i.test(rawName) || (HOTEL_SPA_ADDRS.has(addrKey) && !STOREFRONT_BIZ_WORD.test(rawName)))) {
+  // Exclude individual practitioner/therapist licenses (personal names at hotel spas, LMT/esthetician licenses, or "Person / Studio" rows)
+  if (cat === 'care' && (PRACTITIONER_SUFFIX.test(rawName) || PRACTITIONER_SLASH.test(rawName) || /@\s*THE STANDARD/i.test(rawName) || (HOTEL_SPA_ADDRS.has(addrKey) && !STOREFRONT_BIZ_WORD.test(rawName)))) {
     excludedNonStorefront++;
     continue;
   }
@@ -431,23 +447,28 @@ for (const a of rawCounty) {
   }
 
   const suite = extractSuite(rawAddr);
-  const validCity = matchCity(addrKey, suite, rawName);
-  const preferredName = (validCity?.dba && validCity.dba.length >= 2 && !JUNK_NAME.test(validCity.dba)) ? validCity.dba : rawName;
+  const validCity = matchCity(addrKey, suite, rawName, cat);
+  // Use Pending City renewals for DBA display name when verified, but only publish Active City BTR numbers.
+  const activeCityBtr = validCity?.status === 'Active' ? validCity.btr : null;
+  const countyIsLegalOrAddr = ADDRESS_AS_NAME.test(rawName) || /\b(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|HOLDINGS?|VENTURES|OPERATING|ENTERPRISES|INVESTMENTS|PARTNERS|MANAGEMENT|PROPERTIES)\b/i.test(rawName);
+  const useCityDba = validCity?.dba && validCity.dba.length >= 2 && !JUNK_NAME.test(validCity.dba) && !NON_STOREFRONT_NAME.test(validCity.dba)
+    && (countyIsLegalOrAddr || normName(validCity.dba).includes(normName(rawName).slice(0, 6)) || normName(rawName).includes(normName(validCity.dba).slice(0, 6)));
+  const preferredName = useCityDba ? validCity.dba : rawName;
   const displayName = smartTitle(preferredName) || smartTitle(rawName);
-  if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName)) { excludedNonStorefront++; continue; }
+  if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName) || ADDRESS_AS_NAME.test(displayName)) { excludedNonStorefront++; continue; }
 
   const dedupKey = `${normName(displayName)}|${addrKey}`;
   const prev = dedup.get(dedupKey);
   if (prev) {
     if (since && (!prev.since || since < prev.since)) prev.since = since;
-    if (!prev.btr && validCity?.btr) { prev.btr = validCity.btr; usedBtrs.add(validCity.btr); cityEnriched++; }
+    if (!prev.btr && activeCityBtr) { prev.btr = activeCityBtr; usedBtrs.add(activeCityBtr); cityEnriched++; }
     if (!prev.zip && zip) prev.zip = zip;
     byAccount.set(acctId, prev);
     continue;
   }
 
-  if (validCity?.btr) {
-    usedBtrs.add(validCity.btr);
+  if (activeCityBtr) {
+    usedBtrs.add(activeCityBtr);
     cityEnriched++;
   }
 
@@ -457,11 +478,11 @@ for (const a of rawCounty) {
     address,
     zip,
     category: cat,
-    subtype: classifySubtype(a.OCCDESC, cat, validCity?.type || '', displayName),
+    subtype: classifySubtype(a.OCCDESC, cat, validCity?.type || '', displayName, a.CATGRYNAME),
     neighborhood: neighborhoodFor(lon, lat),
     area: areaForLat(lat),
     since,
-    btr: validCity?.btr || null,
+    btr: activeCityBtr,
     receipt: cleanText(a.RECEIPTNO || '') || null,
     center: [+lon.toFixed(6), +lat.toFixed(6)],
     featured: false
