@@ -53,4 +53,10 @@ for (const item of actions.items) {
   }
 }
 
+const businesses = JSON.parse(await readFile(new URL('../data/businesses.json', import.meta.url), 'utf8'));
+if (!businesses.generatedAt || !Array.isArray(businesses.businesses) || businesses.businesses.length < 500) {
+  throw new Error('data/businesses.json failed storefront validation.');
+}
+console.log(`data/businesses.json: ${businesses.businesses.length} storefronts`);
+
 console.log(`Validated public data in ${ROOT}.`);
