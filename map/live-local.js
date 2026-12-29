@@ -200,7 +200,11 @@ const searchText = a => {
 const found = (id, f) => {
   if (!f.tokens?.length) return true;
   const hay = SEARCH.get(id) || '';
-  return f.tokens.every(t => (/^\d+$/.test(t) || t.length === 1) ? (` ${hay} `).includes(` ${t} `) : hay.includes(t));
+  return f.tokens.every(t =>
+    (/^\d+$/.test(t) || t.length === 1) ? (` ${hay} `).includes(` ${t} `)
+    : t.length <= 3 ? (` ${hay}`).includes(` ${t}`)
+    : hay.includes(t)
+  );
 };
 const matchesBiz = (a, f) => {
   if (f.bizFilter === 'featured' && !a.featured) return false;
@@ -818,7 +822,7 @@ async function main() {
       bizChipsLang = langNow;
       const highlightChips = [
         ...(bizFeaturedCount ? [['featured', `<span class="dot biz-featured" aria-hidden="true"></span>${esc(L('Spotlights', 'Destacados'))} (${bizFeaturedCount})`]] : []),
-        ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevo'))} (${bizNewCount})`],
+        ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevos'))} (${bizNewCount})`],
         ['staple', `<span class="dot biz" aria-hidden="true"></span>${esc(L('10+ yrs', '10+ años'))} (${bizStapleCount})`]
       ];
       const areaChips = Object.entries(BIZ_AREAS).map(([k, [en, sp]]) => [k, L(en, sp)]);

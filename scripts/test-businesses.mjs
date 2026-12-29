@@ -66,12 +66,26 @@ for (const b of items) {
   assert.ok(!/\S+@\S+\.\S+/.test(JSON.stringify(b)), `Possible email leaked on ${b.id}`);
 }
 
-// Regression guards: real hotel restaurants, vets, tattoo studios, and allowlisted mixed-use restaurants
+// Regression guards: real hotel restaurants, vets, tattoo studios, care subtypes, retail DBAs, and allowlisted mixed-use restaurants
 assert.ok(items.some(b => /Zaytinya/i.test(b.name)), 'Hotel restaurant Zaytinya must remain present');
 assert.ok(items.some(b => /Vca Alton Road/i.test(b.name)), 'Vet clinic VCA Alton Road must remain present');
 assert.ok(items.some(b => /Kosushi/i.test(b.name)), 'Allowlisted restaurant Kosushi must remain present');
 assert.ok(items.some(b => /Smash Bros/i.test(b.name)), 'Pending-renewal DBA Smash Bros must be preserved');
+assert.ok(items.some(b => /^Victoria's Secret$/i.test(b.name)), 'Retail DBA Victoria\'s Secret must be preserved');
+assert.ok(items.some(b => /^Jungle Boys$/i.test(b.name)), 'Retail cannabis DBA Jungle Boys must be preserved');
+assert.ok(!items.some(b => /Green Ops|Victorias Secret Stores|Macy's Retail Holdings/i.test(b.name)), 'Legal corporate retail names with active City DBAs must not leak');
+assert.ok(items.filter(b => /1627 Euclid/i.test(b.address) && /Dog Bar|Heavy Duty/i.test(b.name)).length === 1, 'The Dog Bar / Heavy Duty Goods must deduplicate into one listing');
 assert.equal(items.find(b => b.id === 'BIZ-7240478')?.subtype, 'tattoo', 'Empire Ink must be classified as tattoo');
+assert.equal(items.find(b => /Mai Nails and Waxing/i.test(b.name))?.subtype, 'salon', 'Nail salon Mai Nails must be classified as salon, not barber');
+assert.equal(items.find(b => /Venetian Nail/i.test(b.name))?.subtype, 'salon', 'Venetian Nail SPA must be classified as salon, not barber');
+assert.equal(items.find(b => /Atma Med/i.test(b.name))?.subtype, 'spa', 'Atma Med SPA must be classified as spa, not barber');
+assert.equal(items.find(b => /^Lapis SPA$/i.test(b.name))?.category, 'care', 'Lapis SPA must publish under care/spa, not retail');
+assert.equal(items.find(b => /^M Panata Caffe$/i.test(b.name))?.category, 'food', 'M Panata Caffe must publish under food, not retail');
+assert.ok(items.filter(b => b.subtype === 'barber').length <= 35, 'Barber count must not absorb salons');
+assert.ok(items.filter(b => b.subtype === 'salon').length >= 40, 'Salon subtype must remain populated');
+assert.ok(items.filter(b => b.subtype === 'spa').length >= 40, 'Spa subtype must remain populated');
+assert.ok(items.filter(b => b.subtype === 'nightlife').length <= 20, 'Nightlife count must not absorb non-nightlife entertainment');
+assert.ok(data.counts.cityEnriched >= 450, `Expected 450+ active City BTR matches, got ${data.counts.cityEnriched}`);
 assert.ok(!items.some(b => ['BIZ-7378517', 'BIZ-7341561', 'BIZ-7341575'].includes(b.id)), 'Vending and practitioner slash records must be excluded');
 assert.ok(!items.some(b => b.btr === 'RL-10002515' || b.btr === 'RL-10002516'), 'Back-of-house Main Kitchen / Employee Cafeteria BTRs must not be attached');
 

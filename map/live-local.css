@@ -46,7 +46,7 @@ h1 .accent { color: var(--coral) }
 .stats dd { margin: .15rem 0 0; font: 400 2rem/1 var(--display); color: #fff }
 .stats dd small { font: 600 .72rem var(--sans); color: var(--muted) }
 
-.filters { position: sticky; top: -1.6rem; z-index: 2; display: flex; gap: .45rem; margin: 0 -1.5rem .6rem; padding: .7rem 1.5rem; background: linear-gradient(rgba(9,28,36,.96), rgba(9,28,36,.88)); border-bottom: 1px solid var(--line) }
+.filters { position: sticky; top: -1.6rem; z-index: 2; display: flex; gap: .45rem; margin: 0 -1.5rem .6rem; padding: .7rem 1.5rem; background: #091c24; border-bottom: 1px solid var(--line) }
 .chip { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: #dce7e8; font: 700 .8rem var(--sans); cursor: pointer; transition: background .25s var(--ease), border-color .25s, color .25s, transform .2s var(--ease) }
 .chip:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.3) }
 .chip.is-on { background: #fff; color: var(--ink); border-color: #fff }
