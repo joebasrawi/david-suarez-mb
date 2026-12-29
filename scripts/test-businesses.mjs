@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFile(new URL(file, root), 'utf8');
@@ -140,21 +140,46 @@ for (const file of ['map/live-local.js', 'map/engine-photo.js', 'scripts/sync-bu
   assert.equal(run.status, 0, `${file} parses: ${run.stderr}`);
 }
 
-// Failure-path test: an HTTP 503 on the full City directory fetch must fail cleanly and preserve data/businesses.json untouched.
+// Failure-path tests (async spawn so the local HTTP server stays responsive):
+// 1. HTTP 503 on the full City directory fetch must fail cleanly and preserve data/businesses.json untouched.
+// 2. Partial HTTP 200 missing X-InlineCount must fail cleanly and preserve data/businesses.json untouched.
 const beforeHash = createHash('sha256').update(await read('data/businesses.json')).digest('hex');
-const failServer = http.createServer((_req, res) => { res.writeHead(503, { 'Content-Type': 'text/plain' }); res.end('Service Unavailable'); });
+const runAsync = (env) => new Promise((resolve, reject) => {
+  const child = spawn(process.execPath, ['scripts/sync-businesses.mjs'], { cwd: root, env });
+  let stderr = '';
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  child.on('error', reject);
+  child.on('close', status => resolve({ status, stderr }));
+});
+
+let mode = '503', hits = 0;
+const failServer = http.createServer((_req, res) => {
+  hits++;
+  if (mode === '503') {
+    res.writeHead(503, { 'Content-Type': 'text/plain' });
+    res.end('Service Unavailable');
+  } else {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(Array.from({ length: 1200 }, (_, i) => ({ licenseNumber: `BTR-${i}`, licenseStatus: 'Active', dba: `Biz ${i}`, addressLine1: '100 Lincoln Rd' }))));
+  }
+});
 await new Promise(resolve => failServer.listen(0, '127.0.0.1', resolve));
 const { port } = failServer.address();
 try {
-  const failRun = spawnSync(process.execPath, ['scripts/sync-businesses.mjs'], {
-    cwd: root,
-    encoding: 'utf8',
-    env: { ...process.env, MB_CITY_DIR_BASE: `http://127.0.0.1:${port}/licenses/page`, MB_SYNC_FAST_FAIL: '1' }
-  });
-  assert.notEqual(failRun.status, 0, 'sync-businesses.mjs must exit non-zero when full City directory returns HTTP 503');
-  assert.match(failRun.stderr, /preserving previous data\/businesses\.json/i, 'sync-businesses.mjs must report preserving previous snapshot on 503');
-  const afterHash = createHash('sha256').update(await read('data/businesses.json')).digest('hex');
-  assert.equal(afterHash, beforeHash, 'data/businesses.json must remain byte-identical after a City API 503');
+  const failEnv = { ...process.env, MB_CITY_DIR_BASE: `http://127.0.0.1:${port}/licenses/page`, MB_SYNC_FAST_FAIL: '1' };
+  const r503 = await runAsync(failEnv);
+  assert.ok(hits >= 1, 'HTTP 503 server must actually receive the sync request');
+  assert.notEqual(r503.status, 0, 'sync-businesses.mjs must exit non-zero when full City directory returns HTTP 503');
+  assert.match(r503.stderr, /HTTP 503.*preserving previous data\/businesses\.json/i, 'sync-businesses.mjs must report HTTP 503 and snapshot preservation');
+  assert.equal(createHash('sha256').update(await read('data/businesses.json')).digest('hex'), beforeHash, 'data/businesses.json must remain byte-identical after HTTP 503');
+
+  mode = 'partial200';
+  const prevHits = hits;
+  const rPartial = await runAsync(failEnv);
+  assert.ok(hits > prevHits, 'Partial 200 server must actually receive the sync request');
+  assert.notEqual(rPartial.status, 0, 'sync-businesses.mjs must reject partial HTTP 200 without X-InlineCount');
+  assert.match(rPartial.stderr, /Incomplete City Business Directory payload.*X-InlineCount=0/i, 'sync-businesses.mjs must report missing X-InlineCount');
+  assert.equal(createHash('sha256').update(await read('data/businesses.json')).digest('hex'), beforeHash, 'data/businesses.json must remain byte-identical after partial HTTP 200');
 } finally {
   failServer.close();
 }

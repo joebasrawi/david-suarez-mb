@@ -296,11 +296,8 @@ let cityMatchedPool = 0;
       if (!fullRes.ok) throw new Error(`HTTP ${fullRes.status}`);
       const expectedTotal = Number(fullRes.headers.get('X-InlineCount')) || 0;
       const body = await fullRes.json();
-      if (!Array.isArray(body) || body.length < 1000) {
-        throw new Error(`Incomplete City Business Directory payload (${Array.isArray(body) ? body.length : typeof body} rows)`);
-      }
-      if (expectedTotal && body.length < expectedTotal) {
-        throw new Error(`Truncated City Business Directory payload (${body.length} of ${expectedTotal} rows)`);
+      if (!Array.isArray(body) || expectedTotal < 5000 || body.length < expectedTotal) {
+        throw new Error(`Incomplete City Business Directory payload (${Array.isArray(body) ? body.length : typeof body} rows, X-InlineCount=${expectedTotal})`);
       }
       rows = body;
       break;
