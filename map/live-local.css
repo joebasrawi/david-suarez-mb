@@ -369,8 +369,8 @@ h1 .accent-gold { color: #f5b963 }
 .app[data-view="businesses"] .stats dd { font-size: 1.55rem }
 .biz-filters { flex: 1 1 100%; display: grid; gap: .34rem; margin-top: .05rem }
 .biz-filters[hidden] { display: none }
-.biz-row { display: flex; flex-wrap: wrap; gap: .24rem }
-.biz-filters .chip { flex: none; min-height: 28px; padding: .16rem .5rem; font-size: .71rem; white-space: nowrap }
+.biz-row { display: flex; flex-wrap: wrap; gap: .2rem }
+.biz-filters .chip { flex: none; min-height: 28px; padding: .16rem .44rem; font-size: .7rem; white-space: nowrap }
 .biz-filters .chip[data-biz-filter="new"].is-on { background: var(--mint); border-color: var(--mint); color: var(--ink) }
 .biz-filters .chip[data-biz-filter="staple"].is-on { background: #f5b963; border-color: #f5b963; color: var(--ink) }
 .biz-filters .chip[data-biz-filter="featured"].is-on { background: var(--coral); border-color: var(--coral); color: #fff }

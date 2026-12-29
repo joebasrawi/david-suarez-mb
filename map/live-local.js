@@ -21,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=15').then(m => { m.preload(KEY).catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=16').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
@@ -181,6 +181,8 @@ const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u030
   .replace(/\bmid[- ]beach\b/g, 'midbeach')
   .replace(/\bsouth[- ]beach\b/g, 'southbeach')
   .replace(/\bsunset harbou?r\b/g, 'sunsetharbour')
+  .replace(/\b(\d+)(?:st|nd|rd|th)\b/g, '$1')
+  .replace(/\b(north|south|east|west)\s+(\d+)\b/g, (_, d, n) => `${d[0]} ${n}`)
   .replace(/\bavenue\b/g, 'ave').replace(/\bstreet\b/g, 'st').replace(/\broad\b/g, 'rd')
   .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
   .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
@@ -957,13 +959,15 @@ async function main() {
   }
   const setCover = () => app.style.setProperty('--cover', coverPx() + 'px');
   const topbar = document.querySelector('.topbar');
+  const mapEl = document.getElementById('map');
   function setSheet(name) {
     sheet.snap = name;
-    if (!phone()) { panel.style.removeProperty('--sheet-h'); panel.classList.remove('is-peek'); delete app.dataset.sheet; app.style.removeProperty('--cover'); if (topbar) topbar.inert = false; return; }
+    if (!phone()) { panel.style.removeProperty('--sheet-h'); panel.classList.remove('is-peek'); delete app.dataset.sheet; app.style.removeProperty('--cover'); if (topbar) topbar.inert = false; if (mapEl) mapEl.inert = false; return; }
     if (name === 'peek') panelScroll.scrollTop = 0;
     panel.classList.toggle('is-peek', name === 'peek');
     app.dataset.sheet = name;
     if (topbar) topbar.inert = name === 'full';
+    if (mapEl) mapEl.inert = name === 'full';
     panel.style.setProperty('--sheet-h', snapPx(name) + 'px');
     handle.setAttribute('aria-expanded', String(name === 'full'));
     handle.setAttribute('aria-label', name === 'full' ? L('Back to the map', 'Volver al mapa') : L('Open the list', 'Abrir la lista'));
@@ -1067,7 +1071,7 @@ async function main() {
   let lastFocus = null;
   function select(id, { fly = true, focusHeading = false } = {}) {
     const a = byId.get(id); if (!a) return;
-    if (!active && document.activeElement instanceof HTMLElement && !detail.contains(document.activeElement)) lastFocus = document.activeElement;
+    if (!active && document.activeElement instanceof HTMLElement && document.activeElement !== document.body && !detail.contains(document.activeElement)) lastFocus = document.activeElement;
     if (!state.layers.includes(a.layer)) {
       applyView({ city: 'city', ll: 'livelocal', dev: 'development', road: 'around', park: 'parks', str: 'str', biz: 'businesses' }[a.layer]);
     }
