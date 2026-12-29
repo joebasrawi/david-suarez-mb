@@ -103,23 +103,28 @@ export async function create({ data, apps, byId, cb, key }) {
     pins.set(a.id, { el, wrap, a, top: pinTop(a), shown: null, x: NaN, y: NaN });
   }
 
-  // GPU PointPrimitives for local businesses (1,600+ storefronts at 60fps with zero DOM overhead); built on first use.
+  // GPU PointPrimitives for local businesses (1,500+ storefronts at 60fps with zero DOM overhead); built on first use.
+  // scaleByDistance & translucencyByDistance keep citywide 3D overview airy and legible instead of a dense dark smudge.
   let bizPoints = null, bizHoverId = null, bizActiveId = null;
   const bizById = new Map();
-  const BIZ_OUTLINE = C.Color.fromCssColorString('#071a22');
+  const BIZ_OUTLINE = C.Color.fromCssColorString('#071a22').withAlpha(0.42);
   const BIZ_HI_OUTLINE = C.Color.WHITE;
+  const BIZ_SCALE = new C.NearFarScalar(350, 1.35, 11000, 0.44);
+  const BIZ_ALPHA = new C.NearFarScalar(800, 1.0, 14000, 0.72);
   function buildBizPoints() {
     bizPoints = scene.primitives.add(new C.PointPrimitiveCollection());
     for (const a of apps) {
       if (a.layer !== 'biz' || !a.center) continue;
       const css = a.featured ? CORAL : a.isNew ? MINT : '#f5b963';
-      const baseSize = a.featured ? 11 : a.isNew ? 9.5 : 7.5;
+      const baseSize = a.featured ? 11 : a.isNew ? 8.5 : 6.5;
       const pt = bizPoints.add({
         position: C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + 10),
         pixelSize: baseSize,
         color: C.Color.fromCssColorString(css),
         outlineColor: BIZ_OUTLINE,
-        outlineWidth: 2,
+        outlineWidth: 1,
+        scaleByDistance: BIZ_SCALE,
+        translucencyByDistance: BIZ_ALPHA,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         id: `biz:${a.id}`,
         show: false
@@ -131,9 +136,11 @@ export async function create({ data, apps, byId, cb, key }) {
     const rec = bizById.get(id);
     if (!rec) return;
     const isAct = id === bizActiveId, isHov = id === bizHoverId;
-    rec.pt.pixelSize = isAct ? 15 : isHov ? rec.baseSize + 4 : rec.baseSize;
+    rec.pt.pixelSize = isAct ? 14 : isHov ? rec.baseSize + 4 : rec.baseSize;
     rec.pt.outlineColor = (isAct || isHov) ? BIZ_HI_OUTLINE : BIZ_OUTLINE;
-    rec.pt.outlineWidth = (isAct || isHov) ? 3 : 2;
+    rec.pt.outlineWidth = (isAct || isHov) ? 3 : 1;
+    rec.pt.scaleByDistance = (isAct || isHov) ? undefined : BIZ_SCALE;
+    rec.pt.translucencyByDistance = (isAct || isHov) ? undefined : BIZ_ALPHA;
   }
   // Pins follow the camera after each draw (which, in request-render mode, only happens when something moved).
   // Hidden pins are skipped, the anchor points are computed once, and the DOM is

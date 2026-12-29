@@ -1,11 +1,13 @@
 // Local businesses layer for /map/, built from public City and County business tax records:
 //  - Miami-Dade County Business Tracker (LocalBusinessTax MapServer, MUNICCODE='02'): active, non-home-business
-//    storefronts with geocoded coordinates, categories, and official start dates.
-//  - City of Miami Beach Business Directory API: cross-referenced by street address + name to add City BTR numbers,
-//    cleaner DBA names, and specific City business types when available.
+//    storefronts clipped strictly to the official City of Miami Beach boundary.
+//  - City of Miami Beach address & zoning index (data/addresses.json): verifies commercial/mixed-use storefront
+//    eligibility (excluding single-family residential zones & residential apartment units) and corrects ZIP codes.
+//  - City of Miami Beach Business Directory API: matched by exact address, suite compatibility, and validated name
+//    to enrich listings with unique City BTR numbers and cleaner DBAs.
 //  - data/featured-businesses.json: optional curated independent-business spotlights from David's office.
-// Privacy: home businesses, short-term rentals, apartments/condos, holding companies, and all personal owner names,
-// phone numbers, emails and mailing addresses are excluded.
+// Privacy: home businesses, residential apartments, single-family zones, condo associations, short-term rentals,
+// holding firms, and all personal owner names, phone numbers, emails and mailing addresses are excluded.
 import { readFile } from 'node:fs/promises';
 import { cleanText, fetchJson, isoNow, writeSnapshot } from './lib.mjs';
 
@@ -13,7 +15,6 @@ const COUNTY_URL = 'https://gis.miamidade.gov/arcgis/rest/services/BusinessTrack
 const CITY_DIR_BASE = 'https://api.miamibeachfl.gov/businessdirectoryapi/api/licenses/page';
 const CITY_LIMITS_URL = 'https://gis.miamibeachfl.gov/public/rest/services/gc/gc_Cadastral/MapServer/0/query?where=1%3D1&outFields=OBJECTID&returnGeometry=true&outSR=4326&geometryPrecision=6&maxAllowableOffset=0.00015&f=geojson';
 
-// Public-facing storefront categories only (no apartments, STRs, holding firms, contractors, ATMs, vending, offices).
 const CATEGORY_MAP = {
   'EATING ESTABLISHMENT': 'food',
   'FOOD PRODUCTS MFG / PROCESS': 'food',
@@ -37,11 +38,18 @@ const CATEGORY_MAP = {
   'PHYSICAL/OCCUP THERAPY CTR': 'service'
 };
 
-const CITY_SUBTYPE_SKIP = /\b(SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|VENDING|LAUNDRY \(EACH MACHINE\))\b/i;
+const VALID_MB_ZIPS = new Set(['33139', '33140', '33141', '33154']);
+const SINGLE_FAMILY_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH']);
+const RESIDENTIAL_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH', 'RM-1', 'RM-2', 'RM-3', 'RM-PRD', 'RM-PRD-2', 'RPS-1', 'RPS-2', 'RPS-3', 'RPS-4', 'RMPS-1', 'RO']);
+
+const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC)\b/i;
+const JUNK_NAME = /^(N\/?A|NONE|TEST|CAFE|FRAGRANCE|HOTEL|RESTAURANT|RETAIL|SHOP|STORE|BAR|SALON|SPA)$/i;
+const CITY_TYPE_EXCLUDE_ENRICH = /\b(SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|LAUNDRY \(EACH MACHINE\)|OFFICE)\b/i;
+const HOTEL_ONLY_NAME = /\b(HAMPTON INN|MARRIOTT|HILTON|HYATT|SHERATON|HOLIDAY INN|RESIDENCE INN|COURTYARD BY|FAIRFIELD INN|HOMEWOOD SUITES|KIMPTON|LOEWS MIAMI BEACH HOTEL|EDEN ROC|FONTAINEBLEAU MIAMI BEACH|FAENA HOTEL|SETAI HOTEL|DELANO MIAMI BEACH|MONDRIAN SOUTH BEACH|HOTEL FAIRWIND|CL MERIDIAN HOTEL|MIAMI BEACH RESORT)\b/i;
 
 const ACRONYMS = new Set([
   'CVS', 'BBQ', 'VIP', 'NYC', 'SOBE', 'MB', 'FL', 'US', 'USA', 'TV', 'DJ', 'MD', 'DDS', 'CPA', 'IV', 'II', 'III',
-  'ATM', 'YMCA', 'JCC', 'SPA', 'GNC', 'UPS', 'FEDEX', 'AT&T', 'T-MOBILE', 'WAG', 'KFC', 'IHOP', 'B&B', 'A&W', 'C&C'
+  'ATM', 'YMCA', 'JCC', 'SPA', 'GNC', 'UPS', 'FEDEX', 'AT&T', 'T-MOBILE', 'KFC', 'IHOP', 'B&B', 'A&W', 'C&C', 'RCI'
 ]);
 const SMALL_WORDS = new Set(['and', 'of', 'the', 'at', 'by', 'for', 'in', 'on', 'to', 'de', 'del', 'la', 'las', 'el', 'los', 'y', 'en']);
 
@@ -50,10 +58,15 @@ function smartTitle(raw) {
     .replace(/\s+C\/O\b.*$/i, '')
     .replace(/^.*?(?:\bD\/?B\/?A\.?|\/DBA)\s+/i, '')
     .replace(/\s+\bD\/?B\/?A\.?\s*$/i, '')
+    .replace(/\s*\(STORE\s*#?\d+\)\s*$/i, '')
+    .replace(/\s+#\d{3,}\s*$/, '')
+    .replace(/\b(PUBLIX SUPERMARKETS?|CVS PHARMACY|WALGREENS|SUBWAY|BURGER KING|DOMINOS PIZZA|ADVANCE AUTO PARTS|7-ELEVEN)\s+\d{3,}\b/gi, '$1')
+    .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|PA|P\.A\.|CO\.?)\s+THE\s*$/i, '')
     .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|LP|L\.P\.|PA|P\.A\.|CO\.?)\s*$/i, '')
     .replace(/[\s,]+(?:LLC|L\.L\.C\.|INC\.?|CORP\.?|CORPORATION|LTD\.?|CO\.?)\s*$/i, '')
-    .replace(/\s+#?\d{4,}\s*$/, '')
+    .replace(/\s+(?:&|AND)\s*$/i, '')
     .trim();
+
   // Clean duplicated "Name - Name ..." DBA prefixes (e.g., "CUBATON - CUBATÓN SANDWICH SHOP")
   const dashParts = cleaned.split(/\s+[-–—]\s+/);
   if (dashParts.length === 2) {
@@ -80,60 +93,75 @@ function formatAddress(addr, addr2) {
   return raw.toLowerCase()
     .replace(/\b([a-z])/g, m => m.toUpperCase())
     .replace(/\b(\d+)(St|Nd|Rd|Th)\b/g, (_, n, suf) => n + suf.toLowerCase())
-    .replace(/\b(Nw|Ne|Sw|Se|Ph|Ste|Apt|Fl)\b/g, m => ({ Nw: 'NW', Ne: 'NE', Sw: 'SW', Se: 'SE', Ph: 'PH', Ste: 'Ste', Apt: 'Apt', Fl: 'FL' }[m] || m));
+    .replace(/\b(Nw|Ne|Sw|Se|Ph|Ste|Apt|Fl|Cu)\b/g, m => ({ Nw: 'NW', Ne: 'NE', Sw: 'SW', Se: 'SE', Ph: 'PH', Ste: 'Ste', Apt: 'Apt', Fl: 'FL', Cu: 'CU' }[m] || m));
 }
 
-function formatSubtype(occ, cat, cityType) {
-  const pick = cleanText(cityType || occ || '');
-  if (
-    pick
-    && !/^expires\b/i.test(pick)
-    && !/^eating establishment$/i.test(pick)
-    && !/^retail sales$/i.test(pick)
-    && !/^service station$/i.test(pick)
-    && !/,/.test(pick)
-    && pick.length <= 36
-  ) {
-    return pick.toLowerCase()
-      .replace(/\s*\/\s*/g, ' / ')
-      .replace(/(^|[ /(-])([a-z])/g, (_, s, c) => s + c.toUpperCase())
-      .replace(/\b(No Later Than \d+[ap]m)\b/gi, '')
-      .replace(/\s*\(\s*\)\s*/g, '')
-      .trim();
+// Controlled subtype keys — rendered cleanly in both EN and ES on the client.
+function classifySubtype(occ, cat, cityType, name) {
+  const blob = `${cityType || ''} ${occ || ''} ${name || ''}`.toUpperCase();
+  if (cat === 'food') {
+    if (cat === 'food' && /LUNCH WAGON|MOBILE FOOD|FOOD TRUCK|CART/.test(`${cat} ${blob}`)) return 'food_truck';
+    if (/ICE CREAM|GELATO|FROZEN YOGURT|SORBET|PALETA/.test(blob)) return 'ice_cream';
+    if (/BAKERY|BAKING|PATISSERIE|PASTRY|DONUT|DOUGHNUT|BAGEL|CROISSANT/.test(blob)) return 'bakery';
+    if (/COFFEE|CAFE|CAFETERIA|ESPRESSO|TEA HOUSE|MATCHA|JUICE/.test(blob)) return 'cafe';
+    if (/PIZZA|PIZZERIA/.test(blob)) return 'pizza';
+    if (/BAR \(NO RESTAURANT\)|COCKTAIL|TAVERN|PUB\b|LOUNGE|NIGHTCLUB|BREWER/.test(blob)) return 'bar';
+    if (/SUPERMARKET|GROCERY|MARKET|DELI|DELIMARKET|FOOD SALES|CONVENIENCE/.test(blob)) return 'grocery';
+    return 'restaurant';
   }
-  const fallback = {
-    'EATING ESTABLISHMENT': 'Restaurant & dining',
-    'FOOD PRODUCTS MFG / PROCESS': 'Bakery & food maker',
-    'LUNCH WAGON / TRUCK': 'Food truck & cart',
-    'RETAIL SALES': 'Retail shop',
-    'PHARMACY': 'Pharmacy',
-    'BARBER / BEAUTY SHOP /SERVICE': 'Barber & beauty salon',
-    'FITNESS CENTER (NON MEMBER)': 'Fitness studio',
-    'FITNESS CENTER (MEMBERSHIP)': 'Fitness center',
-    'TATTOO STUDIO': 'Tattoo studio',
-    'MASSAGE ESTABLISHMENT': 'Spa & massage',
-    'DANCING OR ENTERTAINMENT': 'Music & nightlife',
-    'AMUSMNT FACILITY/DEV (NONCOIN)': 'Entertainment',
-    'MOVIE / MULTI THEATRE': 'Movie theater',
-    'AUDITORIUM/PLAYHOUSE/STADIUM': 'Theater & venue',
-    'CLEANER/LAUNDRY/ALTERATIONS': 'Cleaners & tailoring',
-    'CHILD DAY CARE FACILITY': 'Child care',
-    'VETERINARY CLINIC': 'Veterinary clinic',
-    'AUTO / TRUCK / VAN SERVICE': 'Auto service',
-    'LOCKSMITH SERVICE': 'Locksmith',
-    'PHYSICAL/OCCUP THERAPY CTR': 'Physical therapy'
-  };
-  return fallback[cat] || 'Local business';
+  if (cat === 'retail') {
+    if (/PHARMACY|DRUG\s*STORE|CVS|WALGREENS/.test(blob)) return 'pharmacy';
+    if (/LIQUOR|WINE|SPIRITS/.test(blob)) return 'liquor';
+    if (/GROCERY|SUPERMARKET|MARKET|FOOD SALES|CONVENIENCE/.test(blob)) return 'grocery';
+    if (/CLOTHING|APPAREL|BOUTIQUE|FASHION|SHOE|SWIMWEAR|DRESS/.test(blob)) return 'clothing';
+    if (/JEWEL|WATCH/.test(blob)) return 'jewelry';
+    if (/FLOWER|FLORIST/.test(blob)) return 'florist';
+    if (/CANNABIS|DISPENSARY|MARIJUANA|SMOKE|VAPE|CIGAR/.test(blob)) return 'specialty_retail';
+    return 'retail';
+  }
+  if (cat === 'care') {
+    if (/BARBER/.test(blob)) return 'barber';
+    if (/TATTOO|PIERCING/.test(blob)) return 'tattoo';
+    if (/FITNESS|GYM|PILATES|YOGA|CROSSFIT|BOXING|CYCLE|SPIN|JIU|MARTIAL/.test(blob)) return 'fitness';
+    if (/MASSAGE|SPA\b|FACIAL|ESTHETIC|WELLNESS/.test(blob)) return 'spa';
+    if (/NAIL|MANICUR|PEDICUR|LASH|BROW|HAIR|BEAUTY|COSMETOLOG|SALON/.test(blob)) return 'salon';
+    return 'salon';
+  }
+  if (cat === 'culture') {
+    if (/THEATRE|THEATER|CINEMA|MOVIE|AUDITORIUM|PLAYHOUSE/.test(blob)) return 'theater';
+    if (/GALLERY|MUSEUM|ART\b/.test(blob)) return 'arts';
+    if (/DANCING|NIGHTCLUB|CLUB|LOUNGE|MUSIC|ENTERTAINMENT/.test(blob)) return 'nightlife';
+    return 'entertainment';
+  }
+  if (cat === 'service') {
+    if (/CLEANER|LAUNDRY|ALTERATION|TAILOR|DRY CLEAN/.test(blob)) return 'cleaners';
+    if (/CHILD|DAY CARE|DAYCARE|PRESCHOOL/.test(blob)) return 'childcare';
+    if (/VETERINAR|VET\b|ANIMAL|PET\b/.test(blob)) return 'vet';
+    if (/AUTO|CAR WASH|TIRE|MECHANIC|REPAIR/.test(blob)) return 'auto';
+    if (/LOCKSMITH/.test(blob)) return 'locksmith';
+    if (/THERAPY|REHAB|CHIROPRACT/.test(blob)) return 'therapy';
+    return 'service';
+  }
+  return 'retail';
 }
 
-const normAddr = s => cleanText(s || '').toUpperCase()
-  .replace(/\b(STE|SUITE|UNIT|APT|PH|FL|FLOOR|RM|ROOM)\b.*$/i, '')
+const normStreetBase = s => cleanText(s || '').toUpperCase()
+  .replace(/\b(STE|SUITE|UNIT|APT|APARTMENT|PH|FL|FLOOR|RM|ROOM|CU|LBBY|LOBBY|BLDG|PMB|#)\b.*$/i, '')
   .replace(/\bAVENUE\b/g, 'AVE').replace(/\bSTREET\b/g, 'ST').replace(/\bROAD\b/g, 'RD')
   .replace(/\bDRIVE\b/g, 'DR').replace(/\bBOULEVARD\b/g, 'BLVD').replace(/\bCOURT\b/g, 'CT')
   .replace(/\bTERRACE\b/g, 'TER').replace(/\bPLACE\b/g, 'PL').replace(/\bLANE\b/g, 'LN')
+  .replace(/\bNORTH\b/g, 'N').replace(/\bSOUTH\b/g, 'S').replace(/\bEAST\b/g, 'E').replace(/\bWEST\b/g, 'W')
   .replace(/[^A-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-const normName = s => cleanText(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
+const extractSuite = s => {
+  const m = cleanText(s || '').toUpperCase().match(/\b(?:STE|SUITE|UNIT|APT|APARTMENT|CU|PH|RM|ROOM|#)\s*([A-Z0-9-]+)\b/);
+  return m ? m[1].replace(/^0+(?=\d)/, '') : '';
+};
+
+const normName = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
+const nameTokens = s => cleanText(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+  .replace(/[^A-Z0-9 ]+/g, ' ').split(/\s+/)
+  .filter(w => w.length >= 2 && !/^(THE|AND|OF|AT|IN|ON|MIAMI|BEACH|SOUTH|NORTH|LLC|INC|CORP|GROUP|CO)$/.test(w));
 
 const inPoly = (pt, geom) => {
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
@@ -164,6 +192,7 @@ const NICE_DISTRICT = {
   'Orchad Park': 'Orchard Park',
   'FLAMINGO DRIVE': 'Flamingo Drive',
   'West Ave Neighborhood': 'West Avenue',
+  'La Gorce/Pinetree HOA': 'La Gorce',
   'Biscayne Beach Neighborhood Association': 'Biscayne Beach'
 };
 
@@ -173,7 +202,7 @@ function areaForLat(lat) {
   return 'South Beach';
 }
 
-// 1. Load Miami Beach city limits (so mis-geocoded mainland/Fisher Island points never appear) and neighborhoods.
+// 1. Load Miami Beach city limits, neighborhoods, and official parcel zoning/ZIP index.
 let cityLimitsGeom = null;
 try {
   const limitsFc = await fetchJson(CITY_LIMITS_URL);
@@ -200,6 +229,23 @@ function neighborhoodFor(lng, lat) {
   return areaForLat(lat);
 }
 
+// Build fast street+number -> { zoning, zip } lookup from data/addresses.json
+const addrIndex = new Map();
+try {
+  const addrData = JSON.parse(await readFile(new URL('../data/addresses.json', import.meta.url), 'utf8'));
+  const zList = addrData.zoning || [];
+  const zipList = addrData.zip || [];
+  for (const [street, rows] of Object.entries(addrData.streets || {})) {
+    const sNorm = normStreetBase(street);
+    for (const row of rows) {
+      const num = row[0];
+      const zoning = zList[row[6]] || '';
+      const zip = zipList[row[9]] || '';
+      addrIndex.set(`${num} ${sNorm}`, { zoning, zip });
+    }
+  }
+} catch { /* optional */ }
+
 // 2. Fetch active, non-home Miami Beach storefronts from Miami-Dade Business Tracker.
 const catsSql = Object.keys(CATEGORY_MAP).map(c => `'${c}'`).join(',');
 const where = `MUNICCODE='02' AND ACCSTATUS='Active' AND RCPTSTATUS='Active' AND (BUSFLAG IS NULL OR BUSFLAG NOT LIKE '%Home Business%') AND CATGRYNAME IN (${catsSql})`;
@@ -225,7 +271,7 @@ if (rawCounty.length < 500) {
   throw new Error(`Expected 1,000+ Miami Beach storefronts from Business Tracker, got ${rawCounty.length}.`);
 }
 
-// 3. Cross-check against City of Miami Beach Business Directory API (non-fatal enrichment for DBA & City BTR number).
+// 3. Cross-check against City of Miami Beach Business Directory API (strict address + suite + name match).
 const cityByAddr = new Map();
 let cityMatchedPool = 0;
 try {
@@ -241,16 +287,18 @@ try {
     }
     for (const row of rows) {
       if (!['Active', 'Pending'].includes(row.licenseStatus)) continue;
-      if (CITY_SUBTYPE_SKIP.test(row.primaryBusinessType || '')) continue;
-      const key = normAddr(`${row.addressLine1 || ''} ${row.addressLine2 || ''}`);
+      const bType = cleanText(row.primaryBusinessType || '');
+      const key = normStreetBase(`${row.addressLine1 || ''} ${row.addressLine2 || ''}`);
       if (!key) continue;
       if (!cityByAddr.has(key)) cityByAddr.set(key, []);
       cityByAddr.get(key).push({
         company: cleanText(row.companyName || ''),
         dba: cleanText(row.dba || ''),
         btr: cleanText(row.licenseNumber || ''),
+        suite: extractSuite(row.unitOrSuite ? `STE ${row.unitOrSuite}` : row.fullAddress || ''),
         status: row.licenseStatus,
-        type: cleanText(row.primaryBusinessType || '')
+        type: bType,
+        nonStorefront: CITY_TYPE_EXCLUDE_ENRICH.test(bType)
       });
       cityMatchedPool++;
     }
@@ -259,85 +307,169 @@ try {
   console.warn(`City Business Directory enrichment skipped (${err.message}); continuing with County Business Tracker.`);
 }
 
-function matchCity(addrKey, busName) {
+const usedBtrs = new Set();
+function matchCity(addrKey, suite, busName) {
   const list = cityByAddr.get(addrKey);
   if (!list || !list.length) return null;
   const target = normName(busName);
+  const targetToks = nameTokens(busName);
   if (!target) return null;
-  const targetPrefix = target.slice(0, 8);
-  let best = null;
+
+  let best = null, bestScore = 0;
   for (const row of list) {
+    if (row.btr && usedBtrs.has(row.btr)) continue;
+    if (suite && row.suite && suite !== row.suite) continue; // incompatible suites
     const c = normName(row.company);
     const d = normName(row.dba);
-    if (d && (d === target || d.includes(target) || target.includes(d))) return row;
-    if (c && (c === target || c.includes(target) || target.includes(c))) best = row;
-    else if (targetPrefix.length >= 5 && ((d && d.startsWith(targetPrefix)) || (c && c.startsWith(targetPrefix)))) best ||= row;
+    let score = 0;
+    if (d && d === target) score = 100;
+    else if (c && c === target) score = 95;
+    else if (d && d.length >= 5 && (d.includes(target) || target.includes(d))) score = 85;
+    else if (c && c.length >= 5 && (c.includes(target) || target.includes(c))) score = 75;
+    else if (targetToks.length) {
+      const rowToks = new Set([...nameTokens(row.dba), ...nameTokens(row.company)]);
+      const hits = targetToks.filter(t => rowToks.has(t)).length;
+      if (hits >= 2 || (targetToks.length === 1 && hits === 1 && targetToks[0].length >= 5)) {
+        score = 50 + hits * 10;
+      }
+    }
+    if (score > 0 && suite && row.suite && suite === row.suite) score += 10;
+    if (score > 0 && !row.nonStorefront) score += 5;
+    if (score > bestScore) { bestScore = score; best = row; }
   }
-  return best;
+  return bestScore >= 60 ? best : null;
 }
 
-// 4. Clean, enrich, deduplicate, and tag neighborhoods.
+// 4. Clean, filter non-storefronts/residential records, enrich, and deduplicate.
 const nowMs = Date.now();
 const todayIso = new Date(nowMs).toISOString().slice(0, 10);
 const yearMs = 365.25 * 86400 * 1000;
 const minValidDate = Date.UTC(1950, 0, 1);
 
 const dedup = new Map();
-let cityEnriched = 0;
+const byAccount = new Map();
+let excludedResidential = 0, excludedNonStorefront = 0, cityEnriched = 0;
+
 for (const a of rawCounty) {
   const lat = Number(a.LAT), lon = Number(a.LON);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
   if (!inMiamiBeach(lon, lat)) continue;
+
   const cat = CATEGORY_MAP[a.CATGRYNAME];
   if (!cat) continue;
+
   const rawName = cleanText(a.BUSNAME || '');
+  const rawAddr = cleanText([a.BUSADDR, a.BUSADDR2].filter(Boolean).join(' '));
   const address = formatAddress(a.BUSADDR, a.BUSADDR2);
   if (!rawName || !address) continue;
 
-  const addrKey = normAddr(a.BUSADDR);
-  const cityHit = matchCity(addrKey, rawName);
-  if (cityHit) cityEnriched++;
+  // Exclude unincorporated Fisher Island (33109) even if its shoreline polygon touches Miami Beach
+  const rawZip = cleanText(a.ZIPCODE || '').slice(0, 5);
+  if (rawZip === '33109' || /FISHER ISLAND/i.test(rawAddr)) { excludedNonStorefront++; continue; }
 
-  const displayName = smartTitle((cityHit?.dba && cityHit.dba.length >= 2) ? cityHit.dba : rawName) || smartTitle(rawName);
-  if (!displayName) continue;
-
-  const dedupKey = `${normName(displayName)}|${addrKey}`;
-  const startMs = Number(a.BUSSDATE);
-  const validStart = Number.isFinite(startMs) && startMs >= minValidDate && startMs <= nowMs + 86400 * 1000 * 60;
-  const since = validStart ? new Date(startMs).toISOString().slice(0, 10) : null;
-
-  const prev = dedup.get(dedupKey);
-  if (prev) {
-    if (since && (!prev.since || since < prev.since)) prev.since = since;
-    if (!prev.btr && cityHit?.btr) prev.btr = cityHit.btr;
+  // Exclude condo associations, HOAs, shell BTRs, and generic junk names
+  if (NON_STOREFRONT_NAME.test(rawName) || JUNK_NAME.test(rawName)) { excludedNonStorefront++; continue; }
+  if (/^HOTEL$/i.test(cleanText(a.OCCDESC || '')) || (cat === 'food' && HOTEL_ONLY_NAME.test(rawName) && !/RESTAURANT|CAFE|BAR|GRILL|BISTRO|SUSHI|STEAK|BAKERY|DELI|MARKET|COFFEE|GELATO|PIZZA/i.test(rawName))) {
+    excludedNonStorefront++;
     continue;
   }
 
-  const years = since ? Math.max(0, Math.floor((nowMs - Date.parse(since + 'T12:00:00Z')) / yearMs)) : null;
-  const isNew = Boolean(since && (nowMs - Date.parse(since + 'T12:00:00Z')) <= yearMs);
-  const isStaple = Boolean(years !== null && years >= 10);
+  // Parcel zoning & residential unit eligibility check using official City data/addresses.json
+  const addrKey = normStreetBase(a.BUSADDR);
+  const parcel = addrIndex.get(addrKey);
+  const zoning = parcel?.zoning || '';
+  if (SINGLE_FAMILY_ZONING.has(zoning)) { excludedResidential++; continue; }
 
-  dedup.set(dedupKey, {
-    id: `BIZ-${a.ACCOUNTNO || a.OBJECTID}`,
+  const hasApt = /\b(APT|APARTMENT)\b/i.test(rawAddr);
+  const aptNum = (rawAddr.match(/\b(?:APT|APARTMENT)\s*#?\s*([A-Z0-9-]+)/i) || [])[1] || '';
+  if (hasApt && (RESIDENTIAL_ZONING.has(zoning) || /^\d{3,}$/.test(aptNum) || cat === 'service' || !zoning)) {
+    excludedResidential++;
+    continue;
+  }
+
+  const startMs = Number(a.BUSSDATE);
+  const validStart = Number.isFinite(startMs) && startMs >= minValidDate && startMs <= nowMs + 86400 * 1000 * 90;
+  const since = validStart ? new Date(startMs).toISOString().slice(0, 10) : null;
+  const zip = (parcel?.zip && VALID_MB_ZIPS.has(parcel.zip)) ? parcel.zip : (VALID_MB_ZIPS.has(rawZip) ? rawZip : null);
+
+  // If this County business account already has an entry, merge earliest start date and continue without minting a duplicate.
+  const acctId = a.ACCOUNTNO ? `BIZ-${a.ACCOUNTNO}` : `BIZ-${a.OBJECTID}`;
+  const existingAcct = byAccount.get(acctId);
+  if (existingAcct) {
+    if (since && (!existingAcct.since || since < existingAcct.since)) existingAcct.since = since;
+    if (!existingAcct.zip && zip) existingAcct.zip = zip;
+    continue;
+  }
+
+  const suite = extractSuite(rawAddr);
+  const cityHit = matchCity(addrKey, suite, rawName);
+  // If the matched City BTR explicitly says Condo/Hotel Smoke Detector/Office, reject non-storefront condos/hotels
+  if (cityHit?.nonStorefront) {
+    if (/CONDO \(NO STATE LICENSE|SHORT[- ]TERM RENTAL|APARTMENT|ROOMING/i.test(cityHit.type)) {
+      excludedNonStorefront++;
+      continue;
+    }
+    if (/HOTELS \(SMOKE DETECTOR\)/i.test(cityHit.type) && !/RESTAURANT|CAFE|BAR|GRILL|BISTRO|SUSHI|STEAK|BAKERY|DELI|MARKET|COFFEE|GELATO|PIZZA|SPA|SALON|GYM|FITNESS/i.test(rawName)) {
+      excludedNonStorefront++;
+      continue;
+    }
+  }
+
+  const validCity = cityHit && !cityHit.nonStorefront ? cityHit : null;
+  const preferredName = (validCity?.dba && validCity.dba.length >= 2 && !JUNK_NAME.test(validCity.dba)) ? validCity.dba : rawName;
+  const displayName = smartTitle(preferredName) || smartTitle(rawName);
+  if (!displayName || JUNK_NAME.test(displayName) || NON_STOREFRONT_NAME.test(displayName)) { excludedNonStorefront++; continue; }
+
+  const dedupKey = `${normName(displayName)}|${addrKey}`;
+  const prev = dedup.get(dedupKey);
+  if (prev) {
+    if (since && (!prev.since || since < prev.since)) prev.since = since;
+    if (!prev.btr && validCity?.btr) { prev.btr = validCity.btr; usedBtrs.add(validCity.btr); cityEnriched++; }
+    if (!prev.zip && zip) prev.zip = zip;
+    byAccount.set(acctId, prev);
+    continue;
+  }
+
+  if (validCity?.btr) {
+    usedBtrs.add(validCity.btr);
+    cityEnriched++;
+  }
+
+  const rec = {
+    id: acctId,
     name: displayName,
     address,
-    zip: cleanText(a.ZIPCODE || '').slice(0, 5) || null,
+    zip,
     category: cat,
-    subtype: formatSubtype(a.OCCDESC, a.CATGRYNAME, cityHit?.type),
+    subtype: classifySubtype(a.OCCDESC, cat, validCity?.type || '', displayName),
     neighborhood: neighborhoodFor(lon, lat),
     area: areaForLat(lat),
     since,
-    years,
-    isNew,
-    isStaple,
-    btr: cityHit?.btr || null,
+    btr: validCity?.btr || null,
     receipt: cleanText(a.RECEIPTNO || '') || null,
     center: [+lon.toFixed(6), +lat.toFixed(6)],
     featured: false
-  });
+  };
+  dedup.set(dedupKey, rec);
+  byAccount.set(acctId, rec);
 }
 
-// 5. Merge optional curated spotlights from data/featured-businesses.json.
+// 5. Recompute longevity fields ONCE after deduplication so years / isNew / isStaple are 100% consistent with `since`.
+for (const b of dedup.values()) {
+  if (b.since && b.since <= todayIso) {
+    const ageMs = nowMs - Date.parse(b.since + 'T12:00:00Z');
+    b.years = Math.max(0, Math.floor(ageMs / yearMs));
+    b.isNew = ageMs >= 0 && ageMs <= yearMs;
+    b.isStaple = b.years >= 10;
+  } else {
+    // Future effective dates are never listed as "Opened in past year"
+    b.years = null;
+    b.isNew = false;
+    b.isStaple = false;
+  }
+}
+
+// 6. Merge optional curated spotlights from data/featured-businesses.json.
 let featuredConfig = { items: [] };
 try {
   featuredConfig = JSON.parse(await readFile(new URL('../data/featured-businesses.json', import.meta.url), 'utf8'));
@@ -346,8 +478,8 @@ try {
 let featuredCount = 0;
 for (const item of featuredConfig.items || []) {
   if (!item.name || !item.address) continue;
-  const key = `${normName(item.name)}|${normAddr(item.address)}`;
-  const existing = dedup.get(key) || [...dedup.values()].find(b => normAddr(b.address) === normAddr(item.address) && normName(b.name).includes(normName(item.name).slice(0, 6)));
+  const key = `${normName(item.name)}|${normStreetBase(item.address)}`;
+  const existing = dedup.get(key) || [...dedup.values()].find(b => normStreetBase(b.address) === normStreetBase(item.address) && normName(b.name).includes(normName(item.name).slice(0, 6)));
   if (existing) {
     existing.featured = true;
     if (item.name) existing.name = item.name;
@@ -362,19 +494,21 @@ for (const item of featuredConfig.items || []) {
     featuredCount++;
   } else if (Number.isFinite(item.lng) && Number.isFinite(item.lat)) {
     const since = item.since || null;
-    const years = since ? Math.max(0, Math.floor((nowMs - Date.parse(since + 'T12:00:00Z')) / yearMs)) : null;
+    const validPast = since && since <= todayIso;
+    const ageMs = validPast ? nowMs - Date.parse(since + 'T12:00:00Z') : null;
+    const years = validPast ? Math.max(0, Math.floor(ageMs / yearMs)) : null;
     dedup.set(key, {
       id: item.id || `BIZ-F-${featuredCount + 1}`,
       name: item.name,
       address: item.address,
       zip: item.zip || null,
       category: item.category || 'food',
-      subtype: item.subtype || 'Local business',
+      subtype: item.subtype || 'restaurant',
       neighborhood: item.neighborhood || neighborhoodFor(item.lng, item.lat),
       area: item.area || areaForLat(item.lat),
       since,
       years,
-      isNew: Boolean(since && (nowMs - Date.parse(since + 'T12:00:00Z')) <= yearMs),
+      isNew: Boolean(validPast && ageMs <= yearMs),
       isStaple: Boolean(years !== null && years >= 10),
       btr: item.btr || null,
       receipt: null,
@@ -393,7 +527,7 @@ for (const item of featuredConfig.items || []) {
 const businesses = [...dedup.values()].sort((a, b) =>
   Number(b.featured) - Number(a.featured)
   || Number(b.isNew) - Number(a.isNew)
-  || (b.since || '').localeCompare(a.since || '')
+  || (b.since && b.since <= todayIso ? b.since : '').localeCompare(a.since && a.since <= todayIso ? a.since : '')
   || a.name.localeCompare(b.name)
 );
 
@@ -403,18 +537,17 @@ const counts = {
   newOpenings: businesses.filter(b => b.isNew).length,
   staples: businesses.filter(b => b.isStaple).length,
   featured: featuredCount,
-  cityEnriched,
+  cityEnriched: businesses.filter(b => b.btr).length,
   byCategory
 };
 
-// Keep JSON compact: omit null/false optional properties.
 const compact = businesses.map(b => Object.fromEntries(Object.entries(b).filter(([, v]) => v !== null && v !== false && v !== '')));
 
 await writeSnapshot('data/businesses.json', {
   generatedAt: isoNow(),
   asOf: todayIso,
   source: {
-    label: 'Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses excluded) and City of Miami Beach Business Directory',
+    label: 'Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory',
     urls: [
       'https://gisweb.miamidade.gov/businesstracker/',
       'https://apps.miamibeachfl.gov/businessdirectory/'
@@ -424,5 +557,5 @@ await writeSnapshot('data/businesses.json', {
   businesses: compact
 });
 
-console.log(`Businesses: ${counts.total} storefronts (${counts.newOpenings} opened in past year, ${counts.staples} open 10+ yrs, ${counts.cityEnriched} matched to City BTRs from ${cityMatchedPool} City records, ${counts.featured} featured).`);
+console.log(`Businesses: ${counts.total} storefronts (${counts.newOpenings} licensed in past 12 mo, ${counts.staples} open 10+ yrs, ${counts.cityEnriched} matched to unique City BTRs from ${cityMatchedPool} City records, ${excludedResidential} residential excluded, ${excludedNonStorefront} non-storefront excluded, ${counts.featured} featured).`);
 console.log('By category:', byCategory);

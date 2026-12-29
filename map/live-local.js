@@ -21,7 +21,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // The photorealistic engine (and its 4 MB Cesium download) starts loading now, in parallel with the map data.
 const KEY = document.querySelector('meta[name="google-maps-key"]')?.content;
 const photoModule = KEY && new URLSearchParams(location.search).get('engine') !== 'flat'
-  ? import('./engine-photo.js?v=13').then(m => { m.preload(KEY).catch(() => {}); return m; })
+  ? import('./engine-photo.js?v=14').then(m => { m.preload(KEY).catch(() => {}); return m; })
   : null;
 photoModule?.catch(() => {});
 
@@ -114,29 +114,97 @@ function floodFacts(a) {
   return [[L('FEMA flood zone', 'Zona de inundación FEMA'), zoneText, true], spot ? [L('Tidal flooding', 'Inundación por marea'), spot, true] : null].filter(Boolean);
 }
 
-// Local business categories (EN / ES + compact chip labels)
+// Local business categories, controlled bilingual subtypes, and island areas
 const BIZ_CATS = {
   food: ['Food & drink', 'Comida y bebida', 'Food', 'Comida'],
   retail: ['Retail & shops', 'Tiendas y comercio', 'Retail', 'Tiendas'],
-  care: ['Barbers & wellness', 'Barberías y bienestar', 'Salons', 'Salones'],
+  care: ['Salons & wellness', 'Salones y bienestar', 'Salons', 'Salones'],
   culture: ['Arts & nightlife', 'Arte y vida nocturna', 'Culture', 'Arte'],
   service: ['Local services', 'Servicios locales', 'Services', 'Servicios']
 };
-const BIZ_MAIL = (name = '') => `mailto:david@miamibeachfl.gov?subject=${encodeURIComponent(name ? `Miami Beach Local Business Map: ${name}` : 'Miami Beach Local Business Map')}`;
+const BIZ_SUBTYPES = {
+  restaurant: ['Restaurant', 'Restaurante', 'dining eat comida'],
+  cafe: ['Cafe & coffee', 'Cafetería y café', 'coffee espresso tea bakery'],
+  bakery: ['Bakery', 'Panadería y pastelería', 'pastry bread donuts bagels'],
+  bar: ['Bar & lounge', 'Bar y lounge', 'drinks cocktails pub tavern'],
+  pizza: ['Pizzeria', 'Pizzería', 'pizza'],
+  ice_cream: ['Ice cream & gelato', 'Heladería y gelato', 'dessert sweets helado'],
+  food_truck: ['Food truck & cart', 'Carrito de comida', 'mobile food'],
+  grocery: ['Market & grocery', 'Mercado y supermercado', 'deli convenience food'],
+  pharmacy: ['Pharmacy', 'Farmacia', 'drugstore medicine'],
+  liquor: ['Wine & spirits', 'Licorería y vinos', 'liquor store'],
+  clothing: ['Clothing & boutique', 'Ropa y boutique', 'apparel fashion shoes tienda'],
+  jewelry: ['Jewelry & watches', 'Joyería y relojes', 'jeweler'],
+  florist: ['Florist', 'Florería', 'flowers'],
+  specialty_retail: ['Specialty shop', 'Tienda especializada', 'dispensary smoke cigar'],
+  retail: ['Retail shop', 'Tienda', 'store shopping comercio'],
+  barber: ['Barber shop', 'Barbería', 'barbershop haircut shave peluqueria'],
+  salon: ['Hair & beauty salon', 'Salón de belleza', 'haircut nails manicure lash peluqueria'],
+  spa: ['Spa & massage', 'Spa y masajes', 'facial wellness'],
+  fitness: ['Fitness & gym', 'Gimnasio y fitness', 'pilates yoga workout'],
+  tattoo: ['Tattoo studio', 'Estudio de tatuajes', 'piercing'],
+  theater: ['Theater & cinema', 'Teatro y cine', 'movie'],
+  arts: ['Arts & gallery', 'Arte y galería', 'museum'],
+  nightlife: ['Music & nightlife', 'Música y vida nocturna', 'club lounge'],
+  entertainment: ['Entertainment', 'Entretenimiento', 'fun venue'],
+  cleaners: ['Cleaners & tailoring', 'Lavandería y sastrería', 'dry clean alterations'],
+  childcare: ['Child care', 'Guardería infantil', 'daycare preschool'],
+  vet: ['Veterinary clinic', 'Clínica veterinaria', 'pet animal'],
+  auto: ['Auto service', 'Servicio automotriz', 'car mechanic repair'],
+  locksmith: ['Locksmith', 'Cerrajería', 'keys'],
+  therapy: ['Physical therapy', 'Fisioterapia', 'rehab chiropractic'],
+  service: ['Local service', 'Servicio local', 'services']
+};
+const BIZ_AREAS = {
+  north: ['North', 'Norte'],
+  mid: ['Mid-Beach', 'Mid-Beach'],
+  south: ['South', 'Sur']
+};
+const bizAreaKey = area => (area === 'North Beach' ? 'north' : area === 'Mid-Beach' ? 'mid' : 'south');
+const bizSubLabel = a => {
+  const row = Object.hasOwn(BIZ_SUBTYPES, a.subtype) ? BIZ_SUBTYPES[a.subtype] : null;
+  return row ? L(row[0], row[1]) : (a.subtype || L('Local business', 'Negocio local'));
+};
+const BIZ_MAIL = (name = '') => {
+  const subj = es()
+    ? (name ? `Mapa de negocios locales de Miami Beach: ${name}` : 'Mapa de negocios locales de Miami Beach')
+    : (name ? `Miami Beach Local Business Map: ${name}` : 'Miami Beach Local Business Map');
+  return `mailto:david@miamibeachfl.gov?subject=${encodeURIComponent(subj)}`;
+};
 
-// Filters: all | ll (Live Local) | dev (other development) | review (anything under review)
-// A filter state is { layers: ['ll', 'dev', 'city'], review: bool, bizFilter: 'all'|'featured'|'new'|'staple', bizCat: 'all'|... }.
-// Search: f.q is the folded search text; a place matches when its text contains it as a phrase.
+// Filters & resident-friendly search (order-independent tokens, normalized street types, accents, apostrophes & synonyms)
 const SEARCH = new Map();
-const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9#&/-]+/g, ' ').trim();
-const searchText = a => fold([a.location, a.number, a.id, a.owner, a.applicant, a.formerly, a.summary, a.uses, a.planner, a.address, a.permit, a.kind && KIND[a.kind]?.[0], a.type, a.department, a.neighborhood, a.area, a.subtype, a.btr, a.note, a.category && BIZ_CATS[a.category]?.[0], a.category && BIZ_CATS[a.category]?.[1], a.description, a.limits,
-  ...(a.sites || []).flatMap(x => [x.owner, x.address]), ...(a.cases || []).map(c => c.number)].filter(Boolean).join(' '));
-const found = (id, f) => !f.q || (SEARCH.get(id) || '').includes(f.q);
+const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/['’`]/g, '')
+  .replace(/&/g, ' and ')
+  .replace(/\bmid[- ]beach\b/g, 'midbeach')
+  .replace(/\bsunset harbou?r\b/g, 'sunsetharbour')
+  .replace(/\bavenue\b/g, 'ave').replace(/\bstreet\b/g, 'st').replace(/\broad\b/g, 'rd')
+  .replace(/\bdrive\b/g, 'dr').replace(/\bboulevard\b/g, 'blvd').replace(/\bterrace\b/g, 'ter')
+  .replace(/\bplace\b/g, 'pl').replace(/\bcourt\b/g, 'ct').replace(/\blane\b/g, 'ln')
+  .replace(/\bnorth\b/g, 'n').replace(/\bsouth\b/g, 's').replace(/\beast\b/g, 'e').replace(/\bwest\b/g, 'w')
+  .replace(/[^a-z0-9#/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const searchText = a => {
+  const sub = a.layer === 'biz' && Object.hasOwn(BIZ_SUBTYPES, a.subtype) ? BIZ_SUBTYPES[a.subtype] : null;
+  const cat = a.layer === 'biz' && Object.hasOwn(BIZ_CATS, a.category) ? [BIZ_CATS[a.category][2], BIZ_CATS[a.category][3]] : [];
+  return fold([
+    a.location, a.number, a.layer === 'biz' ? '' : a.id, a.owner, a.applicant, a.formerly, a.summary, a.uses, a.planner, a.address, a.permit,
+    a.kind && KIND[a.kind]?.[0], a.type, a.department, a.neighborhood, a.area, a.btr, a.note, a.noteEs,
+    ...(sub ? sub : [a.subtype]), ...cat, a.description, a.limits,
+    ...(a.sites || []).flatMap(x => [x.owner, x.address]), ...(a.cases || []).map(c => c.number)
+  ].filter(Boolean).join(' '));
+};
+const found = (id, f) => {
+  if (!f.tokens?.length) return true;
+  const hay = SEARCH.get(id) || '';
+  return f.tokens.every(t => hay.includes(t));
+};
 const matchesBiz = (a, f) => {
   if (f.bizFilter === 'featured' && !a.featured) return false;
   if (f.bizFilter === 'new' && !a.isNew) return false;
   if (f.bizFilter === 'staple' && !a.isStaple) return false;
   if (f.bizCat && f.bizCat !== 'all' && a.category !== f.bizCat) return false;
+  if (f.bizArea && f.bizArea !== 'all' && bizAreaKey(a.area) !== f.bizArea) return false;
   return true;
 };
 const matches = (a, f) => f.layers.includes(a.layer)
@@ -144,7 +212,7 @@ const matches = (a, f) => f.layers.includes(a.layer)
   && (a.layer !== 'biz' || matchesBiz(a, f))
   && found(a.id, f);
 const filterExpr = f => ['all', ['in', ['get', 'layer'], ['literal', f.layers]], f.review ? ['!=', ['get', 'stage'], 'approved'] : true,
-  f.q ? ['in', ['get', 'id'], ['literal', [...SEARCH.keys()].filter(id => found(id, f))]] : true];
+  f.tokens?.length ? ['in', ['get', 'id'], ['literal', [...SEARCH.keys()].filter(id => found(id, f))]] : true];
 
 // City capital projects (Public Works and others), from the City's project map.
 const PHASE = { plan: ['Planning', 'Planificación'], design: ['Design', 'Diseño'], build: ['Construction', 'Construcción'] };
@@ -192,34 +260,36 @@ function bizCard(a) {
     : a.isNew ? esc(L('New', 'Nuevo'))
     : a.years >= 10 ? `<span class="staple">${a.years}<small>${L('yrs', 'años')}</small></span>`
     : a.since ? esc(a.since.slice(0, 4))
-    : esc(L(...(BIZ_CATS[a.category] || ['Local', 'Local'])).split(' ')[0]);
+    : esc(L(...(Object.hasOwn(BIZ_CATS, a.category) ? [BIZ_CATS[a.category][2], BIZ_CATS[a.category][3]] : ['Local', 'Local'])));
   const cls = a.years >= 10 && !a.featured && !a.isNew ? 'ht staple' : 'ht na';
-  const meta = [a.neighborhood || a.area, a.address, a.subtype].filter(Boolean).join(' · ');
+  const meta = [a.neighborhood || a.area, a.address, bizSubLabel(a)].filter(Boolean).join(' · ');
   return `<li><button type="button" class="card" data-id="${esc(a.id)}" data-stage="${esc(a.stage)}" data-layer="biz"><span class="bar" aria-hidden="true"></span><span class="addr">${esc(a.name)}</span><span class="${cls}">${right}</span><span class="meta">${esc(meta)}</span></button></li>`;
 }
-function bizDetailHtml(a) {
-  const catLabel = L(...(BIZ_CATS[a.category] || ['Local business', 'Negocio local']));
-  const statusTag = a.featured ? L('Local spotlight', 'Destacado local')
-    : a.isNew ? L('Opened in past year', 'Abrió este último año')
-    : a.isStaple ? L('10+ yr Miami Beach staple', 'Más de 10 años en la playa')
+function bizDetailHtml(a, coloc = []) {
+  const catRow = Object.hasOwn(BIZ_CATS, a.category) ? BIZ_CATS[a.category] : ['Local business', 'Negocio local'];
+  const catLabel = L(catRow[0], catRow[1]);
+  const subLabel = bizSubLabel(a);
+  const statusTag = a.featured ? L('Spotlight', 'Destacado')
+    : a.isNew ? L('Last 12 months', 'Últimos 12 meses')
+    : a.isStaple ? L('10+ yr staple', '10+ años en MB')
     : L('Local business', 'Negocio local');
   const hero = a.featured && (a.badge || a.since)
     ? `<p class="hero-num biz featured"><b>★</b><span>${esc(a.badge || (a.since ? L(`Featured local · Licensed since ${date(a.since)}`, `Destacado local · Con licencia desde ${date(a.since)}`) : L('Featured Miami Beach local business', 'Negocio local destacado de Miami Beach')))}</span></p>`
     : a.isNew && a.since
-    ? `<p class="hero-num biz new"><b>${esc(L('NEW', 'NUEVO'))}</b><span>${esc(L(`Opened ${date(a.since)} · Licensed Miami Beach storefront`, `Abrió el ${date(a.since)} · Local con licencia en Miami Beach`))}</span></p>`
+    ? `<p class="hero-num biz new"><b>${esc(L('NEW', 'NUEVO'))}</b><span>${esc(L(`Licensed since ${date(a.since)} · Active Miami Beach storefront`, `Con licencia desde ${date(a.since)} · Local activo en Miami Beach`))}</span></p>`
     : a.years >= 10 && a.since
-    ? `<p class="hero-num biz"><b>${a.years}</b><span>${esc(L(`years in Miami Beach · Licensed since ${date(a.since)}`, `años en Miami Beach · Con licencia desde ${date(a.since)}`))}</span></p>`
+    ? `<p class="hero-num biz"><b>${a.years}</b><span>${esc(L(`years on record · Licensed since ${date(a.since)}`, `años en registro · Con licencia desde ${date(a.since)}`))}</span></p>`
     : '';
   const note = es() ? (a.noteEs || a.note) : a.note;
   const fullAddr = [a.address, a.zip ? `Miami Beach, FL ${a.zip}` : 'Miami Beach, FL'].filter(Boolean).join(', ');
   const facts = [
     [L('Address', 'Dirección'), fullAddr, true],
-    [L('Category', 'Categoría'), a.subtype && a.subtype.toLowerCase() !== catLabel.toLowerCase() ? `${catLabel} · ${a.subtype}` : catLabel, true],
+    [L('Category', 'Categoría'), subLabel.toLowerCase() !== catLabel.toLowerCase() ? `${catLabel} · ${subLabel}` : catLabel, true],
     [L('Neighborhood', 'Vecindario'), a.neighborhood && a.area && a.neighborhood !== a.area ? `${a.neighborhood} · ${a.area}` : (a.neighborhood || a.area)],
-    a.since ? [L('Licensed since', 'Con licencia desde'), date(a.since)] : null,
+    a.since ? [L('First licensed', 'Primera licencia'), date(a.since)] : null,
+    ...floodFacts(a),
     a.btr ? [L('City license (BTR)', 'Licencia municipal (BTR)'), a.btr] : null,
-    a.receipt ? [L('County receipt', 'Recibo del Condado'), a.receipt] : null,
-    ...floodFacts(a)
+    a.receipt ? [L('County receipt', 'Recibo del Condado'), a.receipt] : null
   ].filter(f => f && f[1]);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.name} ${a.address} Miami Beach FL`)}`;
   const links = [
@@ -229,14 +299,17 @@ function bizDetailHtml(a) {
     `<a class="ghost" href="https://apps.miamibeachfl.gov/businessdirectory/" target="_blank" rel="noopener">${L('City Business Directory', 'Directorio de Negocios de la Ciudad')}</a>`,
     `<a class="ghost" href="${esc(BIZ_MAIL(a.name))}">${L('Update or feature this business', 'Actualizar o destacar este negocio')}</a>`
   ].filter(Boolean).join('');
+  const others = coloc.filter(o => o.id !== a.id);
+  const colocHtml = others.length ? `<section class="coloc"><h3>${esc(L(`Also at this address (${others.length})`, `También en esta dirección (${others.length})`))}</h3><ul class="coloc-list">${others.slice(0, 12).map(o => `<li><button type="button" data-pick-id="${esc(o.id)}"><span>${esc(o.name)}</span><small>${esc(bizSubLabel(o))}</small></button></li>`).join('')}</ul></section>` : '';
   return `<span class="status biz ${esc(a.stage)}">${esc(statusTag)} · ${esc(catLabel)}</span>
     <h2 id="detail-title">${esc(a.name)}</h2>
-    <p class="case">${esc([a.neighborhood || a.area, a.subtype].filter(Boolean).join(' · '))}</p>
+    <p class="case">${esc([a.neighborhood || a.area, subLabel].filter(Boolean).join(' · '))}</p>
     ${hero}
     ${note ? `<p class="biz-note">${esc(note)}</p>` : ''}
     ${factsHtml(facts)}
     <div class="links">${links}</div>
-    <p class="fine">${L('Source: Miami-Dade County Business Tracker and City of Miami Beach Business Directory. Active public storefronts only; home businesses and personal contact details are excluded.', 'Fuente: Business Tracker del Condado Miami-Dade y Directorio de Negocios de la Ciudad de Miami Beach. Solo locales comerciales activos; se excluyen negocios en casa y datos personales de contacto.')}</p>`;
+    ${colocHtml}
+    <p class="fine">${L('Source: Miami-Dade County Business Tracker and City of Miami Beach Business Directory. Active public storefronts only; home businesses, residential units and personal contact details are excluded. License records do not guarantee current hours.', 'Fuente: Business Tracker del Condado Miami-Dade y Directorio de Negocios de la Ciudad de Miami Beach. Solo locales comerciales activos; se excluyen negocios en casa, unidades residenciales y datos personales. Los registros de licencia no garantizan horarios actuales.')}</p>`;
 }
 const factsHtml = facts => `<dl class="facts">${facts.filter(f => f && f[1]).map(([k, v, wide]) => `<div class="${wide ? 'wide' : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 function roadDetailHtml(a) {
@@ -312,8 +385,8 @@ function devDetailHtml(a) {
     <p class="fine">${L('Cases and descriptions: City of Miami Beach Civic Access. Owner: City parcel map.', 'Casos y descripciones: Civic Access de la Ciudad de Miami Beach. Propietario: mapa de parcelas de la Ciudad.')}</p>`;
 }
 
-function detailHtml(a) {
-  if (a.layer === 'biz') return bizDetailHtml(a);
+function detailHtml(a, coloc = []) {
+  if (a.layer === 'biz') return bizDetailHtml(a, coloc);
   if (a.layer === 'road') return roadDetailHtml(a);
   if (a.layer === 'park') return parkDetailHtml(a);
   if (a.layer === 'str') return strDetailHtml(a);
@@ -442,9 +515,9 @@ async function flatEngine({ data, apps, byId, cb }) {
   const bizAll = apps.filter(a => a.layer === 'biz');
   map.addSource('biz', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
   map.addLayer({ id: 'biz-clusters', type: 'circle', source: 'biz', filter: ['has', 'point_count'], layout: { visibility: 'none' }, paint: {
-    'circle-color': ['step', ['get', 'point_count'], '#f5b963', 20, '#ef9648', 75, '#ff6a45'],
+    'circle-color': ['step', ['get', 'point_count'], '#f5b963', 20, '#e89c3d', 75, '#d97c24'],
     'circle-radius': ['step', ['get', 'point_count'], 16, 20, 21, 75, 26],
-    'circle-opacity': .88,
+    'circle-opacity': .9,
     'circle-stroke-width': 2,
     'circle-stroke-color': '#071a22'
   } });
@@ -485,14 +558,23 @@ async function flatEngine({ data, apps, byId, cb }) {
     ? { ...(map.cameraForBounds(bounds, { padding: phonePad() }) || { center: bounds.getCenter(), zoom: 10.45 }), padding: { top: 0, bottom: 0, left: 0, right: 0 }, bearing: 0, pitch: 0 }
     : { center: [-80.1335, 25.8135], zoom: 12.55, padding: { top: 60, bottom: 20, left: document.querySelector('.panel').offsetWidth + 40, right: 20 }, bearing: -20, pitch: 52 };
 
-  // Pulse the under-review footprints
-  if (!reduced) {
-    (function pulse(now) {
-      const p = (Math.sin(now / 520) + 1) / 2;
-      map.setPaintProperty('ll-glow', 'line-opacity', ['case', ['==', ['get', 'layer'], 'dev'], .35, ['match', ['get', 'stage'], 'approved', .5, .25 + p * .55]]);
-      map.setPaintProperty('ll-glow', 'line-width', ['case', ['==', ['get', 'layer'], 'dev'], 6, ['match', ['get', 'stage'], 'approved', 10, 6 + p * 10]]);
-      requestAnimationFrame(pulse);
-    })(0);
+  // Pulse the under-review footprints only while Live Local / Development is visible (avoids 60fps idle renders on other views).
+  let pulseOn = false, pulseRaf = 0;
+  function setPulse(on) {
+    if (reduced || on === pulseOn) return;
+    pulseOn = on;
+    if (on) {
+      const tick = now => {
+        if (!pulseOn) return;
+        const p = (Math.sin(now / 520) + 1) / 2;
+        map.setPaintProperty('ll-glow', 'line-opacity', ['case', ['==', ['get', 'layer'], 'dev'], .35, ['match', ['get', 'stage'], 'approved', .5, .25 + p * .55]]);
+        map.setPaintProperty('ll-glow', 'line-width', ['case', ['==', ['get', 'layer'], 'dev'], 6, ['match', ['get', 'stage'], 'approved', 10, 6 + p * 10]]);
+        pulseRaf = requestAnimationFrame(tick);
+      };
+      pulseRaf = requestAnimationFrame(tick);
+    } else if (pulseRaf) {
+      cancelAnimationFrame(pulseRaf); pulseRaf = 0;
+    }
   }
 
   // Hover tooltip on footprints & business points
@@ -560,6 +642,7 @@ async function flatEngine({ data, apps, byId, cb }) {
       const expr = filterExpr(f);
       for (const id of ['ll-glow', 'll-plate', 'll-line']) map.setFilter(id, expr);
       map.setFilter('ll-tower', ['all', ['==', ['get', 'stage'], 'approved'], ['>', ['get', 'h'], 0], expr]);
+      setPulse(f.layers.includes('ll'));
       const showBiz = f.layers.includes('biz');
       for (const id of BIZ_LAYERS) map.setLayoutProperty(id, 'visibility', showBiz ? 'visible' : 'none');
       if (showBiz) map.getSource('biz').setData(bizGeoJson(bizAll.filter(a => matches(a, f))));
@@ -568,16 +651,19 @@ async function flatEngine({ data, apps, byId, cb }) {
 }
 
 async function main() {
-  const get = (f, fallback) => fetch(`../data/${f}`).then(r => r.json()).catch(() => fallback);
-  const [data, dev, flood, cityRaw, around, strData, bizData] = await Promise.all([
+  const get = (f, fallback) => fetch(`../data/${f}`).then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))).catch(() => fallback);
+  let bizLoadError = false;
+  const loadBiz = () => fetch('../data/businesses.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+  const [data, dev, flood, cityRaw, around, strData, bizDataInit] = await Promise.all([
     get('live-local.json', { applications: [], parcels: { features: [] }, generatedAt: new Date().toISOString() }),
     get('development.json', { projects: [], parcels: { features: [] } }),
     get('flood.json', null),
     get('city-projects.json', { items: [] }),
     get('around.json', null),
     get('str.json', null),
-    get('businesses.json', null)
+    loadBiz().catch(() => { bizLoadError = true; return null; })
   ]);
+  let bizData = bizDataInit;
   const ll = data.applications.map(a => ({ ...a, layer: 'll' }));
   const devApps = dev.projects.map(p => ({ ...p, layer: 'dev', number: p.id }));
   const seenCity = new Set();
@@ -590,6 +676,15 @@ async function main() {
   const parks = (around?.parks.features || []).map((f, i) => ({ ...f.properties, layer: 'park', id: 'PARK-' + i, location: f.properties.name, stage: 'park', sites: [] })).sort((a, b) => (b.acres || 0) - (a.acres || 0));
   const rentals = (strData?.buildings || []).map(b => ({ ...b, layer: 'str', location: b.address, stage: 'str', sites: [] }));
   const businesses = (bizData?.businesses || []).map(b => ({ ...b, layer: 'biz', location: b.name, stage: b.featured ? 'featured' : b.isNew ? 'new' : b.isStaple ? 'staple' : 'open', sites: [] }));
+  // Group co-located storefronts (same coordinates) so clicking a shared pin exposes every business at that address.
+  const bizByCoord = new Map();
+  const coordKey = c => (c ? `${c[0].toFixed(4)},${c[1].toFixed(4)}` : '');
+  for (const b of businesses) {
+    const k = coordKey(b.center);
+    if (!k) continue;
+    if (!bizByCoord.has(k)) bizByCoord.set(k, []);
+    bizByCoord.get(k).push(b);
+  }
   const apps = [...ll, ...devApps, ...city, ...roads, ...parks, ...rentals, ...businesses];
   for (const a of apps) SEARCH.set(a.id, searchText(a));
   // Only the flood view and individual detail panels need spatial lookups.
@@ -626,10 +721,9 @@ async function main() {
     },
     businesses: {
       layers: ['biz'], flood: false,
-      head: () => `<h1>${esc(num(businesses.length) || '0')} ${L('local businesses.', 'negocios locales.')} <span class="accent-gold">${L('On the Beach.', 'En la playa.')}</span></h1>
-        <p class="lead">${L("Active Miami Beach storefronts — restaurants, shops, salons and services. Filter by new openings or longtime staples. Home businesses and owner contact details are left out.", 'Locales activos en Miami Beach: restaurantes, tiendas, salones y servicios. Filtra por aperturas recientes o negocios con más de 10 años. Se excluyen negocios en casa y datos personales.')}</p>
-        <dl class="stats">${stat(L('Storefronts', 'Locales'), num(businesses.length) || 0)}${stat(L('Opened past year', 'Este año'), num(bizNewCount) || 0)}${stat(L('10+ yr staples', '10+ años'), num(bizStapleCount) || 0)}</dl>
-        <div class="biz-cta"><p><strong>${esc(L('Own a local business?', '¿Tienes un negocio local?'))}</strong> ${esc(L('Ask to be spotlighted or update a listing.', 'Pide destacarlo o actualizar tus datos.'))}</p><a href="${esc(BIZ_MAIL())}">${esc(L('Get featured →', 'Destacar →'))}</a></div>`
+      head: () => `<h1>${esc(bizLoadError ? L('Local businesses.', 'Negocios locales.') : `${num(businesses.length) || '0'} ${L('local businesses.', 'negocios locales.')}`)} <span class="accent-gold">${L('In Miami Beach.', 'En Miami Beach.')}</span></h1>
+        <p class="lead">${L("Active Miami Beach storefronts from public license records. Home businesses, residential units and owner contacts are excluded.", 'Locales activos en Miami Beach según licencias públicas. Se excluyen negocios en casa, unidades residenciales y datos personales.')}</p>
+        <dl class="stats">${stat(L('Storefronts', 'Locales'), bizLoadError ? '—' : (num(businesses.length) || 0))}${stat(L('Last 12 mo', 'Últimos 12 m'), bizLoadError ? '—' : (num(bizNewCount) || 0))}${stat(L('10+ yr staples', '10+ años'), bizLoadError ? '—' : (num(bizStapleCount) || 0))}</dl>`
     },
     development: {
       layers: ['ll', 'dev'], flood: false,
@@ -681,41 +775,67 @@ async function main() {
     road: () => `<span><i class="sw road"></i>${L('Closure permits', 'Permisos de cierre')}</span><span><i class="sw trolley"></i>${L('Trolley', 'Trolley')}</span><span><i class="sw bike"></i>${L('Bike lanes', 'Ciclovías')}</span>`,
     park: () => `<span><i class="sw park"></i>${L('Parks', 'Parques')}</span><span><i class="sw beach"></i>${L('Beach', 'Playa')}</span><span><i class="sw trolley"></i>${L('Trolley', 'Trolley')}</span>`,
     str: () => `<span><i class="sw str"></i>${L('Buildings with licensed short-term rentals', 'Edificios con alquileres con licencia')}</span>`,
-    biz: () => `<span><i class="sw biz"></i>${L('Local storefronts', 'Locales comerciales')}</span><span><i class="sw biz-new"></i>${L('Opened past year', 'Abrió este año')}</span>${bizFeaturedCount ? `<span><i class="sw biz-featured"></i>${L('Local spotlight', 'Destacado local')}</span>` : ''}`
+    biz: () => `<span><i class="sw biz"></i>${L('Storefronts', 'Locales')}</span><span><i class="sw biz-new"></i>${L('Last 12 mo', 'Últimos 12 meses')}</span>${bizFeaturedCount ? `<span><i class="sw biz-featured"></i>${L('Spotlight', 'Destacado')}</span>` : ''}`
   };
 
-  const state = { view: 'overview', layers: VIEWS.overview.layers, review: false, flood: false, q: '', query: '', bizFilter: 'all', bizCat: 'all', bizLimit: 80 };
+  const state = { view: 'overview', layers: VIEWS.overview.layers, review: false, flood: false, q: '', tokens: [], query: '', bizFilter: 'all', bizCat: 'all', bizArea: 'all', bizLimit: 80 };
   const params = new URLSearchParams(location.search);
-  if (VIEWS[params.get('view')]) state.view = params.get('view');
-  if (['all', 'featured', 'new', 'staple'].includes(params.get('filter'))) state.bizFilter = params.get('filter');
-  if (BIZ_CATS[params.get('cat')]) state.bizCat = params.get('cat');
+  const pView = params.get('view');
+  if (pView && Object.hasOwn(VIEWS, pView)) state.view = pView;
+  const pFilter = params.get('filter');
+  if (pFilter === 'new' || pFilter === 'staple' || (pFilter === 'featured' && bizFeaturedCount > 0)) state.bizFilter = pFilter;
+  const pCat = params.get('cat');
+  if (pCat && Object.hasOwn(BIZ_CATS, pCat)) state.bizCat = pCat;
+  const pArea = params.get('area');
+  if (pArea && Object.hasOwn(BIZ_AREAS, pArea)) state.bizArea = pArea;
   const searchBox = document.querySelector('[data-search]');
   const bizFilterBar = document.querySelector('[data-biz-filters]');
-  const setQuery = text => { state.query = text; state.q = fold(text); };
+  const setQuery = text => { state.query = text; state.q = fold(text); state.tokens = state.q ? state.q.split(' ') : []; };
   const searchLabel = () => {
     const t = state.view === 'businesses'
       ? L('Search business, street or area', 'Buscar negocio, calle o zona')
       : L('Search address, owner or case number', 'Buscar dirección, propietario o número de caso');
     searchBox.placeholder = t; searchBox.setAttribute('aria-label', t);
+    document.querySelector('[data-filters-group]')?.setAttribute('aria-label', L('Options', 'Opciones'));
   };
   if (params.get('q')) { searchBox.value = params.get('q'); setQuery(params.get('q')); }
 
+  let bizChipsLang = null;
   function renderBizFilters() {
     const show = state.layers.includes('biz');
     bizFilterBar.hidden = !show;
     if (!show) return;
-    const ageChips = [
-      ['all', L('All', 'Todos')],
-      ...(bizFeaturedCount ? [['featured', `<span class="dot biz-featured" aria-hidden="true"></span>${esc(L('Spotlights', 'Destacados'))} (${bizFeaturedCount})`]] : []),
-      ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevos'))} (${bizNewCount})`],
-      ['staple', `<span class="dot biz" aria-hidden="true"></span>${esc(L('10+ yrs', '10+ años'))} (${bizStapleCount})`]
-    ];
-    const catChips = [['all', L('All', 'Todas')], ...Object.entries(BIZ_CATS).map(([k, [en, sp, enShort, spShort]]) => [k, L(enShort || en, spShort || sp)])];
-    bizFilterBar.innerHTML = [
-      ...ageChips.map(([k, label]) => `<button type="button" class="chip${state.bizFilter === k ? ' is-on' : ''}" data-biz-filter="${k}" aria-pressed="${state.bizFilter === k}">${k === 'all' ? esc(label) : label}</button>`),
-      '<span class="biz-sep" aria-hidden="true"></span>',
-      ...catChips.map(([k, label]) => `<button type="button" class="chip${state.bizCat === k ? ' is-on' : ''}" data-biz-cat="${k}" aria-pressed="${state.bizCat === k}">${esc(label)}</button>`)
-    ].join('');
+    const langNow = es() ? 'es' : 'en';
+    // Build chips only on first show or language change; otherwise toggle pressed state in place so keyboard focus stays intact.
+    if (bizChipsLang !== langNow || !bizFilterBar.children.length) {
+      bizChipsLang = langNow;
+      const highlightChips = [
+        ...(bizFeaturedCount ? [['featured', `<span class="dot biz-featured" aria-hidden="true"></span>${esc(L('Spotlights', 'Destacados'))} (${bizFeaturedCount})`]] : []),
+        ['new', `<span class="dot biz-new" aria-hidden="true"></span>${esc(L('New', 'Nuevos'))} (${bizNewCount})`],
+        ['staple', `<span class="dot biz" aria-hidden="true"></span>${esc(L('10+ yrs', '10+ años'))} (${bizStapleCount})`]
+      ];
+      const areaChips = Object.entries(BIZ_AREAS).map(([k, [en, sp]]) => [k, L(en, sp)]);
+      const catChips = [['all', L('All', 'Todos')], ...Object.entries(BIZ_CATS).map(([k, [en, sp, enShort, spShort]]) => [k, L(enShort || en, spShort || sp)])];
+      bizFilterBar.innerHTML = `<div class="biz-row">${
+        highlightChips.map(([k, label]) => `<button type="button" class="chip" data-biz-filter="${k}" aria-pressed="false">${label}</button>`).join('')
+      }${
+        areaChips.map(([k, label]) => `<button type="button" class="chip" data-biz-area="${k}" aria-pressed="false">${esc(label)}</button>`).join('')
+      }</div><div class="biz-row">${
+        catChips.map(([k, label]) => `<button type="button" class="chip" data-biz-cat="${k}" aria-pressed="false">${esc(label)}</button>`).join('')
+      }</div>`;
+    }
+    bizFilterBar.querySelectorAll('[data-biz-filter]').forEach(el => {
+      const on = state.bizFilter === el.dataset.bizFilter;
+      el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', String(on));
+    });
+    bizFilterBar.querySelectorAll('[data-biz-area]').forEach(el => {
+      const on = state.bizArea === el.dataset.bizArea;
+      el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', String(on));
+    });
+    bizFilterBar.querySelectorAll('[data-biz-cat]').forEach(el => {
+      const on = state.bizCat === el.dataset.bizCat;
+      el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', String(on));
+    });
   }
 
   const llOrder = [...ll].sort((a, b) => (a.stage === b.stage ? (b.stories || 0) - (a.stories || 0) || (b.filed || '').localeCompare(a.filed || '') : a.stage === 'approved' ? -1 : 1));
@@ -732,22 +852,27 @@ async function main() {
     if (f.layers.includes('park') && vis(parks).length) parts.push(head('park', L('Parks', 'Parques'), L(`${vis(parks).length} park${vis(parks).length === 1 ? '' : 's'}, largest first`, `${vis(parks).length} parque${vis(parks).length === 1 ? '' : 's'}, de mayor a menor`)), ...vis(parks).map(card));
     if (f.layers.includes('str') && vis(rentals).length) parts.push(head('str', L('Buildings', 'Edificios'), L('Most licensed units first', 'Más unidades con licencia primero')), ...vis(rentals).map(card));
     if (f.layers.includes('biz')) {
-      const bizVis = vis(businesses).sort((a, b) => {
-        if (a.featured !== b.featured) return a.featured ? -1 : 1;
-        if (f.bizFilter === 'staple') return (a.since || '9').localeCompare(b.since || '9') || a.name.localeCompare(b.name);
-        if (f.bizFilter === 'new') return (b.since || '').localeCompare(a.since || '') || a.name.localeCompare(b.name);
-        if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
-        return (b.since || '').localeCompare(a.since || '') || a.name.localeCompare(b.name);
-      });
-      if (bizVis.length) {
-        const n = bizVis.length;
-        const sub = f.bizFilter === 'staple' ? L(`${num(n)} storefront${n === 1 ? '' : 's'} · oldest first`, `${num(n)} local${n === 1 ? '' : 'es'} · más antiguos primero`)
-          : f.bizFilter === 'new' ? L(`${num(n)} opened in the last 12 months`, `${num(n)} ${n === 1 ? 'abrió' : 'abrieron'} en los últimos 12 meses`)
-          : L(`${num(n)} active storefront${n === 1 ? '' : 's'}`, `${num(n)} local${n === 1 ? '' : 'es'} activo${n === 1 ? '' : 's'}`);
-        const shown = bizVis.slice(0, f.bizLimit);
-        parts.push(head('biz', L('Local businesses', 'Negocios locales'), sub), ...shown.map(card));
-        if (bizVis.length > shown.length) {
-          parts.push(`<li class="biz-more"><button type="button" data-biz-more>${esc(L(`Show more (${num(shown.length)} of ${num(bizVis.length)})`, `Mostrar más (${num(shown.length)} de ${num(bizVis.length)})`))}</button></li>`);
+      if (bizLoadError) {
+        parts.push(`<li class="biz-error"><p>${esc(L('Local business records could not load right now. Other map views still work.', 'Los registros de negocios locales no pudieron cargar ahora. Las demás vistas del mapa siguen funcionando.'))}</p><button type="button" class="chip" data-biz-retry>${esc(L('Try again', 'Intentar de nuevo'))}</button></li>`);
+      } else {
+        const bizVis = vis(businesses).sort((a, b) => {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          if (f.bizFilter === 'staple') return (a.since || '9').localeCompare(b.since || '9') || a.name.localeCompare(b.name);
+          if (f.bizFilter === 'new') return (b.since || '').localeCompare(a.since || '') || a.name.localeCompare(b.name);
+          if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+          return (b.since || '').localeCompare(a.since || '') || a.name.localeCompare(b.name);
+        });
+        if (bizVis.length) {
+          const n = bizVis.length;
+          const sub = f.bizFilter === 'staple' ? L(`${num(n)} storefront${n === 1 ? '' : 's'} · oldest first`, `${num(n)} local${n === 1 ? '' : 'es'} · más antiguos primero`)
+            : f.bizFilter === 'new' ? L(`${num(n)} licensed in the last 12 months`, `${num(n)} con licencia en los últimos 12 meses`)
+            : L(`${num(n)} active storefront${n === 1 ? '' : 's'}`, `${num(n)} local${n === 1 ? '' : 'es'} activo${n === 1 ? '' : 's'}`);
+          const shown = bizVis.slice(0, f.bizLimit);
+          parts.push(head('biz', L('Local businesses', 'Negocios locales'), sub), ...shown.map(card));
+          if (bizVis.length > shown.length) {
+            parts.push(`<li class="biz-more"><button type="button" data-biz-more>${esc(L(`Show more (${num(shown.length)} of ${num(bizVis.length)})`, `Mostrar más (${num(shown.length)} de ${num(bizVis.length)})`))}</button></li>`);
+          }
+          parts.push(`<li class="biz-cta"><p><strong>${esc(L('Own a local business?', '¿Tienes un negocio local?'))}</strong> ${esc(L('Ask to be spotlighted or update a listing.', 'Pide destacarlo o actualizar tus datos.'))}</p><a href="${esc(BIZ_MAIL())}">${esc(L('Get featured →', 'Destacar →'))}</a></li>`);
         }
       }
     }
@@ -757,7 +882,28 @@ async function main() {
   }
   const viewHead = document.querySelector('.view-head');
   const legend = document.querySelector('.legend');
+  function renderFooterLang() {
+    const srcEl = document.querySelector('[data-sources-copy]');
+    const wrongEl = document.querySelector('[data-wrong-copy]');
+    if (srcEl) {
+      srcEl.innerHTML = es()
+        ? `<strong>Fuentes.</strong> Todos registros públicos: las listas <a href="https://www.miamibeachfl.gov/city-hall/planning/approved-live-local-act-applications/">aprobadas</a> y <a href="https://www.miamibeachfl.gov/city-hall/planning/live-local-act-applications-under-review/">en revisión</a> de Live Local de la Ciudad de Miami Beach; expedientes desde 2023 en <a href="https://energovcss.miamibeachfl.gov/EnerGovProd/SelfService">Civic Access</a>; proyectos de capital, parcelas, zonas FEMA y mapa de mareas; alturas LiDAR y parques del Condado Miami-Dade; cierres viales, trolley, ciclovías y alquileres a corto plazo por edificio; y el <a href="https://gisweb.miamidade.gov/businesstracker/">Business Tracker del Condado</a> y el <a href="https://apps.miamibeachfl.gov/businessdirectory/">Directorio de Negocios de Miami Beach</a> (solo locales comerciales activos; se excluyen negocios en casa, unidades residenciales y datos personales).`
+        : `<strong>Sources.</strong> All public records: the City of Miami Beach's <a href="https://www.miamibeachfl.gov/city-hall/planning/approved-live-local-act-applications/">approved</a> and <a href="https://www.miamibeachfl.gov/city-hall/planning/live-local-act-applications-under-review/">under review</a> Live Local lists and signed orders; Design Review, Historic Preservation and Planning Board cases filed since 2023 in <a href="https://energovcss.miamibeachfl.gov/EnerGovProd/SelfService">Civic Access</a> (new buildings, major renovations and rezonings; single-family homes left out); the City's capital project map, parcel map, FEMA flood zones and tidal flooding map; Miami-Dade County LiDAR building heights; the City's lane closure, trolley and bike lane maps; Miami-Dade County park and beach boundaries; the City's short-term rental Certificates of Use (counted by building only); and the <a href="https://gisweb.miamidade.gov/businesstracker/">Miami-Dade County Business Tracker</a> and <a href="https://apps.miamibeachfl.gov/businessdirectory/">City of Miami Beach Business Directory</a> (active public storefronts only; home businesses, residential units and personal contact details are excluded).`;
+    }
+    if (wrongEl) {
+      wrongEl.innerHTML = es()
+        ? `¿Ves algo incorrecto? <a href="../about/">Avisa a la oficina de David</a>.`
+        : `See something wrong? <a href="../about/">Tell David's office</a>.`;
+    }
+    const keysEl = document.querySelector('.keys-hint');
+    if (keysEl) {
+      keysEl.innerHTML = es()
+        ? `<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mover · <kbd>Q</kbd><kbd>E</kbd> girar · <kbd>R</kbd><kbd>F</kbd> subir / bajar · <kbd>Shift</kbd> más rápido`
+        : `<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd><kbd>F</kbd> up / down · <kbd>Shift</kbd> faster`;
+    }
+  }
   function renderHead() {
+    app.dataset.view = state.view;
     viewHead.classList.remove('is-in'); void viewHead.offsetWidth;
     viewHead.innerHTML = VIEWS[state.view].head();
     viewHead.classList.add('is-in');
@@ -766,6 +912,7 @@ async function main() {
     if (state.view === 'city' && state.review) document.querySelector('[data-review]').click();
     renderBizFilters();
     searchLabel();
+    renderFooterLang();
     updated();
   }
   const updated = () => {
@@ -779,7 +926,7 @@ async function main() {
       : a.layer === 'road' ? `<div class="tip">${esc(a.location)}<small>${esc(a.kind)}</small></div>`
       : a.layer === 'park' ? `<div class="tip">${esc(a.location)}<small>${esc(L('Park', 'Parque'))}</small></div>`
       : a.layer === 'str' ? `<div class="tip">${esc(a.location)}<small>${esc(L(`${a.licensed} licensed short-term rental units`, `${a.licensed} unidades con licencia`))}</small></div>`
-      : a.layer === 'biz' ? `<div class="tip">${esc(a.name)}<small>${esc([a.neighborhood || a.area, a.isNew ? L('Opened past year', 'Nuevo') : a.years >= 10 ? L(`${a.years} yrs in MB`, `${a.years} años en MB`) : a.subtype].filter(Boolean).join(' · '))}</small></div>`
+      : a.layer === 'biz' ? `<div class="tip">${esc(a.name)}<small>${esc([a.neighborhood || a.area, a.isNew ? L('Last 12 mo', 'Últimos 12 m') : a.years >= 10 ? L(`${a.years} yrs in MB`, `${a.years} años en MB`) : bizSubLabel(a)].filter(Boolean).join(' · '))}</small></div>`
       : `<div class="tip">${esc(title(a.location))}<small>${a.stories ? a.stories + L(' stories · ', ' pisos · ') : ''}${a.stage === 'approved' ? L('Approved', 'Aprobado') : L('Under review', 'En revisión')}${a.layer === 'dev' ? ' · ' + L(...KIND[a.kind]) : ' · Live Local'}</small></div>`,
     L, title, esc, reduced, phone, matches, flood, cover: () => coverPx(),
     overlays: around ? { parks: around.parks, beaches: around.beaches, bikeways: around.bikeways, trolleyRoutes: around.trolleyRoutes, closures: around.closures, str: strData?.parcels } : {} };
@@ -867,8 +1014,13 @@ async function main() {
   if (!engine) { engine = await flatEngine({ data, apps, byId, cb }); document.documentElement.dataset.engine = 'flat'; }
 
   function applyView(id, { push = true } = {}) {
+    if (!Object.hasOwn(VIEWS, id)) return;
     state.view = id;
     state.layers = VIEWS[id].layers;
+    if (active) {
+      const cur = byId.get(active);
+      if (!cur || !matches(cur, state)) close({ flyHome: false });
+    }
     setFlood(VIEWS[id].flood);
     document.querySelectorAll('.view-tab').forEach(t => t.setAttribute('aria-pressed', t.dataset.view === id));
     renderHead(); renderList();
@@ -877,7 +1029,13 @@ async function main() {
     if (push) {
       const u = new URL(location.href);
       id === 'overview' ? u.searchParams.delete('view') : u.searchParams.set('view', id);
-      if (id !== 'businesses') { u.searchParams.delete('filter'); u.searchParams.delete('cat'); }
+      if (id === 'businesses') {
+        state.bizFilter !== 'all' ? u.searchParams.set('filter', state.bizFilter) : u.searchParams.delete('filter');
+        state.bizCat !== 'all' ? u.searchParams.set('cat', state.bizCat) : u.searchParams.delete('cat');
+        state.bizArea !== 'all' ? u.searchParams.set('area', state.bizArea) : u.searchParams.delete('area');
+      } else {
+        u.searchParams.delete('filter'); u.searchParams.delete('cat'); u.searchParams.delete('area');
+      }
       history.replaceState(null, '', u);
     }
   }
@@ -901,11 +1059,19 @@ async function main() {
   }
   function select(id, { fly = true } = {}) {
     const a = byId.get(id); if (!a) return;
-    if (!matches(a, { layers: state.layers, review: false, bizFilter: 'all', bizCat: 'all' })) applyView({ city: 'city', ll: 'livelocal', dev: 'development', road: 'around', park: 'parks', str: 'str', biz: 'businesses' }[a.layer]);
+    if (!state.layers.includes(a.layer)) {
+      applyView({ city: 'city', ll: 'livelocal', dev: 'development', road: 'around', park: 'parks', str: 'str', biz: 'businesses' }[a.layer]);
+    }
+    if (a.layer === 'biz' && !matches(a, state)) {
+      state.bizFilter = 'all'; state.bizCat = 'all'; state.bizArea = 'all';
+      if (state.q && !found(a.id, state)) { searchBox.value = ''; setQuery(''); }
+      renderBizFilters(); renderList(); engine.filter(state); syncBizUrl();
+    }
     active = id;
     listEl.querySelectorAll('.card').forEach(el => el.classList.toggle('is-active', el.dataset.id === id));
     risk(a);
-    detailBody.innerHTML = detailHtml(a);
+    const coloc = a.layer === 'biz' ? (bizByCoord.get(coordKey(a.center)) || []) : [];
+    detailBody.innerHTML = detailHtml(a, coloc);
     detail.hidden = false; requestAnimationFrame(() => detail.classList.add('is-open'));
     detail.scrollTop = 0;
     app.classList.add('is-detail');
@@ -914,7 +1080,7 @@ async function main() {
     history.replaceState(null, '', location.pathname + location.search + '#' + id);
     engine.select(a, { fly, detailWidth: detail.offsetWidth });
   }
-  function close() {
+  function close({ flyHome = true } = {}) {
     active = null;
     detail.classList.remove('is-open');
     setTimeout(() => { if (!active) detail.hidden = true; }, 450);
@@ -922,35 +1088,63 @@ async function main() {
     history.replaceState(null, '', location.pathname + location.search);
     app.classList.remove('is-detail');
     if (phone()) { setSheet(sheet.before || 'peek'); sheet.before = null; }
-    engine.clear();
+    if (flyHome) engine.clear();
   }
-  detail.querySelector('[data-close]').addEventListener('click', close);
+  detail.querySelector('[data-close]').addEventListener('click', () => close());
+  detailBody.addEventListener('click', e => {
+    const pick = e.target.closest('[data-pick-id]');
+    if (pick) select(pick.dataset.pickId);
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && active && document.activeElement !== searchBox) close(); });
 
+  function pruneActiveAfterFilter() {
+    if (!active) return;
+    const cur = byId.get(active);
+    if (cur && !matches(cur, state)) close({ flyHome: false });
+  }
   listEl.addEventListener('click', e => {
+    if (e.target.closest('[data-biz-retry]')) {
+      location.reload();
+      return;
+    }
     if (e.target.closest('[data-clear-search]')) {
-      searchBox.value = ''; state.bizFilter = 'all'; state.bizCat = 'all'; state.bizLimit = 80;
+      searchBox.value = ''; state.bizFilter = 'all'; state.bizCat = 'all'; state.bizArea = 'all'; state.bizLimit = 80;
       renderBizFilters(); runSearch(); syncBizUrl(); searchBox.focus(); return;
     }
-    if (e.target.closest('[data-biz-more]')) { state.bizLimit += 80; renderList(); return; }
+    if (e.target.closest('[data-biz-more]')) {
+      const prevCount = listEl.querySelectorAll('.card').length;
+      state.bizLimit += 80;
+      renderList();
+      const nextCard = listEl.querySelectorAll('.card')[prevCount];
+      if (nextCard) nextCard.focus({ preventScroll: false });
+      return;
+    }
     const c = e.target.closest('.card'); if (c) select(c.dataset.id);
   });
   function syncBizUrl() {
     const u = new URL(location.href);
     state.view === 'businesses' && state.bizFilter !== 'all' ? u.searchParams.set('filter', state.bizFilter) : u.searchParams.delete('filter');
     state.view === 'businesses' && state.bizCat !== 'all' ? u.searchParams.set('cat', state.bizCat) : u.searchParams.delete('cat');
+    state.view === 'businesses' && state.bizArea !== 'all' ? u.searchParams.set('area', state.bizArea) : u.searchParams.delete('area');
     history.replaceState(null, '', u);
   }
   bizFilterBar.addEventListener('click', e => {
     const fb = e.target.closest('[data-biz-filter]');
     if (fb) {
-      state.bizFilter = fb.dataset.bizFilter; state.bizLimit = 80;
-      renderBizFilters(); renderList(); engine.filter(state); syncBizUrl(); return;
+      state.bizFilter = state.bizFilter === fb.dataset.bizFilter ? 'all' : fb.dataset.bizFilter;
+      state.bizLimit = 80;
+      renderBizFilters(); renderList(); engine.filter(state); pruneActiveAfterFilter(); syncBizUrl(); return;
+    }
+    const ab = e.target.closest('[data-biz-area]');
+    if (ab) {
+      state.bizArea = state.bizArea === ab.dataset.bizArea ? 'all' : ab.dataset.bizArea;
+      state.bizLimit = 80;
+      renderBizFilters(); renderList(); engine.filter(state); pruneActiveAfterFilter(); syncBizUrl(); return;
     }
     const cbBtn = e.target.closest('[data-biz-cat]');
     if (cbBtn) {
       state.bizCat = cbBtn.dataset.bizCat; state.bizLimit = 80;
-      renderBizFilters(); renderList(); engine.filter(state); syncBizUrl();
+      renderBizFilters(); renderList(); engine.filter(state); pruneActiveAfterFilter(); syncBizUrl();
     }
   });
   // Search narrows the list and the map in every view; the text is kept in the URL (?q=) so a search can be shared.
@@ -958,7 +1152,7 @@ async function main() {
   function runSearch() {
     setQuery(searchBox.value);
     state.bizLimit = 80;
-    renderList(); engine.filter(state);
+    renderList(); engine.filter(state); pruneActiveAfterFilter();
     const u = new URL(location.href); state.q ? u.searchParams.set('q', state.query.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
   }
   searchBox.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); });
@@ -1027,13 +1221,23 @@ async function main() {
 
   document.addEventListener('language:change', () => {
     renderHead(); renderList(); setSheet(sheet.snap); searchLabel();
-    if (active) detailBody.innerHTML = detailHtml(byId.get(active));
+    if (active) {
+      const a = byId.get(active);
+      const coloc = a?.layer === 'biz' ? (bizByCoord.get(coordKey(a.center)) || []) : [];
+      detailBody.innerHTML = detailHtml(a, coloc);
+    }
     updated();
     engine.relabel?.();
   });
 
-  const start = decodeURIComponent(location.hash.slice(1));
+  const decodeHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } };
+  const start = decodeHash();
   if (byId.has(start)) select(start);
+  addEventListener('hashchange', () => {
+    const id = decodeHash();
+    if (id && byId.has(id) && id !== active) select(id);
+    else if (!id && active) close();
+  });
 }
 
 main().catch(error => {

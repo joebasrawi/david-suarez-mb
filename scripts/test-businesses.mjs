@@ -10,16 +10,52 @@ const items = data.businesses;
 assert.ok(Array.isArray(items) && items.length >= 500, `Expected 500+ storefronts, got ${items?.length}`);
 assert.equal(new Set(items.map(b => b.id)).size, items.length, 'Business IDs must be unique');
 assert.equal(data.counts.total, items.length, 'counts.total must match businesses length');
+assert.equal(data.counts.newOpenings, items.filter(b => b.isNew).length, 'counts.newOpenings must match');
+assert.equal(data.counts.staples, items.filter(b => b.isStaple).length, 'counts.staples must match');
+assert.equal(data.counts.cityEnriched, items.filter(b => b.btr).length, 'counts.cityEnriched must match unique published BTR count');
 
 const VALID_CATS = new Set(['food', 'retail', 'care', 'culture', 'service']);
+const VALID_SUBTYPES = new Set([
+  'restaurant', 'cafe', 'bakery', 'bar', 'pizza', 'ice_cream', 'food_truck', 'grocery',
+  'pharmacy', 'liquor', 'clothing', 'jewelry', 'florist', 'specialty_retail', 'retail',
+  'barber', 'salon', 'spa', 'fitness', 'tattoo',
+  'theater', 'arts', 'nightlife', 'entertainment',
+  'cleaners', 'childcare', 'vet', 'auto', 'locksmith', 'therapy', 'service'
+]);
+const VALID_ZIPS = new Set(['33139', '33140', '33141', '33154']);
 const FORBIDDEN_FIELDS = ['email', 'phone', 'owner', 'mailAddr', 'contactEmail', 'contactPhone', 'contactFirstName', 'contactLastName'];
+
+const btrSeen = new Set();
+const asOfMs = Date.parse(`${data.asOf}T23:59:59Z`);
+const yearMs = 365.25 * 86400 * 1000;
 
 for (const b of items) {
   assert.ok(b.id && b.name && b.address, `Missing core fields on ${b.id}`);
   assert.ok(VALID_CATS.has(b.category), `Invalid category "${b.category}" on ${b.id}`);
+  assert.ok(VALID_SUBTYPES.has(b.subtype), `Invalid controlled subtype "${b.subtype}" on ${b.id}`);
   assert.ok(Array.isArray(b.center) && b.center.length === 2, `Missing coords on ${b.id}`);
   const [lng, lat] = b.center;
   assert.ok(lat >= 25.755 && lat <= 25.875 && lng >= -80.195 && lng <= -80.115, `Coords outside Miami Beach on ${b.id}: ${lng},${lat}`);
+  if (b.zip) assert.ok(VALID_ZIPS.has(b.zip), `Out-of-city ZIP "${b.zip}" on ${b.id}`);
+  assert.ok(!/FISHER ISLAND/i.test(b.address), `Fisher Island address must be excluded on ${b.id}`);
+  assert.ok(!/CONDOMINIUM|CONDO ASSOC|HOMEOWNERS/i.test(b.name), `Condo/HOA record must be excluded on ${b.id}`);
+  assert.ok(!/^(N\/?A|NONE)$/i.test(b.name), `Junk name on ${b.id}`);
+  if (b.btr) {
+    assert.ok(!btrSeen.has(b.btr), `Duplicate City BTR "${b.btr}" on ${b.id}`);
+    btrSeen.add(b.btr);
+  }
+  if (b.isNew) {
+    assert.ok(b.since && b.since <= data.asOf, `New business "${b.id}" has future/missing date ${b.since} > ${data.asOf}`);
+    const ageMs = asOfMs - Date.parse(`${b.since}T12:00:00Z`);
+    assert.ok(ageMs <= yearMs + 86400 * 1000 * 2, `New business "${b.id}" is older than 12 months (${b.since})`);
+  }
+  if (b.isStaple) {
+    assert.ok(b.years >= 10, `Staple "${b.id}" has years=${b.years} < 10`);
+  }
+  if (b.since && b.since <= data.asOf && b.years !== undefined) {
+    const expected = Math.max(0, Math.floor((asOfMs - Date.parse(`${b.since}T12:00:00Z`)) / yearMs));
+    assert.ok(Math.abs(b.years - expected) <= 1, `Age mismatch on ${b.id}: since=${b.since}, years=${b.years}, expected~${expected}`);
+  }
   for (const field of FORBIDDEN_FIELDS) {
     assert.equal(b[field], undefined, `Privacy field "${field}" must not be present on ${b.id}`);
   }
@@ -35,4 +71,4 @@ for (const file of ['map/live-local.js', 'map/engine-photo.js', 'scripts/sync-bu
   assert.equal(run.status, 0, `${file} parses: ${run.stderr}`);
 }
 
-console.log(`Passed local businesses privacy, geo and syntax checks (${items.length} storefronts).`);
+console.log(`Passed local businesses privacy, date, BTR, geo and syntax checks (${items.length} storefronts).`);
