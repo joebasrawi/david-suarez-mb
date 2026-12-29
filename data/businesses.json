@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T21:08:05.470Z",
+  "generatedAt": "2026-12-29T21:32:49.701Z",
   "asOf": "2026-12-29",
   "source": {
     "label": "Miami-Dade County Business Tracker (active Miami Beach storefronts, home businesses and residential units excluded) and City of Miami Beach Business Directory",
@@ -9,13 +9,13 @@
     ]
   },
   "counts": {
-    "total": 1542,
-    "newOpenings": 46,
+    "total": 1543,
+    "newOpenings": 47,
     "staples": 720,
     "featured": 0,
-    "cityEnriched": 512,
+    "cityEnriched": 525,
     "byCategory": {
-      "food": 729,
+      "food": 730,
       "retail": 515,
       "care": 210,
       "culture": 35,
@@ -814,6 +814,25 @@
       "isNew": true
     },
     {
+      "id": "BIZ-7417374",
+      "name": "Azabu Miami Beach",
+      "address": "161 Ocean Dr",
+      "zip": "33139",
+      "category": "food",
+      "subtype": "restaurant",
+      "neighborhood": "South of Fifth",
+      "area": "South Beach",
+      "since": "2026-01-23",
+      "btr": "BTR017813-02-2026",
+      "receipt": "7715883",
+      "center": [
+        -80.13228,
+        25.77041
+      ],
+      "years": 0,
+      "isNew": true
+    },
+    {
       "id": "BIZ-7417001",
       "name": "Willies Chicken Shack",
       "address": "1441 Washington Ave",
@@ -877,6 +896,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2025-12-27",
+      "btr": "BTR017853-02-2026",
       "receipt": "7721019",
       "center": [
         -80.13199,
@@ -1241,6 +1261,7 @@
       "neighborhood": "City Center",
       "area": "South Beach",
       "since": "2025-10-01",
+      "btr": "BTR017643-12-2025",
       "receipt": "7708950",
       "center": [
         -80.13353,
@@ -1659,6 +1680,7 @@
       "neighborhood": "Flamingo / Lummus",
       "area": "South Beach",
       "since": "2025-04-21",
+      "btr": "BTR016941-06-2025",
       "receipt": "7694323",
       "center": [
         -80.13165,
@@ -2916,6 +2938,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR016077-10-2024",
       "receipt": "7682178",
       "center": [
         -80.13169,
@@ -3191,6 +3214,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2024-10-01",
+      "btr": "BTR014319-08-2023",
       "receipt": "7698444",
       "center": [
         -80.12076,
@@ -3328,6 +3352,7 @@
       "neighborhood": "Sunset Harbour",
       "area": "South Beach",
       "since": "2024-08-27",
+      "btr": "BTR015478-05-2024",
       "receipt": "7682879",
       "center": [
         -80.14388,
@@ -3536,6 +3561,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2024-05-19",
+      "btr": "BTR012528-08-2022",
       "receipt": "7715672",
       "center": [
         -80.13517,
@@ -4872,6 +4898,7 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2023-09-08",
+      "btr": "BTR016452-02-2025",
       "receipt": "7668037",
       "center": [
         -80.14142,
@@ -5760,6 +5787,7 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2022-11-14",
+      "btr": "BTR013147-11-2022",
       "receipt": "7644464",
       "center": [
         -80.1416,
@@ -7160,6 +7188,7 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2021-10-01",
+      "btr": "BTR017140-08-2025",
       "receipt": "7629200",
       "center": [
         -80.12933,
@@ -8991,6 +9020,7 @@
       "neighborhood": "Art Deco Cultural District",
       "area": "South Beach",
       "since": "2021-10-01",
+      "btr": "BTR010134-05-2021",
       "receipt": "7633605",
       "center": [
         -80.13073,
@@ -9230,6 +9260,7 @@
       "neighborhood": "Allison Park",
       "area": "North Beach",
       "since": "2021-10-01",
+      "btr": "BTR011620-02-2022",
       "receipt": "7634252",
       "center": [
         -80.12037,
@@ -13583,7 +13614,7 @@
     },
     {
       "id": "BIZ-7239515",
-      "name": "Azabu Miami Beach",
+      "name": "Lolo's Surf Cantina",
       "address": "161 Ocean Dr",
       "zip": "33139",
       "category": "food",
@@ -13591,7 +13622,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2018-01-25",
-      "btr": "BTR017813-02-2026",
+      "btr": "BTR017809-02-2026",
       "receipt": "7525632",
       "center": [
         -80.13228,
@@ -14275,7 +14306,7 @@
     },
     {
       "id": "BIZ-7216186",
-      "name": "Lolo's Surf Cantina",
+      "name": "Komar Investments",
       "address": "161 Ocean Dr",
       "zip": "33139",
       "category": "food",
@@ -14283,7 +14314,7 @@
       "neighborhood": "South of Fifth",
       "area": "South Beach",
       "since": "2016-12-20",
-      "btr": "BTR017809-02-2026",
+      "btr": "BTR002976-08-2017",
       "receipt": "7500254",
       "center": [
         -80.13228,
@@ -14688,7 +14719,7 @@
       "neighborhood": "Flamingo Park",
       "area": "South Beach",
       "since": "2016-10-01",
-      "btr": "BTR015388-04-2024",
+      "btr": "RL-10000949",
       "receipt": "7526096",
       "center": [
         -80.13467,
@@ -15166,7 +15197,7 @@
       "neighborhood": "Town Center",
       "area": "North Beach",
       "since": "2016-10-01",
-      "btr": "BTR013051-11-2022",
+      "btr": "BTR013036-11-2022",
       "receipt": "7526128",
       "center": [
         -80.1256,
@@ -15333,6 +15364,7 @@
       "neighborhood": "West Avenue",
       "area": "South Beach",
       "since": "2016-10-01",
+      "btr": "BTR015668-06-2024",
       "receipt": "7526007",
       "center": [
         -80.14122,
@@ -19717,7 +19749,7 @@
     },
     {
       "id": "BIZ-6691209",
-      "name": "Florida City Barbershop & Unisex",
+      "name": "Florida City Barber Shop & Unisex",
       "address": "1114 Normandy Dr",
       "zip": "33141",
       "category": "care",
@@ -19725,7 +19757,6 @@
       "neighborhood": "Normandie Sud",
       "area": "North Beach",
       "since": "2010-10-01",
-      "btr": "RL-10001888",
       "receipt": "6964135",
       "center": [
         -80.12994,

@@ -96,6 +96,10 @@ assert.equal(items.find(b => b.id === 'BIZ-6653696')?.receipt, '6924741', 'Vespa
 assert.equal(items.find(b => b.id === 'BIZ-6653696')?.btr, 'BTR004039-04-2018', 'Vespa Miami must carry auto BTR');
 assert.equal(items.find(b => b.id === 'BIZ-7350454')?.btr, 'BTR013015-11-2022', 'Victoria Nail SPA must carry its own City BTR BTR013015-11-2022');
 assert.equal(items.find(b => b.id === 'BIZ-7299652')?.btr, undefined, 'Venetian Nail SPA must not steal Victoria Nail SPA\'s City BTR');
+assert.equal(items.find(b => b.id === 'BIZ-7239999')?.btr, 'BTR013036-11-2022', 'Kings of Clippers Barbershop must carry its establishment BARBER SHOP BTR, not an individual BARBER registration');
+assert.equal(items.find(b => /Mai Nails and Waxing/i.test(b.name))?.btr, 'BTR013147-11-2022', 'Mai Nails and Waxing must retain its Active City BTR');
+assert.equal(items.find(b => /The Wanted Barber/i.test(b.name))?.btr, 'BTR012528-08-2022', 'The Wanted Barber must retain its Active City BTR');
+assert.equal(items.find(b => /Macchialina/i.test(b.name))?.btr, 'BTR015668-06-2024', 'Macchialina must retain its Active City BTR');
 assert.equal(items.find(b => /PanIQ Room/i.test(b.name))?.subtype, 'entertainment', 'PanIQ Room escape room must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /South Beach Room Escape/i.test(b.name))?.subtype, 'entertainment', 'South Beach Room Escape must classify as entertainment, not nightlife');
 assert.equal(items.find(b => /Normandy Shore.*Golf/i.test(b.name))?.subtype, 'entertainment', 'Normandy Shore Golf Club must classify as entertainment, not nightlife');
@@ -105,7 +109,7 @@ assert.ok(items.filter(b => b.subtype === 'barber').length <= 35, 'Barber count 
 assert.ok(items.filter(b => b.subtype === 'salon').length >= 40, 'Salon subtype must remain populated');
 assert.ok(items.filter(b => b.subtype === 'spa').length >= 40, 'Spa subtype must remain populated');
 assert.ok(items.filter(b => b.subtype === 'nightlife').length <= 15, 'Nightlife count must not absorb escape rooms or golf clubs');
-assert.ok(data.counts.cityEnriched >= 450, `Expected 450+ active City BTR matches, got ${data.counts.cityEnriched}`);
+assert.ok(data.counts.cityEnriched >= 515, `Expected 515+ deterministic active City BTR matches, got ${data.counts.cityEnriched}`);
 assert.ok(!items.some(b => ['BIZ-7378517', 'BIZ-7341561', 'BIZ-7341575', 'BIZ-2755115'].includes(b.id)), 'Vending, practitioner slash, and Alexander employee cafeteria records must be excluded');
 assert.ok(!items.some(b => b.receipt === '1413202'), 'Employee cafeteria receipt 1413202 must be excluded');
 assert.ok(!items.some(b => b.btr === 'RL-10002515' || b.btr === 'RL-10002516'), 'Back-of-house Main Kitchen / Employee Cafeteria BTRs must not be attached');

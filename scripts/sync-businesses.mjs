@@ -45,7 +45,7 @@ const RESIDENTIAL_ZONING = new Set(['RS-1', 'RS-2', 'RS-3', 'RS-4', 'TH', 'RM-1'
 const NON_STOREFRONT_NAME = /\b(CONDOMINIUM|CONDO\s+ASSOC|MASTER\s+ASSOC(?:IATION)?|HOMEOWNERS|H\.?O\.?A\.?|PROPERTY\s+MANAGEMENT|SHELL\s+BTR|HOLDINGS\s+GRP|HOLDING\s+CO|INVESTMENT\s+GROUP|MANAGEMENT\s+CORP|RESIDENTIAL\s+ASSOC|EMPLOYEE\s+CAFETERIA|MAIN\s+KITCHEN|SPA\s+LICENSE|ROOM\s+SERVICE|BANQUET\s+KITCHEN)\b|\bASSOC\.?\s*$/i;
 const JUNK_NAME = /^(N\/?A|NONE|TEST|CAFE|FRAGRANCE|HOTEL|RESTAURANT|RETAIL|SHOP|STORE|BAR|SALON|SPA)$/i;
 const ADDRESS_AS_NAME = /^\d+\s+[A-Z0-9 .#-]+\b(?:AVE|AVENUE|ST|STREET|RD|ROAD|DR|DRIVE|BLVD|BOULEVARD|MIAMI BEACH|FLORIDA)\b/i;
-const CITY_TYPE_EXCLUDE_ENRICH = /\b(?:SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|OFFICE|MASSAGE THERAPIST|TATTOO ARTIST|BEAUTICIAN|MANICURIST)\b|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|LAUNDRY \(EACH MACHINE\)/i;
+const CITY_TYPE_EXCLUDE_ENRICH = /\b(?:SHORT[- ]TERM RENTAL|APARTMENT|ROOMING|HOTEL ROOMS|GENERAL BUSINESS OFFICE|SERVICE STATION|PROPERTY MANAGEMENT|VENDING|OFFICE|MASSAGE THERAPIST|TATTOO ARTIST|BEAUTICIAN|MANICURIST)\b|^BARBER$|HOTELS \(SMOKE DETECTOR\)|CONDO \(NO STATE LICENSE|LAUNDRY \(EACH MACHINE\)/i;
 const HOTEL_ONLY_NAME = /\b(HAMPTON INN|MARRIOTT|HILTON|HYATT|SHERATON|HOLIDAY INN|RESIDENCE INN|COURTYARD BY|FAIRFIELD INN|HOMEWOOD SUITES|KIMPTON|LOEWS MIAMI BEACH HOTEL|EDEN ROC|FONTAINEBLEAU MIAMI BEACH|FAENA HOTEL|SETAI HOTEL|DELANO MIAMI BEACH|MONDRIAN SOUTH BEACH|HOTEL FAIRWIND|CL MERIDIAN HOTEL|MIAMI BEACH RESORT)\b/i;
 // Verified ground-floor commercial restaurants whose County record uses "APT" in a mixed-use building
 const APT_COMMERCIAL_ALLOW = /\b(KOSUSHI|LA PISCINE)\b/i;
@@ -306,21 +306,36 @@ if (rawCounty.length < 500) {
 }
 
 // 3. Cross-check against City of Miami Beach Business Directory API (strict address + suite + name match).
+// Fetch the full directory in one un-paged request so SQL page drift cannot drop or duplicate licenses across syncs.
 const cityByAddr = new Map();
 let cityMatchedPool = 0;
 try {
-  const firstRes = await fetch(`${CITY_DIR_BASE}/0/1000?`, { signal: AbortSignal.timeout(25000) });
-  if (firstRes.ok) {
-    const total = Number(firstRes.headers.get('X-InlineCount')) || 0;
-    const rows = await firstRes.json();
-    const pages = Math.min(12, Math.ceil(total / 1000));
-    for (let p = 1; p < pages; p++) {
-      const r = await fetch(`${CITY_DIR_BASE}/${p * 1000}/1000?`, { signal: AbortSignal.timeout(25000) });
-      if (!r.ok) break;
-      rows.push(...(await r.json()));
+  let rows = null;
+  const fullRes = await fetch(`${CITY_DIR_BASE}/0/20000?`, { signal: AbortSignal.timeout(45000) });
+  if (fullRes.ok) {
+    rows = await fullRes.json();
+  } else {
+    const firstRes = await fetch(`${CITY_DIR_BASE}/0/1000?`, { signal: AbortSignal.timeout(25000) });
+    if (firstRes.ok) {
+      const total = Number(firstRes.headers.get('X-InlineCount')) || 0;
+      rows = await firstRes.json();
+      const pages = Math.min(12, Math.ceil(total / 1000));
+      for (let p = 1; p < pages; p++) {
+        const r = await fetch(`${CITY_DIR_BASE}/${p * 1000}/1000?`, { signal: AbortSignal.timeout(25000) });
+        if (!r.ok) break;
+        rows.push(...(await r.json()));
+      }
     }
+  }
+  if (Array.isArray(rows)) {
+    const seenCityBtr = new Set();
     for (const row of rows) {
       if (!['Active', 'Pending'].includes(row.licenseStatus)) continue;
+      const btrClean = cleanText(row.licenseNumber || '');
+      if (btrClean) {
+        if (seenCityBtr.has(btrClean)) continue;
+        seenCityBtr.add(btrClean);
+      }
       const bType = cleanText(row.primaryBusinessType || '');
       const dbaClean = cleanText(row.dba || '');
       if (NON_STOREFRONT_NAME.test(dbaClean)) continue;
@@ -332,13 +347,16 @@ try {
       cityByAddr.get(key).push({
         company: cleanText(row.companyName || ''),
         dba: dbaClean,
-        btr: cleanText(row.licenseNumber || ''),
+        btr: btrClean,
         suite: citySuite,
         status: row.licenseStatus,
         type: bType,
         nonStorefront: CITY_TYPE_EXCLUDE_ENRICH.test(bType)
       });
       cityMatchedPool++;
+    }
+    for (const list of cityByAddr.values()) {
+      list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'Active' ? -1 : 1) || a.btr.localeCompare(b.btr));
     }
   }
 } catch (err) {
@@ -381,7 +399,7 @@ function matchCity(addrKey, suite, busName, cat, explicitDba = '') {
     }
     if (score > 0 && suite && row.suite && suite === row.suite) score += 10;
     if (score > 0 && row.status === 'Active') score += 8;
-    if (score > bestScore) { bestScore = score; best = row; }
+    if (score > bestScore || (score === bestScore && best && row.btr && (!best.btr || row.btr.localeCompare(best.btr) < 0))) { bestScore = score; best = row; }
   }
   return bestScore >= 60 ? best : null;
 }
