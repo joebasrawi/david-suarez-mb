@@ -468,6 +468,8 @@ Get updates from David|Recibe noticias de David
 Getting around|Cómo moverse
 Parks & beaches|Parques y playas
 Short-term rentals|Alquileres a corto plazo
+Local businesses|Negocios locales
+Local business filters|Filtros de negocios locales
 Miami Beach Info Map|Mapa informativo de Miami Beach
 Overview|Resumen
 Development|Desarrollo

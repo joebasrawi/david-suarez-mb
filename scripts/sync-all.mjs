@@ -1,5 +1,5 @@
 import {isoNow,writeSnapshot} from './lib.mjs';
-const jobs=['youtube','calendar','agendas','actions','news','projects','neighborhoods','records','live-local','development','flood','around','str','addresses'];
+const jobs=['youtube','calendar','agendas','actions','news','projects','neighborhoods','records','live-local','development','flood','around','str','businesses','addresses'];
 const items=[];
 for(const name of jobs){
  try { await import(`./sync-${name}.mjs`);items.push({name,status:'success',checkedAt:isoNow()}); }

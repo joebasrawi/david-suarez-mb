@@ -86,12 +86,12 @@ export async function create({ data, apps, byId, cb, key }) {
   viewer.entities.resumeEvents();
   const highlight = (id, on) => { for (const { e, a, vol } of byApp.get(id) || []) e.polygon.material = vol ? volColor(a, on) : drapeColor(a, on); };
 
-  // HTML pins that ride on top of each site.
+  // HTML pins that ride on top of each site (local businesses use GPU PointPrimitives instead of 1,600 DOM pins).
   const layer = document.createElement('div'); layer.className = 'pin-layer'; container.appendChild(layer);
   const pins = new Map();
   const pinTop = a => C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + (a.stage === 'approved' ? projM(a) : 0) + 12);
   for (const a of apps) {
-    if (!a.center) continue;
+    if (!a.center || a.layer === 'biz') continue;
     const el = document.createElement('button');
     el.type = 'button'; el.className = `pin ${a.stage} ${a.layer}`; el.dataset.id = a.id; el.dataset.layer = a.layer;
     el.setAttribute('aria-label', `${cb.title(a.location)}, ${a.stage === 'approved' ? 'approved' : 'under review'}`);
@@ -101,6 +101,46 @@ export async function create({ data, apps, byId, cb, key }) {
     el.addEventListener('mouseenter', () => cb.hover(a.id, true));
     el.addEventListener('mouseleave', () => cb.hover(a.id, false));
     pins.set(a.id, { el, wrap, a, top: pinTop(a), shown: null, x: NaN, y: NaN });
+  }
+
+  // GPU PointPrimitives for local businesses (1,500+ storefronts at 60fps with zero DOM overhead); built on first use.
+  // scaleByDistance & translucencyByDistance keep citywide 3D overview airy and legible instead of a dense dark smudge.
+  let bizPoints = null, bizHoverId = null, bizActiveId = null;
+  const bizById = new Map();
+  const BIZ_OUTLINE = C.Color.fromCssColorString('#071a22').withAlpha(0.42);
+  const BIZ_HI_OUTLINE = C.Color.WHITE;
+  const BIZ_SCALE = new C.NearFarScalar(350, 1.35, 11000, 0.44);
+  const BIZ_ALPHA = new C.NearFarScalar(800, 1.0, 14000, 0.72);
+  function buildBizPoints() {
+    bizPoints = scene.primitives.add(new C.PointPrimitiveCollection());
+    for (const a of apps) {
+      if (a.layer !== 'biz' || !a.center) continue;
+      const css = a.featured ? CORAL : a.isNew ? MINT : '#f5b963';
+      const baseSize = a.featured ? 11 : a.isNew ? 8.5 : 6.5;
+      const pt = bizPoints.add({
+        position: C.Cartesian3.fromDegrees(a.center[0], a.center[1], ground + 10),
+        pixelSize: baseSize,
+        color: C.Color.fromCssColorString(css),
+        outlineColor: BIZ_OUTLINE,
+        outlineWidth: 1,
+        scaleByDistance: BIZ_SCALE,
+        translucencyByDistance: BIZ_ALPHA,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        id: `biz:${a.id}`,
+        show: false
+      });
+      bizById.set(a.id, { pt, a, baseSize });
+    }
+  }
+  function styleBizPoint(id) {
+    const rec = bizById.get(id);
+    if (!rec) return;
+    const isAct = id === bizActiveId, isHov = id === bizHoverId;
+    rec.pt.pixelSize = isAct ? 14 : isHov ? rec.baseSize + 4 : rec.baseSize;
+    rec.pt.outlineColor = (isAct || isHov) ? BIZ_HI_OUTLINE : BIZ_OUTLINE;
+    rec.pt.outlineWidth = (isAct || isHov) ? 3 : 1;
+    rec.pt.scaleByDistance = (isAct || isHov) ? undefined : BIZ_SCALE;
+    rec.pt.translucencyByDistance = (isAct || isHov) ? undefined : BIZ_ALPHA;
   }
   // Pins follow the camera after each draw (which, in request-render mode, only happens when something moved).
   // Hidden pins are skipped, the anchor points are computed once, and the DOM is
@@ -206,7 +246,13 @@ export async function create({ data, apps, byId, cb, key }) {
   // Picking + hover tooltip
   const tip = document.createElement('div'); tip.className = 'tip tip-float'; tip.hidden = true; container.appendChild(tip);
   const handler = new C.ScreenSpaceEventHandler(scene.canvas);
-  const appAt = pos => { const picked = scene.pick(pos); const id = picked?.id?.id; return typeof id === 'string' && id.startsWith('ll:') ? byId.get(id.split(':')[1]) : null; };
+  const appAt = pos => {
+    const picked = scene.pick(pos);
+    if (!picked) return null;
+    if (typeof picked.id === 'string' && picked.id.startsWith('biz:')) return byId.get(picked.id.slice(4));
+    const id = picked?.id?.id;
+    return typeof id === 'string' && id.startsWith('ll:') ? byId.get(id.split(':')[1]) : null;
+  };
   handler.setInputAction(e => { const a = appAt(e.position); if (a) cb.pick(a.id); }, C.ScreenSpaceEventType.LEFT_CLICK);
   // Hover picking costs a render pass, so it runs at most every 80 ms and not while a mouse button is down (dragging).
   let lastHover = null, lastPick = 0, buttons = 0;
@@ -224,31 +270,50 @@ export async function create({ data, apps, byId, cb, key }) {
 
   return {
     intro() { scene.camera.setView(home()); },
-    hover(id) { pins.forEach(({ el }, k) => el.classList.toggle('is-hover', k === id)); },
+    hover(id) {
+      pins.forEach(({ el }, k) => el.classList.toggle('is-hover', k === id));
+      const prev = bizHoverId;
+      bizHoverId = bizById.has(id) ? id : null;
+      if (prev !== bizHoverId) {
+        if (prev) styleBizPoint(prev);
+        if (bizHoverId) styleBizPoint(bizHoverId);
+        scene.requestRender();
+      }
+    },
     select(a, { fly: go = true } = {}) {
       if (state.active && state.active !== a.id) highlight(state.active, false);
-      state.active = a.id; highlight(a.id, true); kick();
+      const prevBiz = bizActiveId;
+      state.active = a.id; highlight(a.id, true);
+      bizActiveId = a.layer === 'biz' ? a.id : null;
+      if (prevBiz && prevBiz !== bizActiveId) styleBizPoint(prevBiz);
+      if (bizActiveId) { if (!bizPoints) buildBizPoints(); styleBizPoint(bizActiveId); }
+      kick();
       pins.forEach(({ el }, k) => el.classList.toggle('is-active', k === a.id));
-      if (a.center) { showRings(a); showTaller(a); }
+      if (a.center && a.layer !== 'biz') { showRings(a); showTaller(a); }
+      else { clearRings(); clearTaller(); }
       if (go && a.center) {
-        const h = Math.max(projM(a), 30);
+        const isBiz = a.layer === 'biz';
+        const h = isBiz ? 14 : Math.max(projM(a), 30);
         // On phones the drawer covers the bottom of the screen, so aim the camera south of the site to push it up into the open part.
         const covered = cb.phone() ? Math.min(.75, cb.cover() / innerHeight) : 0;
-        const aim = cb.phone() ? [a.center[0], a.center[1] - 0.0097 * covered] : a.center;
-        const target = new C.BoundingSphere(C.Cartesian3.fromDegrees(aim[0], aim[1], ground + h * .45), Math.max(h * .7, 50));
+        const aim = cb.phone() ? [a.center[0], a.center[1] - (isBiz ? 0.0038 : 0.0097) * covered] : a.center;
+        const target = new C.BoundingSphere(C.Cartesian3.fromDegrees(aim[0], aim[1], ground + h * .45), isBiz ? 30 : Math.max(h * .7, 50));
         const heading = scene.camera.heading + H(cb.phone() ? 0 : -14);
-        const range = cb.phone() ? Math.max(900, h * 6.5) : Math.max(760, h * 4.6);
+        const range = isBiz ? (cb.phone() ? 420 : 340) : (cb.phone() ? Math.max(900, h * 6.5) : Math.max(760, h * 4.6));
         const offset = new C.HeadingPitchRange(heading, H(cb.phone() ? -40 : -34), range);
-        cb.reduced ? scene.camera.viewBoundingSphere(target, offset) : scene.camera.flyToBoundingSphere(target, { offset, duration: 2.6, easingFunction: C.EasingFunction.CUBIC_IN_OUT });
+        cb.reduced ? scene.camera.viewBoundingSphere(target, offset) : scene.camera.flyToBoundingSphere(target, { offset, duration: 2.2, easingFunction: C.EasingFunction.CUBIC_IN_OUT });
         if (cb.reduced) scene.camera.lookAtTransform(C.Matrix4.IDENTITY);
       }
     },
-    clear() {
+    clear({ fly: goHome = true } = {}) {
       if (state.active) highlight(state.active, false);
-      state.active = null; kick();
+      const prevBiz = bizActiveId;
+      state.active = null; bizActiveId = null;
+      if (prevBiz) styleBizPoint(prevBiz);
+      kick();
       pins.forEach(({ el }) => el.classList.remove('is-active'));
       clearRings(); clearTaller();
-      fly(home(), 2.4);
+      if (goHome) fly(home(), 2.4);
     },
     filter(f) {
       for (const e of entities) e.show = cb.matches({ id: e.properties.app.getValue(), layer: e.properties.layer.getValue(), stage: e.properties.stage.getValue() }, f);
@@ -257,6 +322,12 @@ export async function create({ data, apps, byId, cb, key }) {
         pin.el.classList.toggle('is-dim', hide);
         if (hide !== pin.hidden) { pin.hidden = hide; pin.wrap.style.display = hide ? 'none' : ''; pin.shown = null; pin.x = NaN; }
       });
+      const showBiz = f.layers.includes('biz');
+      if (showBiz && !bizPoints) buildBizPoints();
+      if (bizPoints) {
+        bizPoints.show = showBiz;
+        if (showBiz) for (const { pt, a } of bizById.values()) pt.show = cb.matches(a, f);
+      }
       kick();
     },
     // Keyboard flying. forward/right/turn/up are -1..1 (already eased by the caller). Moves follow the compass heading,
