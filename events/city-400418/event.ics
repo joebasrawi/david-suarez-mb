@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400418@davidsuarezmb.com
+DTSTAMP:20261230T194121Z
+DTSTART:20270114T140000Z
+DTEND:20270114T220000Z
+SUMMARY:Special Magistrate Hearings
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach City Hall 1700 Convention Center Drive\, 1 st Flo
+ or Conference Room\nSource and updates: https://events.miamibeachfl.gov/
+ event/special-magistrate-hearings-5/\nSaved calendar entries are one-tim
+ e copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400418/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400393@davidsuarezmb.com
+DTSTAMP:20261230T194121Z
+DTSTART:20270111T203000Z
+DTEND:20270111T223000Z
+SUMMARY:Transportation\, Parking and Bicycle-Pedestrian Facilities Commit
+ tee
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Hybrid Meeting https://teams.microsoft.com/meet/2401631700744
+ 16?p=MBy3Eg5BK9pVwQdkIz Meeting ID: 240163170074416# Passcode: fk6rm7R7 
+ 1.786.636.1480 or 707.521.824 Phone Conference ID: 707521824# Miami Beac
+ h City Hall 1755 Meridian Avenue\, 2 nd Floor Parking Department Confere
+ nce Room\nSource and updates: https://events.miamibeachfl.gov/event/tran
+ sportation-parking-and-bicycle-pedestrian-facilities-committee/\nSaved c
+ alendar entries are one-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400393/
+END:VEVENT
+END:VCALENDAR

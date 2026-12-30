@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400391@davidsuarezmb.com
+DTSTAMP:20261230T194121Z
+DTSTART:20270111T140000Z
+DTEND:20270111T160000Z
+SUMMARY:Sister Cities – Diplomatic Training
+LOCATION:See the official event notice for location and participation det
+ ails.
+DESCRIPTION:Miami Beach City Hall 1755 Meridian Avenue\, 2 nd Floor Econo
+ mic Development Conference Room\nSource and updates: https://events.miam
+ ibeachfl.gov/event/sister-cities-diplomatic-training/\nSaved calendar en
+ tries are one-time copies. Check the source before attending.
+URL:https://davidsuarezmb.com/events/city-400391/
+END:VEVENT
+END:VCALENDAR

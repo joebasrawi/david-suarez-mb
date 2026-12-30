@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-400403@davidsuarezmb.com
+DTSTAMP:20261230T194121Z
+DTSTART:20270112T213000Z
+DTEND:20270112T233000Z
+SUMMARY:Budget Advisory and Government Spending Efficiency Committee
+LOCATION:City Manager’s Large Conference Room\, 1700 Convention Center 
+ Drive\, Miami Beach
+DESCRIPTION:Hybrid Meeting https://bit.ly/3VaIlLM Meeting ID: 21996395834
+ 63110# Passcode: wJ3Es2Vw 1.786.636.1480 or 404.982.42 Access ID: 404982
+ 42# Miami Beach City Hall 1700 Convention Center Drive\, 4 th Floor City
+  Manager’s Large Conference Room\nSource and updates: https://events.m
+ iamibeachfl.gov/event/budget-advisory-and-government-spending-efficiency
+ -committee/\nSaved calendar entries are one-time copies. Check the sourc
+ e before attending.
+URL:https://davidsuarezmb.com/events/city-400403/
+END:VEVENT
+END:VCALENDAR
