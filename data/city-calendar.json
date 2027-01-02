@@ -1,23 +1,12 @@
 {
-  "generatedAt": "2027-01-01T07:11:17.385Z",
+  "generatedAt": "2027-01-02T06:42:31.575Z",
   "timezone": "America/New_York",
   "source": {
     "label": "City of Miami Beach Events Calendar",
     "url": "https://events.miamibeachfl.gov/City%20Meetings/",
-    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2027-01-01&end_date=2027-03-02&per_page=50&page=2"
+    "feedUrl": "https://events.miamibeachfl.gov/wp-json/tribe/events/v1/events?categories=659&start_date=2027-01-02&end_date=2027-03-03&per_page=50&page=2"
   },
   "items": [
-    {
-      "id": "400130",
-      "title": "New Years Day",
-      "description": "City Hall Closed",
-      "startLocal": "2027-01-01T08:00:00",
-      "endLocal": "2027-01-01T17:00:00",
-      "location": "",
-      "category": "City Government",
-      "url": "https://events.miamibeachfl.gov/event/new-years-day/",
-      "note": ""
-    },
     {
       "id": "400244",
       "title": "Special Magistrate Hearings",
@@ -269,6 +258,17 @@
       "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
       "category": "City Government",
       "url": "https://events.miamibeachfl.gov/event/city-commission-3/2027-02-03/",
+      "note": ""
+    },
+    {
+      "id": "10107984",
+      "title": "Presentations and Awards*",
+      "description": "Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671 Access ID: 81392857671# 1.305.224.1968 or 1.888.475.4499 Miami Beach City Hall 1700 Convention Center Dr, 3 rd Floor Commission Chamber",
+      "startLocal": "2027-03-03T17:00:00",
+      "endLocal": "2027-03-03T19:00:00",
+      "location": "City Hall Commission Chamber, 1700 Convention Center Drive, Miami Beach",
+      "category": "City Government",
+      "url": "https://events.miamibeachfl.gov/event/presentations-and-awards-2/2027-03-03/",
       "note": ""
     }
   ]

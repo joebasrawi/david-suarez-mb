@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//David Suarez Resident Hub//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:city-10107984@davidsuarezmb.com
+DTSTAMP:20270102T064231Z
+DTSTART:20270303T220000Z
+DTEND:20270304T000000Z
+SUMMARY:Presentations and Awards
+LOCATION:City Hall Commission Chamber\, 1700 Convention Center Drive\, Mi
+ ami Beach
+DESCRIPTION:Hybrid Meeting https://miamibeachfl-gov.zoom.us/j/81392857671
+  Access ID: 81392857671# 1.305.224.1968 or 1.888.475.4499 Miami Beach Ci
+ ty Hall 1700 Convention Center Dr\, 3 rd Floor Commission Chamber\nSourc
+ e and updates: https://events.miamibeachfl.gov/event/presentations-and-a
+ wards-2/2027-03-03/\nSaved calendar entries are one-time copies. Check t
+ he source before attending.
+URL:https://davidsuarezmb.com/events/city-10107984/
+END:VEVENT
+END:VCALENDAR
